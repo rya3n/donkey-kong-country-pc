@@ -96,6 +96,31 @@ class PilotTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "game-over DMA pointer guard"):
             module.make_game_over(self.rom, self.config["game_over"])
 
+    def test_opening_caption_only_reuses_caption_tiles(self):
+        data = bytearray(self.rom)
+        for offset, signature in (
+            (0xBB34, "a2e600a9e4bea0400322ad99b9"),
+            (0xBCE3, "a2e600a924c2a0401422ad99b9"),
+            (0xBCFD, "a22615a964d6a0401422ad99b9"),
+        ):
+            pointer = bytes.fromhex(signature)
+            data[offset:offset + len(pointer)] = pointer
+        logo_map, graphics_start = 0x26BEE4, 0x26C224
+        caption_start = logo_map + 9 * 32 * 2
+        struct.pack_into("<H", data, logo_map, 8)
+        struct.pack_into("<H", data, caption_start, 8)
+        for index, tile in enumerate(range(0xF4, 0x122), start=1):
+            struct.pack_into("<H", data, caption_start + index * 2, tile)
+
+        (map_start, packed), (start, graphics) = module.make_opening_caption(bytes(data), self.config["opening"])
+        self.assertEqual(map_start, caption_start)
+        self.assertEqual(len(packed), 4 * 32 * 2)
+        drawn_tiles = {word & 0x3ff for (word,) in struct.iter_unpack("<H", packed)} - {0}
+        self.assertTrue(drawn_tiles)
+        self.assertTrue(drawn_tiles <= set(range(0xF4, 0x122)))
+        self.assertEqual(start, graphics_start + min(drawn_tiles) * 32)
+        self.assertEqual(len(graphics), (max(drawn_tiles) - min(drawn_tiles) + 1) * 32)
+
     def test_unsupported_accent_rejected(self):
         with self.assertRaisesRegex(ValueError,"Unsupported"):
             module.glyph(self.rom,0x3887af,"Ê")

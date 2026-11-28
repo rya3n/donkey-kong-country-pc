@@ -2,6 +2,10 @@
 
 As datas deste histórico usam o fuso America/Sao_Paulo. As entradas mais recentes ficam no início. Este log registra o nosso projeto; as versões do DKC1Recomp são identificadas como versões de terceiros.
 
+## 2026-11-28 — Abertura em PT-BR
+
+- O piloto exibe **APRESENTA** abaixo do logo da Nintendo. A comparação confirmou a faixa do letreiro e a passagem da abertura pelos menus até Kongo Jungle. [Resultado](docs/15-PT-BR.md#abertura-em-pt-br)
+
 ## 2026-11-28 — Fim de partida em PT-BR
 
 - O piloto exibe **FIM DE JOGO** quando acabam as vidas. A validação repetiu a perda da última vida em Jungle Hijinxs e a volta ao título. [Resultado e roteiro](docs/15-PT-BR.md#tela-de-fim-de-partida-em-pt-br)

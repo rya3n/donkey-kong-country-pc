@@ -23,7 +23,8 @@ GAME_OVER_TILEMAP = 0x387728
 GAME_OVER_GRAPHICS = 0x0468AA
 GAME_OVER_TILEMAP_BYTES = 0x700
 GAME_OVER_GRAPHICS_BYTES = 0x4400
-GAME_OVER_TITLE_GLYPHS = {
+PIXEL_LETTERS = {
+    "A": ("01110", "10001", "10001", "11111", "10001", "10001", "10001"),
     "F": ("11111", "10000", "10000", "11110", "10000", "10000", "10000"),
     "I": ("11111", "00100", "00100", "00100", "00100", "00100", "11111"),
     "M": ("10001", "11011", "10101", "10101", "10001", "10001", "10001"),
@@ -32,6 +33,11 @@ GAME_OVER_TITLE_GLYPHS = {
     "J": ("00111", "00010", "00010", "00010", "00010", "10010", "01100"),
     "O": ("01110", "10001", "10001", "10001", "10001", "10001", "01110"),
     "G": ("01111", "10000", "10000", "10111", "10001", "10001", "01111"),
+    "N": ("10001", "11001", "11001", "10101", "10011", "10011", "10001"),
+    "P": ("11110", "10001", "10001", "11110", "10000", "10000", "10000"),
+    "R": ("11110", "10001", "10001", "11110", "10100", "10010", "10001"),
+    "S": ("01111", "10000", "10000", "01110", "00001", "00001", "11110"),
+    "T": ("11111", "00100", "00100", "00100", "00100", "00100", "00100"),
     " ": ("00000",) * 7,
 }
 
@@ -70,6 +76,94 @@ def write_glyph(graphics: bytearray, tiles: tuple[int, int], pixels: list[list[i
         graphics[tile*32:tile*32+32] = encode_tile(rows)
 
 
+def paint_pixel_text(
+    pixels: list[bytearray], text: str, top: int, scale: int, face: int, shade: int,
+) -> None:
+    x = (len(pixels[0]) - (6 * len(text) - 1) * scale) // 2
+    for character in text:
+        glyph_rows = PIXEL_LETTERS[character]
+        for y, row in enumerate(glyph_rows):
+            for column, pixel in enumerate(row):
+                if pixel == "1":
+                    start = x + column * scale
+                    at_bottom = y == len(glyph_rows) - 1 or glyph_rows[y + 1][column] == "0"
+                    for dy in range(scale):
+                        color = shade if at_bottom and dy == scale - 1 else face
+                        row_y = top + y * scale + dy
+                        pixels[row_y][start:start + scale] = bytes([color]) * scale
+        x += 6 * scale
+
+
+def place_pixel_tiles(
+    tilemap: list[int], graphics: bytearray, pixels: list[bytearray], available: list[int], palette: int,
+) -> set[int]:
+    free_tiles = iter(available)
+    bank: dict[bytes, int] = {}
+    for y in range(0, len(pixels), 8):
+        for x in range(0, len(pixels[0]), 8):
+            chunk = [row[x:x + 8] for row in pixels[y:y + 8]]
+            if not any(any(row) for row in chunk):
+                continue
+            cell = y // 8 * 32 + x // 8
+            if tilemap[cell]:
+                raise ValueError("Pixel lettering would overwrite existing artwork")
+            tile = encode_tile(chunk)
+            if tile not in bank:
+                number = next(free_tiles, None)
+                if number is None:
+                    raise ValueError("Not enough reserved pixel-lettering tiles")
+                bank[tile] = number
+                graphics[number * 32:(number + 1) * 32] = tile
+            tilemap[cell] = bank[tile] | palette << 10
+    return set(bank.values())
+
+
+def make_opening_caption(rom: bytes, spec: dict) -> list[tuple[int, bytes]]:
+    for offset, signature in (
+        (0xBB34, "a2e600a9e4bea0400322ad99b9"),
+        (0xBCE3, "a2e600a924c2a0401422ad99b9"),
+        (0xBCFD, "a22615a964d6a0401422ad99b9"),
+    ):
+        data = bytes.fromhex(signature)
+        if rom[offset:offset + len(data)] != data:
+            raise ValueError("Rev 1 opening DMA pointer guard failed")
+    map_start, graphics_start = 0x26BEE4, 0x26C224
+    tilemap = struct.unpack_from("<416H", rom, map_start)
+    graphics = bytearray(rom[graphics_start:graphics_start + 0x2880])
+    if any(graphics[:32]) or max(word & 0x3ff for word in tilemap) >= len(graphics) // 32:
+        raise ValueError("Unexpected opening tiles")
+    caption = spec["caption"]
+    if not caption.strip() or len(caption) > 10 or any(char not in PIXEL_LETTERS for char in caption):
+        raise ValueError("Opening caption must fit one row")
+
+    # The bottom four map rows are the caption and its original shadow.
+    # Reserve only their exclusive tiles, keeping the logo and its shine intact.
+    caption_start = 9 * 32
+    logo_tiles = {word & 0x3ff for word in tilemap[:caption_start]}
+    available = sorted({word & 0x3ff for word in tilemap[caption_start:]} - logo_tiles - {0})
+    ink = [bytearray(256) for _ in range(32)]
+    paint_pixel_text(ink, caption, 7, 2, 11, 8)
+    pixels = [bytearray(256) for _ in range(32)]
+    for y, row in enumerate(ink):
+        for x, shade in enumerate(row):
+            if not shade:
+                continue
+            for dy in (-1, 0, 1):
+                pixels[y + dy][x - 1:x + 2] = bytes([4]) * 3
+    for y, row in enumerate(ink):
+        for x, shade in enumerate(row):
+            if shade:
+                pixels[y][x] = shade
+
+    caption_map = [0] * (4 * 32)
+    used = place_pixel_tiles(caption_map, graphics, pixels, available, palette=2)
+    first, end = min(used) * 32, (max(used) + 1) * 32
+    return [
+        (map_start + caption_start * 2, struct.pack("<128H", *caption_map)),
+        (graphics_start + first, bytes(graphics[first:end])),
+    ]
+
+
 def make_game_over(rom: bytes, spec: dict) -> list[tuple[int, bytes]]:
     # The game loads this tilemap and first 544 tiles directly into BG1.
     if (rom[0xDEAE:0xDEBB] != bytes.fromhex("a2c400a9aa68a0007022ad99b9")
@@ -83,7 +177,7 @@ def make_game_over(rom: bytes, spec: dict) -> list[tuple[int, bytes]]:
 
     title = spec["title"]
     if (len(title) != 2 or any(not line.strip() or len(line) > 10 for line in title)
-            or any(character not in GAME_OVER_TITLE_GLYPHS for line in title for character in line)):
+            or any(character not in PIXEL_LETTERS for line in title for character in line)):
         raise ValueError("Game-over title must fit both rows")
 
     # The original lettering and artwork share tiles. Keep the central portrait
@@ -91,27 +185,14 @@ def make_game_over(rom: bytes, spec: dict) -> list[tuple[int, bytes]]:
     portrait_start, portrait_end = 9 * 32, 19 * 32
     portrait_tiles = {word & 0x3ff for word in tilemap[portrait_start:portrait_end]}
     text_cells = list(range(portrait_start)) + list(range(portrait_end, len(tilemap)))
-    free_tiles = iter(sorted({tilemap[i] & 0x3ff for i in text_cells} - portrait_tiles - {0}))
+    free_tiles = sorted({tilemap[i] & 0x3ff for i in text_cells} - portrait_tiles - {0})
     for cell in text_cells:
         tilemap[cell] = 0
 
     width, height = 256, 224
     pixels = [bytearray(width) for _ in range(height)]
-    glyph_scale = 4
     for text, top in zip(title, (24, 176)):
-        x = (256 - (6 * len(text) - 1) * glyph_scale) // 2
-        for character in text:
-            glyph_rows = GAME_OVER_TITLE_GLYPHS[character]
-            for y, row in enumerate(glyph_rows):
-                for column, pixel in enumerate(row):
-                    if pixel == "1":
-                        start = x + column * glyph_scale
-                        at_bottom = y == len(glyph_rows) - 1 or glyph_rows[y + 1][column] == "0"
-                        for dy in range(glyph_scale):
-                            color = 12 if at_bottom and dy == glyph_scale - 1 else 15
-                            row_y = top + y * glyph_scale + dy
-                            pixels[row_y][start:start + glyph_scale] = bytes([color]) * glyph_scale
-            x += 6 * glyph_scale
+        paint_pixel_text(pixels, text, top, scale=4, face=15, shade=12)
 
     # Frame the crop using only black tiles around the original portrait.
     left, right, top, bottom = 23, 232, 69, 154
@@ -120,23 +201,7 @@ def make_game_over(rom: bytes, spec: dict) -> list[tuple[int, bytes]]:
     for y in range(top + 1, bottom):
         pixels[y][left] = pixels[y][right] = 6
 
-    bank: dict[bytes, int] = {}
-    for y in range(0, height, 8):
-        for x in range(0, width, 8):
-            chunk = [row[x:x + 8] for row in pixels[y:y + 8]]
-            if not any(any(row) for row in chunk):
-                continue
-            cell = y // 8 * 32 + x // 8
-            if tilemap[cell]:
-                raise ValueError("Game-over frame overlaps the portrait")
-            tile = encode_tile(chunk)
-            if tile not in bank:
-                number = next(free_tiles, None)
-                if number is None:
-                    raise ValueError("Not enough game-over title tiles")
-                bank[tile] = number
-                graphics[number * 32:(number + 1) * 32] = tile
-            tilemap[cell] = bank[tile] | 1 << 10
+    place_pixel_tiles(tilemap, graphics, pixels, free_tiles, palette=1)
     return [
         (GAME_OVER_TILEMAP, struct.pack(tilemap_format, *tilemap)),
         (GAME_OVER_GRAPHICS, bytes(graphics)),
@@ -294,6 +359,8 @@ def main() -> int:
     changes, summary = make_patch(rom, config)
     changes.extend(make_game_over(rom, config["game_over"]))
     summary["game_over"] = {"labels": 1}
+    changes.extend(make_opening_caption(rom, config["opening"]))
+    summary["opening"] = {"labels": 1}
     candy_config=json.loads((ROOT/"localization/pt-BR/candy-pilot.json").read_text(encoding="utf-8"))
     candy_changes,candy_summary=make_candy_patch(rom,candy_config)
     changes.extend(candy_changes)

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "rom_profile": "usa-rev1",
-  "scope": "file selection, player-mode selection, the Candy save menu title and the game-over screen; experimental",
+  "scope": "opening caption, file selection, player-mode selection, the Candy save menu title and the game-over screen; experimental",
   "glyph_source": {"offset": "0x3887B2", "format": "4bpp 8x8 tiles, ASCII 0x21..0x5F; pilot scales height to 16 pixels"},
   "file_select": {
     "tilemap": "0x31C2C7", "tilemap_size": "0x5C0", "tilemap_screen_y": 3,
@@ -23,6 +23,9 @@
   },
   "game_over": {
     "title": ["FIM DE", "JOGO"]
+  },
+  "opening": {
+    "caption": "APRESENTA"
   },
   "player_select": {
     "tilemap": "0x2F86BE", "tilemap_size": "0x700", "tilemap_screen_y": 0,

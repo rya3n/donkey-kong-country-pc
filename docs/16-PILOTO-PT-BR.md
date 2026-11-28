@@ -12,6 +12,7 @@ O piloto usa data/usa-rev1-ptbr-pilot/saves/ para progresso próprio. Não carre
 
 | Local | Texto do piloto |
 | --- | --- |
+| Letreiro abaixo da Nintendo na abertura | APRESENTA |
 | Seleção de arquivo | SELEÇÃO DE JOGO |
 | Ação de apagar | APAGAR JOGO |
 | Um jogador | 1 JOGADOR |
@@ -67,6 +68,8 @@ python scripts/verify_rev1_saves.py --rom 'Donkey Kong Country (USA) (Rev 1).sfc
 ```
 
 Os verificadores recusam reutilizar diretórios de saída. Fechar o piloto antes de recompilar ou iniciar o verificador de saves, pois o log e o executável pertencem à mesma pasta de build. A versão habitual pode continuar instalada.
+
+O verificador de menus também confere a faixa **APRESENTA** no quadro 600 da abertura. [Resultado da abertura](15-PT-BR.md#abertura-em-pt-br)
 
 ## Revisão da seleção de jogo e de jogadores
 

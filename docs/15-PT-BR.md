@@ -186,14 +186,14 @@ Doze regiões do manifesto ficam fora do catálogo inicial. Elas sustentam os se
 | Prioridade | Texto | Onde foi confirmado | Próxima ação |
 | --- | --- | --- | --- |
 | Alta | **GAME OVER** | Após perder a última vida em Jungle Hijinxs, quadro 5.073. O ensaio partiu do quadro 4.500 com uma cópia de QA preparada para a última vida. | Localizado como **FIM DE JOGO**, com perda da última vida e volta ao título verificadas. [Resultado](#tela-de-fim-de-partida-em-pt-br) |
-| Média | **PRESENTS** | Abaixo da marca Nintendo na abertura, quadros 360–600 amostrados. | Localizar o rótulo e conferir a abertura. |
+| Média | **PRESENTS** | Abaixo da marca Nintendo na abertura, quadros 360–600 amostrados. | Localizado como **APRESENTA**. [Resultado](#abertura-em-pt-br) |
 | Média | **EXIT** | Placa de saída de Jungle Hijinxs, a partir do quadro 7.950 no roteiro. | Localizar a placa e conferir a leitura em mais de uma fase. |
 | Média | **STOP** e **GO** | Dois estados do tonel de Stop & Go Station, nas capturas `trio-stop` e `before-toggle`. | Localizar os dois rótulos gráficos e conferir qual deles aparece ao acionar o tonel. |
 | Baixa | **Caves** | Placas nos mapas de Kongo Jungle, Gorilla Glacier, Kremkroc Industries Inc. e Chimp Caverns. | Identificar a arte das placas genéricas visíveis nos mapas. |
 
 Foram inspecionados também os seis mapas de mundo, o mapa geral, uma sala de bônus de Jungle Hijinxs e a volta ao título. As marcas Nintendo e Rareware, o nome do jogo, os nomes próprios das áreas e o nome **Kong's Banana Hoard** na placa do depósito seguem a regra editorial de preservar nomes. **Depósito de bananas** descreve o local na fala do Cranky.
 
-A revisão em janela dos menus e o aceite das prévias das 27 dicas de fase permanecem abertos no plano. A auditoria avançou por telas, cenários e capturas com cobertura explícita. P11 e V15–V16 seguem abertas até tratar os textos gráficos confirmados e rever as lacunas do inventário. A próxima tarefa gráfica é o rótulo **PRESENTS** na abertura.
+A revisão em janela dos menus e o aceite das prévias das 27 dicas de fase permanecem abertos no plano. A auditoria avançou por telas, cenários e capturas com cobertura explícita. P11 e V15–V16 seguem abertas até tratar os textos gráficos confirmados e rever as lacunas do inventário. A próxima tarefa gráfica é a placa **EXIT** nas fases.
 
 Para reproduzir a conferência estrutural, use o comando da [auditoria de 23/11](#auditoria-de-cobertura-do-piloto-v15) com o manifesto do build atual. O ensaio visual em Jungle Hijinxs usou o início do [roteiro da campanha](../recipes/usa-rev1/campaign-to-ending-title.inputs). Os 68 testes Python passaram. O relatório em JSON e as capturas ficam em `evidence/2026-11-28/v15-v16-cobertura/`.
 
@@ -208,3 +208,13 @@ O [roteiro de 12.085 quadros](../recipes/usa-rev1/game-over-return.inputs) come�
 Um segundo ensaio partiu de uma cópia de QA em Jungle Hijinxs antes da última perda. Foram comparados 27 pontos do piloto anterior e do atual. A WRAM e a SRAM coincidiram nos 27, e a única diferença de imagem nas amostras foi na tela de fim de partida. As saídas independentes com Start e B voltaram ao título e permitiram reabrir a seleção de jogo.
 
 Para repetir, use o comando da seção [Repetir o percurso](31-INICIO-CAMPANHA-PT-BR.md#repetir-o-percurso) com o roteiro acima, 12.085 quadros e um perfil novo. O roteiro tem SHA-256 `100aa80fea4878c8fe8df86af72679793126382596c5ff2db4bb78c022ab0fb3`. Passaram os 70 testes Python e os três alvos do CTest de cada compilação. As capturas e os relatórios ficam em `evidence/2026-11-28/v16-fim-de-jogo/`.
+
+## Abertura em PT-BR
+
+Em 2026-11-28, o piloto passou a exibir **APRESENTA** abaixo do logo da Nintendo. O letreiro usa letras em pixels com os tons claros da própria cena. O gerador reaproveita os tiles exclusivos da faixa de legenda e conserva os tiles utilizados pelo logo.
+
+Na USA Rev 1, o gerador confere o carregamento do mapa e as duas transferências dos gráficos da abertura. O manifesto acrescenta o mapa da faixa em `0x26C124–0x26C224` e seus gráficos em `0x26E0A4–0x26E4C4`. As 244 regiões já existentes coincidem com as do piloto anterior.
+
+Dois processos Windows sem janela, com perfis vazios, compararam 20 capturas do piloto anterior e do atual. As seis diferenças de imagem ficaram na faixa do letreiro, entre os quadros amostrados 360 e 630, com limites de 74 a 181 em X e de 111 a 139 em Y. O logo e o brilho da Nintendo coincidiram. Também coincidiram a cena da Rareware, a animação do Cranky, a tela de título, a seleção de jogo e de jogadores e a chegada ao mapa de Kongo Jungle no quadro 4.900. A WRAM e a SRAM coincidiram nos 20 pontos.
+
+O [verificador de menus](16-PILOTO-PT-BR.md#reproduzir-os-testes) agora inclui o quadro 600 da abertura. Na comparação com a versão base, o quadro registrou 2.553 pixels alterados dentro da faixa, com estado do jogo e cadeia digital de áudio iguais. Passaram os 71 testes Python e os três alvos do CTest em cada compilação. As capturas e resultados ficam em `evidence/2026-11-28/v16-abertura/`.
