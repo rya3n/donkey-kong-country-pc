@@ -2,6 +2,10 @@
 
 As datas deste histórico usam o fuso America/Sao_Paulo. As entradas mais recentes ficam no início. Este log registra o nosso projeto; as versões do DKC1Recomp são identificadas como versões de terceiros.
 
+## 2026-11-28 — Fim de partida em PT-BR
+
+- O piloto exibe **FIM DE JOGO** quando acabam as vidas. A validação repetiu a perda da última vida em Jungle Hijinxs e a volta ao título. [Resultado e roteiro](docs/15-PT-BR.md#tela-de-fim-de-partida-em-pt-br)
+
 ## 2026-11-28 — Cobertura do PT-BR reconferida
 
 - Conferidos os 346 registros do inventário inicial contra o piloto. São 260 localizados e 86 preservados. Capturas confirmaram textos gráficos em inglês na abertura, no fim de partida, em fases e nos mapas. [Cobertura e pendências](docs/15-PT-BR.md#cobertura-consolidada-e-pendências)

@@ -70,6 +70,32 @@ class PilotTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,"pointer guard"):
             module.make_patch(bytes(4194304),self.config)
 
+    def test_game_over_reuses_tiles_without_overwriting_the_portrait(self):
+        data = bytearray(self.rom)
+        data[0xDEAE:0xDEBB] = bytes.fromhex("a2c400a9aa68a0007022ad99b9")
+        data[0xDEC1:0xDECE] = bytes.fromhex("a2f800a92877a0000722ad99b9")
+        map_start, graphics_start = module.GAME_OVER_TILEMAP, module.GAME_OVER_GRAPHICS
+        for cell, tile in enumerate(range(1, 160)):
+            struct.pack_into("<H", data, map_start + cell * 2, tile)
+        portrait_cell = 10 * 32 + 6
+        struct.pack_into("<H", data, map_start + portrait_cell * 2, 1)
+        data[graphics_start + 32:graphics_start + 64] = bytes([0x55]) * 32
+
+        patches = dict(module.make_game_over(bytes(data), self.config["game_over"]))
+        tilemap = struct.unpack("<896H", patches[map_start])
+        self.assertEqual(len(patches[graphics_start]), module.GAME_OVER_GRAPHICS_BYTES)
+        self.assertEqual(patches[graphics_start][32:64], bytes([0x55]) * 32)
+        self.assertEqual(tilemap[portrait_cell], 1)
+        self.assertEqual(tilemap.count(1), 1)
+        self.assertTrue(any(tilemap[3 * 32:7 * 32]))
+        self.assertTrue(any(tilemap[22 * 32:26 * 32]))
+        self.assertFalse(any(tilemap[:3 * 32]))
+        self.assertFalse(any(tilemap[26 * 32:]))
+
+    def test_bad_game_over_pointer_rejected(self):
+        with self.assertRaisesRegex(ValueError, "game-over DMA pointer guard"):
+            module.make_game_over(self.rom, self.config["game_over"])
+
     def test_unsupported_accent_rejected(self):
         with self.assertRaisesRegex(ValueError,"Unsupported"):
             module.glyph(self.rom,0x3887af,"Ê")

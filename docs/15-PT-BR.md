@@ -181,11 +181,11 @@ Em 2026-11-28, o verificador cruzou os 346 registros do inventário inicial com 
 
 Doze regiões do manifesto ficam fora do catálogo inicial. Elas sustentam os seis rótulos gráficos da [interface revisada](16-PILOTO-PT-BR.md#revisão-da-seleção-de-jogo-e-de-jogadores) e os glifos usados pelo piloto. A cobertura dos 346 registros se refere apenas aos quatro blocos catalogados.
 
-### Textos gráficos confirmados em inglês
+### Textos gráficos confirmados na auditoria
 
 | Prioridade | Texto | Onde foi confirmado | Próxima ação |
 | --- | --- | --- | --- |
-| Alta | **GAME OVER** | Após perder a última vida em Jungle Hijinxs, quadro 5.073. O ensaio partiu do quadro 4.500 com uma cópia de QA preparada para a última vida. | Localizar a tela de fim de partida e verificar a perda da última vida e a volta ao título. |
+| Alta | **GAME OVER** | Após perder a última vida em Jungle Hijinxs, quadro 5.073. O ensaio partiu do quadro 4.500 com uma cópia de QA preparada para a última vida. | Localizado como **FIM DE JOGO**, com perda da última vida e volta ao título verificadas. [Resultado](#tela-de-fim-de-partida-em-pt-br) |
 | Média | **PRESENTS** | Abaixo da marca Nintendo na abertura, quadros 360–600 amostrados. | Localizar o rótulo e conferir a abertura. |
 | Média | **EXIT** | Placa de saída de Jungle Hijinxs, a partir do quadro 7.950 no roteiro. | Localizar a placa e conferir a leitura em mais de uma fase. |
 | Média | **STOP** e **GO** | Dois estados do tonel de Stop & Go Station, nas capturas `trio-stop` e `before-toggle`. | Localizar os dois rótulos gráficos e conferir qual deles aparece ao acionar o tonel. |
@@ -193,6 +193,18 @@ Doze regiões do manifesto ficam fora do catálogo inicial. Elas sustentam os se
 
 Foram inspecionados também os seis mapas de mundo, o mapa geral, uma sala de bônus de Jungle Hijinxs e a volta ao título. As marcas Nintendo e Rareware, o nome do jogo, os nomes próprios das áreas e o nome **Kong's Banana Hoard** na placa do depósito seguem a regra editorial de preservar nomes. **Depósito de bananas** descreve o local na fala do Cranky.
 
-A revisão em janela dos menus e o aceite das prévias das 27 dicas de fase permanecem abertos no plano. A auditoria avançou por telas, cenários e capturas com cobertura explícita. P11 e V15–V16 seguem abertas até tratar os textos gráficos confirmados e rever as lacunas do inventário. A próxima tarefa é a tela de fim de partida.
+A revisão em janela dos menus e o aceite das prévias das 27 dicas de fase permanecem abertos no plano. A auditoria avançou por telas, cenários e capturas com cobertura explícita. P11 e V15–V16 seguem abertas até tratar os textos gráficos confirmados e rever as lacunas do inventário. A próxima tarefa gráfica é o rótulo **PRESENTS** na abertura.
 
 Para reproduzir a conferência estrutural, use o comando da [auditoria de 23/11](#auditoria-de-cobertura-do-piloto-v15) com o manifesto do build atual. O ensaio visual em Jungle Hijinxs usou o início do [roteiro da campanha](../recipes/usa-rev1/campaign-to-ending-title.inputs). Os 68 testes Python passaram. O relatório em JSON e as capturas ficam em `evidence/2026-11-28/v15-v16-cobertura/`.
+
+## Tela de fim de partida em PT-BR
+
+Em 2026-11-28, o piloto passou a exibir **FIM DE JOGO** ao perder a última vida. A ilustração e o letreiro inglês compartilham os mesmos tiles na arte original. O novo letreiro ocupa duas faixas pretas, com um recorte central da ilustração emoldurado entre elas.
+
+O gerador confere os dois carregamentos da USA Rev 1 e reaproveita tiles que ficaram livres com a mudança de layout. O manifesto acrescenta as regiões `0x387728–0x387E28` para o mapa de tiles e `0x0468AA–0x04ACAA` para os gráficos. As 242 regiões anteriores coincidem com o manifesto anterior. Os dados do piloto são gerados localmente e aplicados à cópia em memória.
+
+O [roteiro de 12.085 quadros](../recipes/usa-rev1/game-over-return.inputs) começa no menu em perfis novos, entra em Jungle Hijinxs em um jogador e perde as vidas em seis tentativas. No quadro 9.384, **FIM DE JOGO** estava visível. Um toque em Start iniciou a volta e o roteiro confirmou a tela de título no quadro 12.085. A versão base e o piloto coincidiram no framebuffer final, na WRAM, na VRAM, na SRAM e na cadeia de áudio do percurso.
+
+Um segundo ensaio partiu de uma cópia de QA em Jungle Hijinxs antes da última perda. Foram comparados 27 pontos do piloto anterior e do atual. A WRAM e a SRAM coincidiram nos 27, e a única diferença de imagem nas amostras foi na tela de fim de partida. As saídas independentes com Start e B voltaram ao título e permitiram reabrir a seleção de jogo.
+
+Para repetir, use o comando da seção [Repetir o percurso](31-INICIO-CAMPANHA-PT-BR.md#repetir-o-percurso) com o roteiro acima, 12.085 quadros e um perfil novo. O roteiro tem SHA-256 `100aa80fea4878c8fe8df86af72679793126382596c5ff2db4bb78c022ab0fb3`. Passaram os 70 testes Python e os três alvos do CTest de cada compilação. As capturas e os relatórios ficam em `evidence/2026-11-28/v16-fim-de-jogo/`.
