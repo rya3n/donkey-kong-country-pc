@@ -98,7 +98,7 @@ Estes critérios propostos dão forma verificável à meta de PT-BR e abertura d
 | V18 | Abertura direta | Após a preparação inicial definida, abrir o executável inicia o jogo sem terminal ou nova seleção de ROM. [Ensaio das compilações atuais](#abertura-direta-no-windows-v18) |
 | V19 | Pacote de aplicativo | Testar em ambiente Windows sem ferramentas de desenvolvimento, incluindo caminho com espaços/acentos, saves e preferências entre sessões. [Preferência de imagem validada nos builds locais](#preferência-de-imagem-no-windows-v19) |
 
-A V15 avançou na auditoria dos 346 registros do catálogo parcial. O manifesto do piloto cobre os 217 intervalos de diálogos. As demais telas e falas seguem em revisão em contexto. [Resultado da auditoria V15](15-PT-BR.md#auditoria-de-cobertura-do-piloto-v15)
+A auditoria V15–V16 confirmou 260 registros localizados e 86 preservados entre os 346 do inventário inicial. O piloto carregou 242 regiões em memória. As capturas confirmaram rótulos gráficos em inglês na abertura, no fim de partida, em fases e nos mapas. A próxima validação começa pela tela de fim de partida. [Cobertura e pendências](15-PT-BR.md#cobertura-consolidada-e-pendências)
 
 Na V16, o título **SALVAR COM A CANDY** passou na revisão em tela. O teste confirmou que a alteração visual ficou na faixa do título, que a volta ao mapa e os saves coincidiram e que a reabertura a frio funcionou. A diferença digital de áudio da V17 após confirmar o slot ficou igual à medida no piloto anterior. [Teste e limites](15-PT-BR.md#título-integrado-no-piloto)
 

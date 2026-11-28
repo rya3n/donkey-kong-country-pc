@@ -1,10 +1,6 @@
 # Preparação da tradução PT-BR
 
-Iniciada em 2026-11-05 por autorização do usuário, com a orientação de preservar nomes importantes e o contexto do jogo. Esta etapa produz inventário, glossário e rascunhos. A campanha completa permanece pendente; o executável jogável não recebeu alterações de texto.
-
-Atualização posterior: os menus foram localizados e um build experimental separado recebeu cinco rótulos gráficos em PT-BR. O executável habitual e os 12 rascunhos de falas permanecem como antes. Ver [Piloto dos menus](16-PILOTO-PT-BR.md). O relatório abaixo registra a extração inicial.
-
-Em 2026-11-06, duas falas da Candy receberam redação revista e foram integradas ao piloto, sem aceite humano ainda. As outras dez permanecem fora do runtime. Ver [Falas da Candy](17-CANDY-PT-BR.md).
+O piloto da USA Rev 1 reúne 217 diálogos em português brasileiro, seis rótulos de menu, 11 textos da apresentação do elenco e os rótulos dos 32 registros de créditos. Em 2026-11-28, a auditoria conferiu o catálogo no executável e registrou as lacunas de texto gráfico. [Cobertura atual e pendências](#cobertura-consolidada-e-pendências).
 
 ## Regra editorial
 
@@ -33,9 +29,9 @@ O leitor próprio confere tamanho e SHA-256 exatos antes de ler a ROM. Os limite
 
 Nessas regiões, o bit alto marca o último caractere de uma linha; parte dos blocos separa mensagens com zero. O leitor mantém linhas, offsets e comprimentos originais. Um caractere/controle desconhecido ou um limite incompleto interrompe a leitura; não é descartado silenciosamente.
 
-Seleção de arquivo, modos de jogadores, texto desenhado como gráfico, instruções fora desses blocos e eventuais duplicatas continuam por localizar. Os 346 registros não constituem um inventário completo do jogo.
+O inventário inicial abrange quatro blocos de texto. Menus, instruções desenhadas em gráficos e demais regiões são conferidos à parte.
 
-## Trabalho realizado
+## Resultados da extração inicial
 
 - Extraído catálogo privado de 346 registros, com identidade da ROM e campos de revisão.
 - Criados 12 rascunhos editoriais: duas saudações de Cranky, quatro falas de Funky e seis falas de Candy. São propostas de texto, ainda sem revisão em tela, quebras de linha ou codificação de acentos aprovadas.
@@ -57,7 +53,7 @@ O inventário recusa sobrescrever um arquivo existente. Para nova extração, es
 
 Evidências desta execução: evidence/2026-11-05/pt-BR/. Catálogos locais: experimental/usa-rev1/pt-BR/. Não há patch de tradução ou alteração no runtime nesta entrega.
 
-## Próxima etapa técnica
+## Etapa prevista após a extração inicial
 
 Localizar menus e suas tabelas/fontes na Rev 1, verificar os glifos de PT-BR e o espaço por linha, e definir como integrar dados traduzidos sem alterar endereços de código ou a identidade da ROM original. Depois, realizar um piloto visual separado, comparar execução, áudio e saves, e revisar as falas em tela. A cobertura de campanha continua registrada no plano de validação; a preparação editorial não a aprova automaticamente.
 
@@ -170,3 +166,33 @@ Em 2026-11-26, o piloto passou a exibir **SALVAR COM A CANDY** acima dos slots. 
 No quadro 4.800, os 1.594 pixels diferentes ficaram na faixa do título. A leitura da captura confirmou o texto inteiro acima dos slots. A WRAM, a SRAM e a cadeia de áudio coincidiram com as do piloto anterior na fala, no menu e na volta ao mapa. As capturas da seleção de arquivo e dos modos de jogo foram idênticas às do piloto anterior. A versão base e o novo piloto gravaram o mesmo save de 2.048 bytes.
 
 O teste de persistência confirmou o save e a reabertura a frio em processos novos no executável Windows e no runner sem janela. Os 65 testes Python e os três alvos do CTest de cada compilação passaram. As evidências ficam em `evidence/2026-11-26/v16-candy-title/`. A revisão de elenco e créditos continua em V15–V16.
+
+## Cobertura consolidada e pendências
+
+Em 2026-11-28, o verificador cruzou os 346 registros do inventário inicial com as 242 regiões do manifesto do piloto. O executável sem janela registrou o mesmo SHA-256 do conjunto de alterações (`68a14ea6659b0bdf2da020517a67f5675afbc807d9ed17a4fd88a75c18d7eaee`) ao rodar 600 quadros com a ROM USA Rev 1. Os campos de revisão do rascunho local descrevem o inventário editorial de origem. As contagens abaixo vêm do manifesto e das verificações em jogo.
+
+| Grupo | Localizados | Preservados | Evidência |
+| --- | ---: | ---: | --- |
+| Diálogos | 217 | 0 | 8 da Candy, 13 do Funky e 196 do Cranky, incluindo 27 dicas de fase. Cada registro tem um intervalo exato no manifesto. [Diálogos do Cranky](30-DIALOGOS-CRANKY-PT-BR.md) |
+| Mapa | 0 | 50 | 49 nomes e o marcador reservado `ERROR`. Os 50 intervalos estão fora das regiões alteradas. |
+| Apresentação do elenco | 11 | 36 | Sete títulos e quatro falas cobertos por intervalos exatos. Os outros 36 registros são nomes próprios. [Elenco](#apresentação-do-elenco-em-pt-br) |
+| Créditos | 32 | — | Sete registros no navio e 25 no encerramento, agrupados em dois intervalos. Os rótulos foram localizados e as atribuições preservadas. [Navio](#créditos-do-navio-em-pt-br) · [Encerramento](#créditos-reais-em-pt-br) |
+| **Total no inventário inicial** | **260** | **86** | **346 registros** |
+
+Doze regiões do manifesto ficam fora do catálogo inicial. Elas sustentam os seis rótulos gráficos da [interface revisada](16-PILOTO-PT-BR.md#revisão-da-seleção-de-jogo-e-de-jogadores) e os glifos usados pelo piloto. A cobertura dos 346 registros se refere apenas aos quatro blocos catalogados.
+
+### Textos gráficos confirmados em inglês
+
+| Prioridade | Texto | Onde foi confirmado | Próxima ação |
+| --- | --- | --- | --- |
+| Alta | **GAME OVER** | Após perder a última vida em Jungle Hijinxs, quadro 5.073. O ensaio partiu do quadro 4.500 com uma cópia de QA preparada para a última vida. | Localizar a tela de fim de partida e verificar a perda da última vida e a volta ao título. |
+| Média | **PRESENTS** | Abaixo da marca Nintendo na abertura, quadros 360–600 amostrados. | Localizar o rótulo e conferir a abertura. |
+| Média | **EXIT** | Placa de saída de Jungle Hijinxs, a partir do quadro 7.950 no roteiro. | Localizar a placa e conferir a leitura em mais de uma fase. |
+| Média | **STOP** e **GO** | Dois estados do tonel de Stop & Go Station, nas capturas `trio-stop` e `before-toggle`. | Localizar os dois rótulos gráficos e conferir qual deles aparece ao acionar o tonel. |
+| Baixa | **Caves** | Placas nos mapas de Kongo Jungle, Gorilla Glacier, Kremkroc Industries Inc. e Chimp Caverns. | Identificar a arte das placas genéricas visíveis nos mapas. |
+
+Foram inspecionados também os seis mapas de mundo, o mapa geral, uma sala de bônus de Jungle Hijinxs e a volta ao título. As marcas Nintendo e Rareware, o nome do jogo, os nomes próprios das áreas e o nome **Kong's Banana Hoard** na placa do depósito seguem a regra editorial de preservar nomes. **Depósito de bananas** descreve o local na fala do Cranky.
+
+A revisão em janela dos menus e o aceite das prévias das 27 dicas de fase permanecem abertos no plano. A auditoria avançou por telas, cenários e capturas com cobertura explícita. P11 e V15–V16 seguem abertas até tratar os textos gráficos confirmados e rever as lacunas do inventário. A próxima tarefa é a tela de fim de partida.
+
+Para reproduzir a conferência estrutural, use o comando da [auditoria de 23/11](#auditoria-de-cobertura-do-piloto-v15) com o manifesto do build atual. O ensaio visual em Jungle Hijinxs usou o início do [roteiro da campanha](../recipes/usa-rev1/campaign-to-ending-title.inputs). Os 68 testes Python passaram. O relatório em JSON e as capturas ficam em `evidence/2026-11-28/v15-v16-cobertura/`.

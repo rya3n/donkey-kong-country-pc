@@ -2,6 +2,10 @@
 
 As datas deste histórico usam o fuso America/Sao_Paulo. As entradas mais recentes ficam no início. Este log registra o nosso projeto; as versões do DKC1Recomp são identificadas como versões de terceiros.
 
+## 2026-11-28 — Cobertura do PT-BR reconferida
+
+- Conferidos os 346 registros do inventário inicial contra o piloto. São 260 localizados e 86 preservados. Capturas confirmaram textos gráficos em inglês na abertura, no fim de partida, em fases e nos mapas. [Cobertura e pendências](docs/15-PT-BR.md#cobertura-consolidada-e-pendências)
+
 ## 2026-11-27 — Falas finais do Cranky em PT-BR
 
 - Revisadas as 16 falas finais e ajustadas 15 redações. A revisão cobriu o fim da campanha principal, a variante de 101% e as falas de primeiro e segundo lugar de Red Team e Yellow Team. [Resultados](docs/30-DIALOGOS-CRANKY-PT-BR.md#falas-do-encerramento-em-contexto)
