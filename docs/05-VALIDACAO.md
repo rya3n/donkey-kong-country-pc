@@ -104,6 +104,8 @@ A tela **FIM DE JOGO** foi conferida após a perda da última vida em Jungle Hij
 
 **APRESENTA** aparece abaixo do logo da Nintendo. As diferenças de imagem ficaram na faixa do letreiro. A animação seguinte, o título, os menus e a chegada a Kongo Jungle coincidiram com o piloto anterior. [Abertura](15-PT-BR.md#abertura-em-pt-br)
 
+A placa **SAÍDA** foi conferida em Jungle Hijinxs e Ropey Rampage. As duas fases voltaram ao mapa com a mesma imagem e o mesmo estado de jogo nas comparações. [Placa de saída](15-PT-BR.md#placa-de-saída-em-pt-br)
+
 Na V16, o título **SALVAR COM A CANDY** passou na revisão em tela. O teste confirmou que a alteração visual ficou na faixa do título, que a volta ao mapa e os saves coincidiram e que a reabertura a frio funcionou. A diferença digital de áudio da V17 após confirmar o slot ficou igual à medida no piloto anterior. [Teste e limites](15-PT-BR.md#título-integrado-no-piloto)
 
 Os sete registros dos créditos do navio passaram na revisão em jogo. A rolagem preservou a posição das atribuições, e a luta retomou até o encerramento com o mesmo save final. [Créditos do navio](15-PT-BR.md#créditos-do-navio-em-pt-br)

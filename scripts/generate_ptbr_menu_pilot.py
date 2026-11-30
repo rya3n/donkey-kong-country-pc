@@ -23,6 +23,19 @@ GAME_OVER_TILEMAP = 0x387728
 GAME_OVER_GRAPHICS = 0x0468AA
 GAME_OVER_TILEMAP_BYTES = 0x700
 GAME_OVER_GRAPHICS_BYTES = 0x4400
+EXIT_SIGN_GRAPHICS = 0x022D0C
+SIGN_SPRITE_HEADER = bytes.fromhex("02060400000a10046e5d7e5d6f6d776d7f6d866d7b757c7d")
+SIGN_TILES = (
+    (0, 0), (8, 0), (16, 0), (24, 0),
+    (1, 16), (9, 16), (17, 16), (24, 16), (13, 24), (14, 32),
+    (0, 8), (8, 8), (16, 8), (24, 8),
+)
+SIGN_LETTERS = {
+    "S": ("0111", "1000", "1000", "0110", "0001", "0001", "1110"),
+    "A": ("0110", "1001", "1001", "1111", "1001", "1001", "1001"),
+    "Í": ("001", "010", "000", "111", "010", "010", "010", "010", "010", "111"),
+    "D": ("1110", "1001", "1001", "1001", "1001", "1001", "1110"),
+}
 PIXEL_LETTERS = {
     "A": ("01110", "10001", "10001", "11111", "10001", "10001", "10001"),
     "F": ("11111", "10000", "10000", "11110", "10000", "10000", "10000"),
@@ -69,6 +82,69 @@ def encode_tile(pixels: list[list[int]]) -> bytes:
             for plane in range(4):
                 out[(plane//2)*16 + y*2 + plane%2] |= ((value >> plane) & 1) << (7-x)
     return bytes(out)
+
+
+def decode_tile(data: bytes) -> list[list[int]]:
+    return [[sum(((data[y * 2 + plane // 2 * 16 + plane % 2] >> (7 - x)) & 1) << plane
+                 for plane in range(4)) for x in range(8)] for y in range(8)]
+
+
+def make_exit_sign(rom: bytes, spec: dict) -> tuple[int, bytes]:
+    arrow, exit_sign = 0x022B34, EXIT_SIGN_GRAPHICS
+    if any(rom[start - len(SIGN_SPRITE_HEADER):start] != SIGN_SPRITE_HEADER
+           for start in (arrow, exit_sign)):
+        raise ValueError("Rev 1 sign sprite header guard failed")
+    label = spec["label"]
+    if len(label) != 5 or any(letter not in SIGN_LETTERS for letter in label):
+        raise ValueError("Exit sign requires five supported letters")
+    boards = []
+    for start in (arrow, exit_sign):
+        panel = [[0] * 32 for _ in range(24)]
+        for tile, (x0, y0) in reversed(list(enumerate(SIGN_TILES))):
+            if y0 >= len(panel):
+                continue
+            for y, row in enumerate(decode_tile(rom[start + tile * 32:start + (tile + 1) * 32])):
+                for x, value in enumerate(row):
+                    if value:
+                        panel[y0 + y][x0 + x] = value
+        boards.append(panel)
+    arrow_board, old_board = boards
+    board = [row[:] for row in old_board]
+    for y, row in enumerate(old_board[:20]):
+        for x, color in enumerate(row):
+            if color < 11:
+                continue
+            wood = arrow_board[y][x]
+            if not 1 <= wood <= 7:
+                # In the arrow itself, get the wood tone from the nearby sign pixels.
+                adjacent = ((x - 1, y), (x + 1, y), (x, y - 1), (x, y + 1), (x - 2, y), (x + 2, y))
+                neighbors = (old_board[ny][nx] for nx, ny in adjacent if 0 <= nx < 32 and 0 <= ny < 24)
+                wood = next((value for value in neighbors if 1 <= value <= 7), 4)
+            board[y][x] = wood
+    x0 = 5
+    for letter in label:
+        glyph_rows = SIGN_LETTERS[letter]
+        top = 9 - (x0 - 5) // 5 - (len(glyph_rows) - 7)
+        for y, row in enumerate(glyph_rows, top):
+            for x, pixel in enumerate(row, x0):
+                if pixel == "1":
+                    if not old_board[y][x]:
+                        raise ValueError("Exit lettering exceeds the wooden panel")
+                    board[y][x] = 14
+        x0 += len(glyph_rows[0]) + 1
+
+    graphics = bytearray(rom[exit_sign:exit_sign + len(SIGN_TILES) * 32])
+    for tile, (x0, y0) in enumerate(SIGN_TILES):
+        if y0 >= len(board):
+            continue
+        start = tile * 32
+        pixels = decode_tile(graphics[start:start + 32])
+        for y, row in enumerate(pixels):
+            for x, value in enumerate(row):
+                if value and old_board[y0 + y][x0 + x] != board[y0 + y][x0 + x]:
+                    row[x] = board[y0 + y][x0 + x]
+        graphics[start:start + 32] = encode_tile(pixels)
+    return exit_sign, bytes(graphics)
 
 
 def write_glyph(graphics: bytearray, tiles: tuple[int, int], pixels: list[list[int]]) -> None:
@@ -361,6 +437,8 @@ def main() -> int:
     summary["game_over"] = {"labels": 1}
     changes.extend(make_opening_caption(rom, config["opening"]))
     summary["opening"] = {"labels": 1}
+    changes.append(make_exit_sign(rom, config["exit_sign"]))
+    summary["exit_sign"] = {"labels": 1}
     candy_config=json.loads((ROOT/"localization/pt-BR/candy-pilot.json").read_text(encoding="utf-8"))
     candy_changes,candy_summary=make_candy_patch(rom,candy_config)
     changes.extend(candy_changes)

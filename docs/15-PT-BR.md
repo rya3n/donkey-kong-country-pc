@@ -187,13 +187,13 @@ Doze regiões do manifesto ficam fora do catálogo inicial. Elas sustentam os se
 | --- | --- | --- | --- |
 | Alta | **GAME OVER** | Após perder a última vida em Jungle Hijinxs, quadro 5.073. O ensaio partiu do quadro 4.500 com uma cópia de QA preparada para a última vida. | Localizado como **FIM DE JOGO**, com perda da última vida e volta ao título verificadas. [Resultado](#tela-de-fim-de-partida-em-pt-br) |
 | Média | **PRESENTS** | Abaixo da marca Nintendo na abertura, quadros 360–600 amostrados. | Localizado como **APRESENTA**. [Resultado](#abertura-em-pt-br) |
-| Média | **EXIT** | Placa de saída de Jungle Hijinxs, a partir do quadro 7.950 no roteiro. | Localizar a placa e conferir a leitura em mais de uma fase. |
+| Média | **EXIT** | Placa de saída de Jungle Hijinxs, a partir do quadro 7.950 no roteiro. | Localizada como **SAÍDA** e conferida também em Ropey Rampage. [Resultado](#placa-de-saída-em-pt-br) |
 | Média | **STOP** e **GO** | Dois estados do tonel de Stop & Go Station, nas capturas `trio-stop` e `before-toggle`. | Localizar os dois rótulos gráficos e conferir qual deles aparece ao acionar o tonel. |
 | Baixa | **Caves** | Placas nos mapas de Kongo Jungle, Gorilla Glacier, Kremkroc Industries Inc. e Chimp Caverns. | Identificar a arte das placas genéricas visíveis nos mapas. |
 
 Foram inspecionados também os seis mapas de mundo, o mapa geral, uma sala de bônus de Jungle Hijinxs e a volta ao título. As marcas Nintendo e Rareware, o nome do jogo, os nomes próprios das áreas e o nome **Kong's Banana Hoard** na placa do depósito seguem a regra editorial de preservar nomes. **Depósito de bananas** descreve o local na fala do Cranky.
 
-A revisão em janela dos menus e o aceite das prévias das 27 dicas de fase permanecem abertos no plano. A auditoria avançou por telas, cenários e capturas com cobertura explícita. P11 e V15–V16 seguem abertas até tratar os textos gráficos confirmados e rever as lacunas do inventário. A próxima tarefa gráfica é a placa **EXIT** nas fases.
+A revisão em janela dos menus e o aceite das prévias das 27 dicas de fase permanecem abertos no plano. A auditoria avançou por telas, cenários e capturas com cobertura explícita. P11 e V15–V16 seguem abertas até tratar os textos gráficos confirmados e rever as lacunas do inventário. A próxima tarefa gráfica são os dois estados do tonel de Stop & Go Station.
 
 Para reproduzir a conferência estrutural, use o comando da [auditoria de 23/11](#auditoria-de-cobertura-do-piloto-v15) com o manifesto do build atual. O ensaio visual em Jungle Hijinxs usou o início do [roteiro da campanha](../recipes/usa-rev1/campaign-to-ending-title.inputs). Os 68 testes Python passaram. O relatório em JSON e as capturas ficam em `evidence/2026-11-28/v15-v16-cobertura/`.
 
@@ -218,3 +218,13 @@ Na USA Rev 1, o gerador confere o carregamento do mapa e as duas transferências
 Dois processos Windows sem janela, com perfis vazios, compararam 20 capturas do piloto anterior e do atual. As seis diferenças de imagem ficaram na faixa do letreiro, entre os quadros amostrados 360 e 630, com limites de 74 a 181 em X e de 111 a 139 em Y. O logo e o brilho da Nintendo coincidiram. Também coincidiram a cena da Rareware, a animação do Cranky, a tela de título, a seleção de jogo e de jogadores e a chegada ao mapa de Kongo Jungle no quadro 4.900. A WRAM e a SRAM coincidiram nos 20 pontos.
 
 O [verificador de menus](16-PILOTO-PT-BR.md#reproduzir-os-testes) agora inclui o quadro 600 da abertura. Na comparação com a versão base, o quadro registrou 2.553 pixels alterados dentro da faixa, com estado do jogo e cadeia digital de áudio iguais. Passaram os 71 testes Python e os três alvos do CTest em cada compilação. As capturas e resultados ficam em `evidence/2026-11-28/v16-abertura/`.
+
+## Placa de saída em PT-BR
+
+Em 2026-11-29, a placa passou a exibir **SAÍDA**. O gerador aplica letras estreitas acompanhando a inclinação da placa e deixa espaço acima do Í. A madeira, o poste e a transparência do sprite vêm da ROM local. A alteração ocupa os 448 bytes dos gráficos da placa de saída, em `0x022D0C–0x022ECC`. As 246 regiões anteriores do manifesto coincidiram com as do piloto anterior.
+
+O [roteiro da campanha](../recipes/usa-rev1/campaign-to-reptile-rumble.inputs) partiu do menu com perfis isolados. A comparação com o piloto anterior confirmou o texto em Jungle Hijinxs nos quadros 7.950 e 8.050 e em Ropey Rampage nos quadros 12.350, 12.550 e 12.750. As diferenças de imagem ficaram no letreiro. A WRAM e a SRAM coincidiram nos oito pontos inspecionados, incluindo as voltas ao mapa nos quadros 8.659 e 13.121. Ropey Rampage ficou selecionada ao final, com três vidas e 69 bananas.
+
+O teste sem janela da base e do piloto até o quadro 13.121 confirmou a mesma imagem final, WRAM, SRAM e cadeia de áudio. O total bruto de VRAM diferiu. O teste de abertura do executável Windows rodou 120 quadros com um perfil de QA, áudio disponível e saída normal. Os binários verificados foram copiados para `build/ptbr-pilot`, o caminho do atalho habitual. Passaram os seis pontos do verificador de menus, os 72 testes Python e os três alvos CTest em cada configuração. As capturas e resultados ficam em `evidence/2026-11-29/v16-placa-saida/`.
+
+Para repetir o percurso, use o [comando de replay](31-INICIO-CAMPANHA-PT-BR.md#repetir-o-percurso) com um dos quadros acima e um perfil novo. O piloto deste ensaio foi recompilado em Windows com Clang 23.1.6 do LLVM MinGW UCRT já presente no E: e CMake portátil 3.31.6, pois o MSVC e o CMake do ambiente anterior estavam indisponíveis. O caminho do CMake portátil é `experimental/usa-rev1/toolchain/cmake-3.31.6-windows-x86_64/bin/`.

@@ -20,6 +20,7 @@ O piloto usa data/usa-rev1-ptbr-pilot/saves/ para progresso próprio. Não carre
 | Equipe | 2 JOGADORES / EQUIPE |
 | Título interno do menu de salvamento | SALVAR COM A CANDY |
 | Fim de partida | FIM DE JOGO |
+| Placa de saída nas fases | SAÍDA |
 
 Em 2026-11-26, o piloto recebeu o título da Candy com uma sexta região de interface. O título usa um tilemap próprio e reaproveita tiles exclusivos nos gráficos da seleção de arquivo. A validação conferiu os slots, a volta ao mapa e a reabertura do save. [Resultado da integração](15-PT-BR.md#título-integrado-no-piloto)
 

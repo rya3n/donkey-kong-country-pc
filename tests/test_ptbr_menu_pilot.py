@@ -125,6 +125,27 @@ class PilotTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,"Unsupported"):
             module.glyph(self.rom,0x3887af,"Ê")
 
+    def test_exit_sign_preserves_post_and_fits_the_accent(self):
+        data = bytearray(self.rom)
+        source = module.EXIT_SIGN_GRAPHICS
+        header = module.SIGN_SPRITE_HEADER
+        wood = module.encode_tile([[4] * 8 for _ in range(8)])
+        for start in (0x022B34, source):
+            data[start - len(header):start] = header
+            data[start:start + 14 * 32] = wood * 14
+        offset, graphics = module.make_exit_sign(bytes(data), self.config["exit_sign"])
+        self.assertEqual(offset, source)
+        self.assertEqual(len(graphics), 14 * 32)
+        self.assertEqual(graphics[8 * 32:10 * 32], wood * 2)
+        panel = [[0] * 32 for _ in range(16)]
+        for n, (x0, y0) in enumerate(module.SIGN_TILES):
+            if y0 < 16:
+                for y, row in enumerate(module.decode_tile(graphics[n * 32:(n + 1) * 32])):
+                    panel[y0 + y][x0:x0 + 8] = row
+        self.assertEqual(panel[4][17], 14)
+        self.assertEqual(panel[5][16], 14)
+        self.assertEqual(panel[6][16], 4)
+
     def test_accent_marks_fit_cell(self):
         for c in "ÃÇ":
             glyph=module.glyph(self.rom,0x3887af,c)
