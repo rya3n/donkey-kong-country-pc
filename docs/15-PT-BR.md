@@ -189,11 +189,12 @@ Doze regiões do manifesto ficam fora do catálogo inicial. Elas sustentam os se
 | Média | **PRESENTS** | Abaixo da marca Nintendo na abertura, quadros 360–600 amostrados. | Localizado como **APRESENTA**. [Resultado](#abertura-em-pt-br) |
 | Média | **EXIT** | Placa de saída de Jungle Hijinxs, a partir do quadro 7.950 no roteiro. | Localizada como **SAÍDA** e conferida também em Ropey Rampage. [Resultado](#placa-de-saída-em-pt-br) |
 | Média | **STOP** e **GO** | Dois estados do tonel de Stop & Go Station, nas capturas `trio-stop` e `before-toggle`. | Localizados como **PARE** e **SIGA**. A troca foi conferida durante a travessia. [Resultado](#tonel-de-stop--go-station-em-pt-br) |
-| Baixa | **Caves** | Placas nos mapas de Kongo Jungle, Gorilla Glacier, Kremkroc Industries Inc. e Chimp Caverns. | Identificar a arte das placas genéricas visíveis nos mapas. |
+| Baixa | **Caves** | Placas nos mapas de Kongo Jungle, Gorilla Glacier, Kremkroc Industries Inc. e Chimp Caverns. | Localizadas como **GRUTAS** e conferidas nos quatro mapas. [Resultado](#placas-de-cavernas-em-pt-br) |
+| Baixa | **Mine** e **Exit** | Letreiros fixos ao redor da mina no mapa de Chimp Caverns. | Identificar os gráficos e conferir a leitura no mapa. |
 
 Foram inspecionados também os seis mapas de mundo, o mapa geral, uma sala de bônus de Jungle Hijinxs e a volta ao título. As marcas Nintendo e Rareware, o nome do jogo, os nomes próprios das áreas e o nome **Kong's Banana Hoard** na placa do depósito seguem a regra editorial de preservar nomes. **Depósito de bananas** descreve o local na fala do Cranky.
 
-A revisão em janela dos menus e o aceite das prévias das 27 dicas de fase permanecem abertos no plano. A auditoria avançou por telas, cenários e capturas com cobertura explícita. P11 e V15–V16 seguem abertas até tratar os textos gráficos confirmados e rever as lacunas do inventário. A próxima tarefa gráfica é identificar as placas genéricas **Caves** nos mapas.
+A revisão em janela dos menus e o aceite das prévias das 27 dicas de fase permanecem abertos no plano. A auditoria avançou por telas, cenários e capturas com cobertura explícita. P11 e V15–V16 seguem abertas até tratar os textos gráficos confirmados e rever as lacunas do inventário. A próxima tarefa gráfica é localizar **Mine** e **Exit** no mapa de Chimp Caverns.
 
 Para reproduzir a conferência estrutural, use o comando da [auditoria de 23/11](#auditoria-de-cobertura-do-piloto-v15) com o manifesto do build atual. O ensaio visual em Jungle Hijinxs usou o início do [roteiro da campanha](../recipes/usa-rev1/campaign-to-ending-title.inputs). Os 68 testes Python passaram. O relatório em JSON e as capturas ficam em `evidence/2026-11-28/v15-v16-cobertura/`.
 
@@ -236,3 +237,18 @@ Em 2026-11-29, o tonel recebeu os rótulos **PARE** e **SIGA**. O gerador redese
 Dois processos de QA restauraram o mesmo snapshot isolado no mapa de Monkey Mines, no quadro 50.416, e executaram o restante do [roteiro de Stop & Go Station](../recipes/usa-rev1/campaign-to-millstone-mayhem-map.inputs). **SIGA** apareceu no quadro 53.291 antes do acionamento, **PARE** no quadro 53.367 após o acionamento, e **SIGA** voltou a aparecer no quadro 54.052. A saída e a seleção final de Millstone Mayhem coincidiram nos quadros 55.149 e 55.451, com cinco vidas e 93 bananas.
 
 Nos 21 pontos comparados, a WRAM, a SRAM, a paleta e os atributos de sprite coincidiram. As diferenças de imagem ficaram na faixa do letreiro. A rota foi testada sem janela. A abertura do novo executável Windows rodou 120 quadros em um perfil de QA, com dispositivo de áudio reconhecido e cadência de 60,0988 Hz. Os binários verificados estão no caminho do atalho habitual. Passaram os seis pontos do verificador de menus, os 73 testes Python e os três alvos CTest. As capturas e resultados ficam em `evidence/2026-11-29/v16-tonel-stop-go/`.
+
+## Placas de cavernas em PT-BR
+
+Em 2026-11-30, quatro placas genéricas **Caves** receberam o letreiro **GRUTAS**. A escolha cabe na placa menor com espaço entre as letras. O gerador usa os tons de madeira de cada placa e acompanha a inclinação do letreiro. Os 38 tiles alterados acrescentam 1.216 bytes ao manifesto. As 249 regiões anteriores, os mapas de tiles e as paletas coincidiram.
+
+| Mapa | Quadro conferido | Fase selecionada | Pixels alterados |
+| --- | ---: | --- | ---: |
+| Kongo Jungle | 4.020 | Jungle Hijinxs | 221 |
+| Gorilla Glacier | 98.116 | Snow Barrel Blast | 213 |
+| Kremkroc Industries Inc. | 137.241 | Oil Drum Alley | 119 |
+| Chimp Caverns | 185.078 | Tanked Up Trouble | 180 |
+
+O teste de Kongo Jungle partiu do menu com o [roteiro de abertura](../recipes/usa-rev1/boot-to-jungle.inputs). Nos outros três casos, o piloto anterior e o atual retomaram o mesmo snapshot de QA no mapa geral. O botão B abriu o mapa local. As 12 capturas coincidiram em WRAM, SRAM, paleta e atributos de sprite. As diferenças na VRAM e na imagem ficaram nos pixels previstos de cada placa. O mapa geral e a entrada em Jungle Hijinxs ficaram visualmente idênticos.
+
+O percurso foi reproduzido sem janela. O executável Windows passou pelo teste de abertura de 120 quadros com áudio reconhecido e cadência de 60,0988 Hz. Os binários verificados estão no caminho do atalho habitual. Passaram os 74 testes Python, os três alvos CTest e os seis pontos do verificador de menus. As capturas e a comparação ficam em `evidence/2026-11-30/v16-placas-cavernas/`.

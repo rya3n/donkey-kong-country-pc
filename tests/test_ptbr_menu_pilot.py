@@ -166,6 +166,23 @@ class PilotTests(unittest.TestCase):
                 self.assertEqual([[bool(color) for color in row] for row in tile],
                                  [[bool(color) for color in row] for row in original])
 
+    def test_cave_sign_rejects_a_tile_shared_elsewhere_on_map(self):
+        data = bytearray(self.rom)
+        for tilemap, graphics, _, _, _, palettes in module.CAVE_SIGN_LAYOUTS:
+            palette, (_, _, wood) = next(iter(palettes.items()))
+            tile = module.encode_tile([[wood[0]] * 8 for _ in range(8)])
+            for index in range(896):
+                struct.pack_into("<H", data, tilemap + index * 2, index | palette << 10)
+            data[graphics:graphics + 896 * 32] = tile * 896
+        spec = self.config["cave_signs"]
+        patches = module.make_cave_signs(bytes(data), spec)
+        self.assertTrue(patches)
+        tilemap, graphics, _, _, _, palettes = module.CAVE_SIGN_LAYOUTS[0]
+        offset = patches[0][0]
+        struct.pack_into("<H", data, tilemap, (offset - graphics) // 32 | next(iter(palettes)) << 10)
+        with self.assertRaisesRegex(ValueError, "reused"):
+            module.make_cave_signs(bytes(data), spec)
+
     def test_accent_marks_fit_cell(self):
         for c in "ÃÇ":
             glyph=module.glyph(self.rom,0x3887af,c)

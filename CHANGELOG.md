@@ -2,6 +2,10 @@
 
 As datas deste histórico usam o fuso America/Sao_Paulo. As entradas mais recentes ficam no início. Este log registra o nosso projeto; as versões do DKC1Recomp são identificadas como versões de terceiros.
 
+## 2026-11-30 — Placas de cavernas em PT-BR
+
+- As placas **Caves** exibem **GRUTAS** em Kongo Jungle, Gorilla Glacier, Kremkroc Industries Inc. e Chimp Caverns. Os quatro mapas foram conferidos no piloto. [Resultado](docs/15-PT-BR.md#placas-de-cavernas-em-pt-br)
+
 ## 2026-11-29 — Tonel de Stop & Go Station em PT-BR
 
 - O tonel mostra **PARE** em vermelho e **SIGA** em verde. O replay confirmou a troca após o acionamento, a travessia e a volta ao mapa. [Resultado](docs/15-PT-BR.md#tonel-de-stop--go-station-em-pt-br)

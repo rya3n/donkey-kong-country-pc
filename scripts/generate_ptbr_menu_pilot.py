@@ -6,6 +6,7 @@ The input ROM and generated CPU translation units remain untouched.
 from __future__ import annotations
 
 import argparse
+from collections import Counter
 import hashlib
 import json
 from pathlib import Path
@@ -49,6 +50,27 @@ BARREL_LETTERS = {
     "R": ("11110", "11011", "11011", "11110", "11100", "11010", "11011"),
     "S": ("01111", "11000", "11000", "01110", "00011", "00011", "11110"),
 }
+CAVE_SIGN_LETTERS = {
+    "G": ("011", "100", "101", "101", "011"),
+    "R": ("110", "101", "110", "101", "101"),
+    "U": ("101", "101", "101", "101", "111"),
+    "T": ("111", "010", "010", "010", "010"),
+    "A": ("010", "101", "111", "101", "101"),
+    "S": ("011", "100", "010", "001", "110"),
+}
+# BG1 tilemap and graphics, paint surface (x, y, width, height, slope),
+# lettering origin, size, and each palette's (new ink, old ink, wood) indices.
+CAVE_SIGN_LAYOUTS = (
+    (0x050912, 0x051012, (162, 158, 38, 14, 4), (167, 162), True,
+     {7: (6, (5, 6, 7, 8, 9), (10, 11, 12, 13, 14)),
+      0: (4, (4, 5), (9, 10)), 3: (8, (7, 8, 9, 10), (4, 5, 6))}),
+    (0x040000, 0x370000, (27, 138, 35, 10, 15), (30, 141), True,
+     {2: (8, (6, 7, 8, 9), (3, 4, 5))}),
+    (0x320000, 0x320700, (52, 104, 28, 9, 0), (54, 106), False,
+     {2: (13, (11, 12, 13), (8, 9, 10))}),
+    (0x110000, 0x110701, (2, 57, 31, 9, 8), (6, 59), False,
+     {2: (5, (5, 6, 7), (8, 9))}),
+)
 PIXEL_LETTERS = {
     "A": ("01110", "10001", "10001", "11111", "10001", "10001", "10001"),
     "F": ("11111", "10000", "10000", "11110", "10000", "10000", "10000"),
@@ -239,6 +261,75 @@ def make_stop_go_barrel(rom: bytes, spec: dict) -> list[tuple[int, bytes]]:
                     if color and board[by][bx] != replacement[by][bx]:
                         row[x] = replacement[by][bx]
         patches.append((start, b"".join(map(encode_tile, pixels))))
+    return patches
+
+
+def make_cave_signs(rom: bytes, spec: dict) -> list[tuple[int, bytes]]:
+    label = spec["label"]
+    if len(label) != 6 or any(letter not in CAVE_SIGN_LETTERS for letter in label):
+        raise ValueError("Cave sign requires six supported letters")
+    patches = []
+    for tilemap, graphics, (left, top, width, height, slope), origin, large, paints in CAVE_SIGN_LAYOUTS:
+        words = struct.unpack_from("<896H", rom, tilemap)
+        tile_counts = Counter(word & 0x3ff for word in words)
+        # A four-pixel margin supplies wood samples next to the old paint.
+        offsets = {}
+        palettes = {}
+        pixels = {}
+        for ty in range((top - 4) // 8, (top + height + width // (slope or width) + 4) // 8 + 1):
+            for tx in range(max(0, left - 4) // 8, (left + width + 4) // 8 + 1):
+                entry = words[ty * 32 + tx]
+                offset = graphics + (entry & 0x3ff) * 32
+                offsets[tx, ty] = offset
+                tile = decode_tile(rom[offset:offset + 32])
+                if entry & 0x4000:
+                    tile = [row[::-1] for row in tile]
+                if entry & 0x8000:
+                    tile = tile[::-1]
+                for y, row in enumerate(tile, ty * 8):
+                    for x, color in enumerate(row, tx * 8):
+                        pixels[x, y] = color
+                        palettes[x, y] = (entry >> 10) & 7
+
+        painted = pixels.copy()
+        for x in range(left, left + width):
+            start = top + ((x - left) // slope if slope else 0)
+            for y in range(start, start + height):
+                palette = palettes[x, y]
+                if palette not in paints:
+                    continue
+                _, old_ink, wood = paints[palette]
+                if pixels[x, y] not in old_ink:
+                    continue
+                nearby = ((nx, ny) for d in range(1, 5)
+                          for nx, ny in ((x, y - d), (x, y + d), (x - d, y), (x + d, y))
+                          if palettes.get((nx, ny)) == palette)
+                painted[x, y] = next((pixels[pos] for pos in nearby if pixels[pos] in wood), wood[1])
+
+        x0, y0 = origin
+        for letter in label:
+            rows = CAVE_SIGN_LETTERS[letter]
+            if large:
+                rows = [row[0] + row[1] * 2 + row[2] for row in (rows[0], *rows, rows[-1])]
+            for dy, row in enumerate(rows):
+                for x, pixel in enumerate(row, x0):
+                    if pixel != "1":
+                        continue
+                    y = y0 + dy + ((x - origin[0]) // slope if slope else 0)
+                    palette = palettes[x, y]
+                    if palette not in paints or not pixels[x, y]:
+                        raise ValueError("Cave lettering exceeds the wooden panel")
+                    painted[x, y] = paints[palette][0]
+            x0 += len(rows[0]) + 1
+
+        for (tx, ty), offset in offsets.items():
+            coordinates = [[(tx * 8 + x, ty * 8 + y) for x in range(8)] for y in range(8)]
+            if all(painted[p] == pixels[p] for row in coordinates for p in row):
+                continue
+            entry = words[ty * 32 + tx]
+            if tile_counts[entry & 0x3ff] != 1 or entry & 0xc000:
+                raise ValueError("Cave lettering changed a reused or flipped map tile")
+            patches.append((offset, encode_tile([[painted[p] for p in row] for row in coordinates])))
     return patches
 
 
@@ -513,6 +604,8 @@ def main() -> int:
     summary["exit_sign"] = {"labels": 1}
     changes.extend(make_stop_go_barrel(rom, config["stop_go_barrel"]))
     summary["stop_go_barrel"] = {"labels": 2}
+    changes.extend(make_cave_signs(rom, config["cave_signs"]))
+    summary["cave_signs"] = {"labels": len(CAVE_SIGN_LAYOUTS)}
     candy_config=json.loads((ROOT/"localization/pt-BR/candy-pilot.json").read_text(encoding="utf-8"))
     candy_changes,candy_summary=make_candy_patch(rom,candy_config)
     changes.extend(candy_changes)
