@@ -2,6 +2,10 @@
 
 As datas deste histórico usam o fuso America/Sao_Paulo. As entradas mais recentes ficam no início. Este log registra o nosso projeto; as versões do DKC1Recomp são identificadas como versões de terceiros.
 
+## 2026-11-29 — Tonel de Stop & Go Station em PT-BR
+
+- O tonel mostra **PARE** em vermelho e **SIGA** em verde. O replay confirmou a troca após o acionamento, a travessia e a volta ao mapa. [Resultado](docs/15-PT-BR.md#tonel-de-stop--go-station-em-pt-br)
+
 ## 2026-11-29 — Placa de saída em PT-BR
 
 - A placa das fases exibe **SAÍDA**. A leitura e a volta ao mapa foram verificadas em Jungle Hijinxs e Ropey Rampage. [Resultado](docs/15-PT-BR.md#placa-de-saída-em-pt-br)

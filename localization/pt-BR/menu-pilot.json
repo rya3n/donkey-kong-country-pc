@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "rom_profile": "usa-rev1",
-  "scope": "opening caption, menus, the game-over screen and exit signage; experimental",
+  "scope": "opening caption, menus, the game-over screen and stage signage; experimental",
   "glyph_source": {"offset": "0x3887B2", "format": "4bpp 8x8 tiles, ASCII 0x21..0x5F; pilot scales height to 16 pixels"},
   "file_select": {
     "tilemap": "0x31C2C7", "tilemap_size": "0x5C0", "tilemap_screen_y": 3,
@@ -29,6 +29,10 @@
   },
   "exit_sign": {
     "label": "SAÍDA"
+  },
+  "stop_go_barrel": {
+    "stop": "PARE",
+    "go": "SIGA"
   },
   "player_select": {
     "tilemap": "0x2F86BE", "tilemap_size": "0x700", "tilemap_screen_y": 0,

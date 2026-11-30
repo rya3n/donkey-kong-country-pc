@@ -146,6 +146,26 @@ class PilotTests(unittest.TestCase):
         self.assertEqual(panel[5][16], 14)
         self.assertEqual(panel[6][16], 4)
 
+    def test_stop_go_barrel_keeps_its_silhouette_in_both_states(self):
+        data = bytearray(self.rom)
+        wood = module.encode_tile([[4] * 8 for _ in range(8)])
+        bottom = module.encode_tile([[0] + [4] * 7] + [[4] * 8 for _ in range(6)] + [[0] * 8])
+        for start, signature in module.STOP_GO_SPRITES.values():
+            header = bytes.fromhex(signature)
+            data[start - len(header):start] = header
+            data[start:start + 19 * 32] = wood * 8 + bottom * 3 + wood * 8
+        patches = module.make_stop_go_barrel(bytes(data), self.config["stop_go_barrel"])
+        self.assertEqual([start for start, _ in patches], [0x381428, 0x227D18])
+        for start, graphics in patches:
+            self.assertEqual(len(graphics), 19 * 32)
+            self.assertNotEqual(graphics, data[start:start + len(graphics)])
+            self.assertEqual(graphics[8 * 32:11 * 32], bottom * 3)
+            for offset in range(0, len(graphics), 32):
+                tile = module.decode_tile(graphics[offset:offset + 32])
+                original = module.decode_tile(data[start + offset:start + offset + 32])
+                self.assertEqual([[bool(color) for color in row] for row in tile],
+                                 [[bool(color) for color in row] for row in original])
+
     def test_accent_marks_fit_cell(self):
         for c in "ÃÇ":
             glyph=module.glyph(self.rom,0x3887af,c)

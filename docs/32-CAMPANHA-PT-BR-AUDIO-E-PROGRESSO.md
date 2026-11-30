@@ -285,6 +285,8 @@ O rastreio confirmou cinco vidas desde a entrada até a saída de Stop & Go Stat
 
 Para repetir, use o mesmo comando de reprodução em um perfil novo, com 55.451 quadros e o roteiro de Millstone Mayhem. A próxima etapa começa pela entrada na fase.
 
+Na revisão da sinalização, dois pilotos compararam a travessia a partir de um estado de QA no mapa. A troca de **SIGA** para **PARE** e o avanço a Millstone Mayhem foram confirmados. [Tonel em PT-BR](15-PT-BR.md#tonel-de-stop--go-station-em-pt-br)
+
 ## Saída de Millstone Mayhem
 
 O [roteiro de 60.409 quadros](../recipes/usa-rev1/campaign-to-neckys-nuts-map.inputs) preserva os 55.451 quadros até o mapa de Millstone Mayhem. A sequência passa pelas mós e pelos Kritters, ativa o barril de checkpoint e ajusta a corrida e os saltos para atravessar os vãos. No último, Diddy ganha distância rolando antes de saltar. O mapa aparece com Cranky's Cabin selecionada. Um toque à direita seleciona Necky's Nuts, a fase de Master Necky.

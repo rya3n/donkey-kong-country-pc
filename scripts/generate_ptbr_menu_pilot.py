@@ -36,6 +36,19 @@ SIGN_LETTERS = {
     "Í": ("001", "010", "000", "111", "010", "010", "010", "010", "010", "111"),
     "D": ("1110", "1001", "1001", "1001", "1001", "1001", "1110"),
 }
+STOP_GO_SPRITES = {
+    "stop": (0x381428, "04030800000b1008715f716f7e5f7e6f747f7c7f847f"),
+    "go": (0x227D18, "04030800000b10087e6f716f715f7e5f747f7c7f837f"),
+}
+BARREL_LETTERS = {
+    "A": ("01110", "11011", "11011", "11111", "11111", "11011", "11011"),
+    "E": ("11111", "11000", "11000", "11110", "11000", "11000", "11111"),
+    "G": ("01111", "11000", "11000", "11011", "11011", "11011", "01111"),
+    "I": ("01110", "00100", "00100", "00100", "00100", "00100", "01110"),
+    "P": ("11110", "11011", "11011", "11110", "11000", "11000", "11000"),
+    "R": ("11110", "11011", "11011", "11110", "11100", "11010", "11011"),
+    "S": ("01111", "11000", "11000", "01110", "00011", "00011", "11110"),
+}
 PIXEL_LETTERS = {
     "A": ("01110", "10001", "10001", "11111", "10001", "10001", "10001"),
     "F": ("11111", "10000", "10000", "11110", "10000", "10000", "10000"),
@@ -168,6 +181,65 @@ def paint_pixel_text(
                         row_y = top + y * scale + dy
                         pixels[row_y][start:start + scale] = bytes([color]) * scale
         x += 6 * scale
+
+
+def make_stop_go_barrel(rom: bytes, spec: dict) -> list[tuple[int, bytes]]:
+    patches = []
+    for state, (start, signature) in STOP_GO_SPRITES.items():
+        header = bytes.fromhex(signature)
+        if rom[start - len(header):start] != header:
+            raise ValueError(f"Rev 1 {state} barrel sprite header guard failed")
+        label = spec[state]
+        if len(label) != 4 or any(letter not in BARREL_LETTERS for letter in label):
+            raise ValueError("Barrel label requires four supported letters")
+
+        # Four 16×16 objects followed by three 8×8 objects. The second row
+        # of each large object is stored after the first eleven tiles.
+        positions = [(x - 0x71, y - 0x5F) for x, y in struct.iter_unpack("BB", header[8:])]
+        tiles = [(x + dx, y) for x, y in positions[:4] for dx in (0, 8)]
+        tiles += positions[4:] + [(x, y + 8) for x, y in tiles]
+        pixels = [decode_tile(rom[start + i * 32:start + (i + 1) * 32]) for i in range(len(tiles))]
+        board = [[0] * 29 for _ in range(40)]
+        for (x0, y0), tile in reversed(list(zip(tiles, pixels))):
+            for y, row in enumerate(tile, y0):
+                for x, color in enumerate(row, x0):
+                    if color:
+                        board[y][x] = color
+
+        stop = state == "stop"
+        top, ink_floor = (16, 13) if stop else (20, 11)
+        first_row, last_row = (14, 32) if stop else (18, 29)
+        row_heights = (2,) * 7 if stop else (2, 1, 1, 2, 1, 1, 2)
+        lettering = zip(*(BARREL_LETTERS[letter] for letter in label))
+        replacement = [row[:] for row in board]
+        for y in range(first_row, last_row):
+            for x, color in enumerate(board[y]):
+                if color < ink_floor:
+                    continue
+                # Fill the removed paint using the closest visible wood tone.
+                neighbors = ((nx, ny) for d in range(1, 10) for nx, ny in
+                             ((x, y - d), (x, y + d), (x - d, y), (x + d, y))
+                             if 0 <= nx < len(board[0]) and 0 <= ny < len(board))
+                replacement[y][x] = next((board[ny][nx] for nx, ny in neighbors
+                                          if 0 < board[ny][nx] < ink_floor), 4)
+        for letters, height in zip(lettering, row_heights):
+            for x, pixel in enumerate("0".join(letters), 3):
+                if pixel == "1":
+                    y = top - abs(x - 14) // 8
+                    for dy in range(height):
+                        if not board[y + dy][x]:
+                            raise ValueError("Barrel lettering exceeds the wooden panel")
+                        replacement[y + dy][x] = 15
+            top += height
+
+        for (x0, y0), tile in zip(tiles, pixels):
+            for y, row in enumerate(tile):
+                for x, color in enumerate(row):
+                    bx, by = x0 + x, y0 + y
+                    if color and board[by][bx] != replacement[by][bx]:
+                        row[x] = replacement[by][bx]
+        patches.append((start, b"".join(map(encode_tile, pixels))))
+    return patches
 
 
 def place_pixel_tiles(
@@ -439,6 +511,8 @@ def main() -> int:
     summary["opening"] = {"labels": 1}
     changes.append(make_exit_sign(rom, config["exit_sign"]))
     summary["exit_sign"] = {"labels": 1}
+    changes.extend(make_stop_go_barrel(rom, config["stop_go_barrel"]))
+    summary["stop_go_barrel"] = {"labels": 2}
     candy_config=json.loads((ROOT/"localization/pt-BR/candy-pilot.json").read_text(encoding="utf-8"))
     candy_changes,candy_summary=make_candy_patch(rom,candy_config)
     changes.extend(candy_changes)
