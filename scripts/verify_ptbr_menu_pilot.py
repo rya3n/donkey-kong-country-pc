@@ -9,7 +9,7 @@ import os
 from pathlib import Path
 import subprocess
 from generate_ptbr_menu_pilot import (
-    make_cave_signs, make_exit_sign, make_game_over, make_opening_caption, make_patch, make_stop_go_barrel,
+    make_cave_signs, make_chimp_mine_signs, make_exit_sign, make_game_over, make_opening_caption, make_patch, make_stop_go_barrel,
 )
 from generate_ptbr_candy_pilot import make_candy_patch
 from generate_ptbr_cast import make_cast_patches
@@ -58,6 +58,7 @@ def main() -> int:
     patches.append(make_exit_sign(original_rom, config["exit_sign"]))
     patches.extend(make_stop_go_barrel(original_rom, config["stop_go_barrel"]))
     patches.extend(make_cave_signs(original_rom, config["cave_signs"]))
+    patches.extend(make_chimp_mine_signs(original_rom, config["chimp_mine_signs"]))
     candy_config=json.loads((ROOT/"localization/pt-BR/candy-pilot.json").read_text(encoding="utf-8"))
     candy_patches,_=make_candy_patch(original_rom,candy_config)
     patches+=candy_patches

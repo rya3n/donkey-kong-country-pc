@@ -183,6 +183,44 @@ class PilotTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "reused"):
             module.make_cave_signs(bytes(data), spec)
 
+    def test_chimp_mine_signs_build_and_validate_tile_constraints(self):
+        data = bytearray(self.rom)
+        for index in range(896):
+            struct.pack_into("<H", data, module.CHIMP_TILEMAP + index * 2, index | (7 << 10))
+        wood7 = module.encode_tile([[2] * 8 for _ in range(8)])
+        data[module.CHIMP_GRAPHICS:module.CHIMP_GRAPHICS + 896 * 32] = wood7 * 896
+        wood4 = module.encode_tile([[11] * 8 for _ in range(8)])
+        for ty in range(16, 19):
+            for tx in range(16, 20):
+                idx = ty * 32 + tx
+                struct.pack_into("<H", data, module.CHIMP_TILEMAP + idx * 2, idx | (4 << 10))
+                data[module.CHIMP_GRAPHICS + idx * 32:module.CHIMP_GRAPHICS + (idx + 1) * 32] = wood4
+        right_idx = 21 * 32 + 23
+        struct.pack_into("<H", data, module.CHIMP_TILEMAP + right_idx * 2, right_idx | (4 << 10))
+        data[module.CHIMP_GRAPHICS + right_idx * 32:module.CHIMP_GRAPHICS + (right_idx + 1) * 32] = wood4
+
+        spec = self.config["chimp_mine_signs"]
+        patches = module.make_chimp_mine_signs(bytes(data), spec)
+        self.assertTrue(patches)
+        self.assertIn((module.CHIMP_TILEMAP + right_idx * 2, struct.pack("<H", right_idx | (7 << 10))), patches)
+        self.assertFalse(any(offset == module.CHIMP_TILEMAP + right_idx * 2 and len(b) > 2 for offset, b in patches))
+
+        # Reused tile must be rejected
+        reused = bytearray(data)
+        struct.pack_into("<H", reused, module.CHIMP_TILEMAP, (17 * 32 + 17) | (4 << 10))
+        with self.assertRaisesRegex(ValueError, "reused"):
+            module.make_chimp_mine_signs(bytes(reused), spec)
+
+        # Flipped tile must be rejected
+        flipped = bytearray(data)
+        struct.pack_into("<H", flipped, module.CHIMP_TILEMAP + (22 * 32 + 15) * 2, (22 * 32 + 15) | (7 << 10) | 0x4000)
+        with self.assertRaisesRegex(ValueError, "flipped"):
+            module.make_chimp_mine_signs(bytes(flipped), spec)
+
+        # Invalid label rejected
+        with self.assertRaisesRegex(ValueError, "Chimp Exit"):
+            module.make_chimp_mine_signs(bytes(data), {**spec, "exit": "EXIT"})
+
     def test_accent_marks_fit_cell(self):
         for c in "ÃÇ":
             glyph=module.glyph(self.rom,0x3887af,c)

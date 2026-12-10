@@ -37,6 +37,11 @@
   "cave_signs": {
     "label": "GRUTAS"
   },
+  "chimp_mine_signs": {
+    "mine": "MINA",
+    "exit": "SAÍDA",
+    "entrance_suffix": "RADA"
+  },
   "player_select": {
     "tilemap": "0x2F86BE", "tilemap_size": "0x700", "tilemap_screen_y": 0,
     "graphics": "0x2F8DBE", "graphics_size": "0x24E0",

@@ -58,6 +58,20 @@ CAVE_SIGN_LETTERS = {
     "A": ("010", "101", "111", "101", "101"),
     "S": ("011", "100", "010", "001", "110"),
 }
+CHIMP_TILEMAP = 0x110000
+CHIMP_GRAPHICS = 0x110701
+CHIMP_EXIT_RIGHT_PAL_MAP = {1: 7, 2: 8, 11: 3, 12: 2, 13: 1, 14: 8}
+CHIMP_SIGN_LETTERS = {
+    "M": ("10001", "11011", "10101", "10001", "10001"),
+    "I": ("111", "010", "010", "010", "111"),
+    "Í": ("1", "1", "1", "1", "1"),
+    "N": ("1001", "1101", "1011", "1001", "1001"),
+    "A": ("010", "101", "111", "101", "101"),
+    "A_WIDE": ("0110", "1001", "1111", "1001", "1001"),
+    "S": ("011", "100", "010", "001", "110"),
+    "D": ("110", "101", "101", "101", "110"),
+    "R": ("110", "101", "110", "101", "101"),
+}
 # BG1 tilemap and graphics, paint surface (x, y, width, height, slope),
 # lettering origin, size, and each palette's (new ink, old ink, wood) indices.
 CAVE_SIGN_LAYOUTS = (
@@ -330,6 +344,167 @@ def make_cave_signs(rom: bytes, spec: dict) -> list[tuple[int, bytes]]:
             if tile_counts[entry & 0x3ff] != 1 or entry & 0xc000:
                 raise ValueError("Cave lettering changed a reused or flipped map tile")
             patches.append((offset, encode_tile([[painted[p] for p in row] for row in coordinates])))
+    return patches
+
+
+def make_chimp_mine_signs(rom: bytes, spec: dict) -> list[tuple[int, bytes]]:
+    mine_label = spec["mine"]
+    exit_label = spec["exit"]
+    entrance_label = spec["entrance_suffix"]
+    if len(mine_label) != 4 or any(c not in "MINA" for c in mine_label):
+        raise ValueError("Chimp Mine sign requires four supported letters")
+    if len(exit_label) != 5 or any(c not in "SAÍD" for c in exit_label):
+        raise ValueError("Chimp Exit sign requires five supported letters")
+    if len(entrance_label) != 4 or any(c not in "RAD" for c in entrance_label):
+        raise ValueError("Chimp Entrance suffix requires four supported letters")
+
+    words = list(struct.unpack_from("<896H", rom, CHIMP_TILEMAP))
+    tile_counts = Counter(word & 0x3ff for word in words)
+    patches: list[tuple[int, bytes]] = []
+
+    # Remap tile (23, 21) from palette 4 to palette 7 so SAÍDA keeps uniform red ink
+    # up to x=184 without changing the appearance of the surrounding wood/shadow.
+    right_cell = 21 * 32 + 23
+    right_entry = words[right_cell]
+    right_tile_idx = right_entry & 0x3ff
+    if tile_counts[right_tile_idx] != 1 or right_entry & 0xc000:
+        raise ValueError("Chimp Exit right tile is reused or flipped")
+    right_pal = (right_entry >> 10) & 7
+    if right_pal == 4:
+        right_offset = CHIMP_GRAPHICS + right_tile_idx * 32
+        right_pixels = decode_tile(rom[right_offset:right_offset + 32])
+        converted = []
+        for row in right_pixels:
+            new_row = []
+            for color in row:
+                if color not in CHIMP_EXIT_RIGHT_PAL_MAP:
+                    raise ValueError(f"Unexpected color index {color} in Chimp Exit right tile")
+                new_row.append(CHIMP_EXIT_RIGHT_PAL_MAP[color])
+            converted.append(new_row)
+        words[right_cell] = right_tile_idx | (7 << 10)
+        patches.append((CHIMP_TILEMAP + right_cell * 2, struct.pack("<H", words[right_cell])))
+        tile_override = {right_tile_idx: converted}
+    elif right_pal == 7:
+        tile_override = {}
+    else:
+        raise ValueError("Unexpected palette on Chimp Exit right tile")
+
+    def load_region(tx0: int, tx1: int, ty0: int, ty1: int):
+        offsets, palettes, pixels = {}, {}, {}
+        for ty in range(ty0, ty1 + 1):
+            for tx in range(tx0, tx1 + 1):
+                entry = words[ty * 32 + tx]
+                if entry & 0xc000:
+                    raise ValueError("Chimp sign tile is flipped")
+                tile_idx = entry & 0x3ff
+                if tile_counts[tile_idx] != 1:
+                    raise ValueError("Chimp sign tile is reused elsewhere on map")
+                offset = CHIMP_GRAPHICS + tile_idx * 32
+                offsets[tx, ty] = offset
+                tile = tile_override.get(tile_idx) or decode_tile(rom[offset:offset + 32])
+                pal = (entry >> 10) & 7
+                for dy, row in enumerate(tile):
+                    for dx, color in enumerate(row):
+                        x, y = tx * 8 + dx, ty * 8 + dy
+                        pixels[x, y] = color
+                        palettes[x, y] = pal
+        return offsets, palettes, pixels
+
+    def erase_old_ink(pixels, palettes, x0, y0, x1, y1, rules):
+        painted = pixels.copy()
+        for y in range(y0, y1):
+            for x in range(x0, x1):
+                pal = palettes[x, y]
+                if pal not in rules:
+                    continue
+                old_ink, wood = rules[pal]
+                if pixels[x, y] not in old_ink:
+                    continue
+                nearby = (
+                    (nx, ny)
+                    for d in range(1, 5)
+                    for nx, ny in ((x, y - d), (x, y + d), (x - d, y), (x + d, y))
+                    if palettes.get((nx, ny)) == pal
+                )
+                painted[x, y] = next((pixels[pos] for pos in nearby if pixels[pos] in wood), wood[0])
+        return painted
+
+    def commit_tiles(offsets, pixels, painted):
+        for (tx, ty), offset in offsets.items():
+            coords = [[(tx * 8 + x, ty * 8 + y) for x in range(8)] for y in range(8)]
+            tile_idx = words[ty * 32 + tx] & 0x3ff
+            if tile_idx not in tile_override and all(painted[p] == pixels[p] for row in coords for p in row):
+                continue
+            patches.append((offset, encode_tile([[painted[p] for p in row] for row in coords])))
+
+    # 1) Mine -> MINA (x=133..157, y=135..144)
+    offsets, palettes, pixels = load_region(16, 19, 16, 18)
+    painted = erase_old_ink(
+        pixels, palettes, 133, 136, 158, 144,
+        {4: ((13, 14, 15), (11, 12)), 2: ((5,), (6, 7))},
+    )
+    x0, y0 = 136, 137
+    mine_ink = {4: 14, 2: 5}
+    for letter in mine_label:
+        key = "A_WIDE" if letter == "A" else letter
+        rows = CHIMP_SIGN_LETTERS[key]
+        for dy, row in enumerate(rows):
+            for x, px in enumerate(row, x0):
+                if px != "1":
+                    continue
+                y = y0 + dy + (x - 136) // 16
+                pal = palettes[x, y]
+                if pal not in mine_ink or not pixels[x, y]:
+                    raise ValueError("Chimp Mine lettering exceeds the wooden panel")
+                painted[x, y] = mine_ink[pal]
+        x0 += len(rows[0]) + 1
+    commit_tiles(offsets, pixels, painted)
+
+    # 2) Exit -> SAÍDA (x=168..184, y=168..177)
+    offsets, palettes, pixels = load_region(21, 23, 21, 22)
+    painted = erase_old_ink(
+        pixels, palettes, 168, 168, 185, 177,
+        {7: ((14, 15), (2, 3, 1, 4))},
+    )
+    x0, y0 = 168, 171
+    for letter in exit_label:
+        rows = CHIMP_SIGN_LETTERS[letter]
+        for dy, row in enumerate(rows):
+            for x, px in enumerate(row, x0):
+                if px != "1":
+                    continue
+                y = y0 + dy
+                if palettes[x, y] != 7 or not pixels[x, y]:
+                    raise ValueError("Chimp Exit lettering exceeds the wooden panel")
+                painted[x, y] = 15
+        if letter == "Í":
+            for ax, ay in ((x0 + 1, y0 - 3), (x0, y0 - 2)):
+                if palettes[ax, ay] != 7 or not pixels[ax, ay]:
+                    raise ValueError("Chimp Exit accent exceeds the wooden panel")
+                painted[ax, ay] = 15
+        x0 += len(rows[0]) + 1
+    commit_tiles(offsets, pixels, painted)
+
+    # 3) ...rance -> ...RADA (x=120..135, y=176..181)
+    offsets, palettes, pixels = load_region(15, 16, 22, 22)
+    painted = erase_old_ink(
+        pixels, palettes, 120, 176, 136, 182,
+        {7: ((14, 15), (2, 1, 3))},
+    )
+    x0, y0 = 121, 176
+    for letter in entrance_label:
+        rows = CHIMP_SIGN_LETTERS[letter]
+        for dy, row in enumerate(rows):
+            for x, px in enumerate(row, x0):
+                if px != "1":
+                    continue
+                y = y0 + dy
+                if palettes[x, y] != 7 or not pixels[x, y]:
+                    raise ValueError("Chimp Entrance lettering exceeds the wooden panel")
+                painted[x, y] = 15
+        x0 += len(rows[0]) + 1
+    commit_tiles(offsets, pixels, painted)
+
     return patches
 
 
@@ -606,6 +781,8 @@ def main() -> int:
     summary["stop_go_barrel"] = {"labels": 2}
     changes.extend(make_cave_signs(rom, config["cave_signs"]))
     summary["cave_signs"] = {"labels": len(CAVE_SIGN_LAYOUTS)}
+    changes.extend(make_chimp_mine_signs(rom, config["chimp_mine_signs"]))
+    summary["chimp_mine_signs"] = {"labels": 3}
     candy_config=json.loads((ROOT/"localization/pt-BR/candy-pilot.json").read_text(encoding="utf-8"))
     candy_changes,candy_summary=make_candy_patch(rom,candy_config)
     changes.extend(candy_changes)

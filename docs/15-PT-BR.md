@@ -190,11 +190,11 @@ Doze regiões do manifesto ficam fora do catálogo inicial. Elas sustentam os se
 | Média | **EXIT** | Placa de saída de Jungle Hijinxs, a partir do quadro 7.950 no roteiro. | Localizada como **SAÍDA** e conferida também em Ropey Rampage. [Resultado](#placa-de-saída-em-pt-br) |
 | Média | **STOP** e **GO** | Dois estados do tonel de Stop & Go Station, nas capturas `trio-stop` e `before-toggle`. | Localizados como **PARE** e **SIGA**. A troca foi conferida durante a travessia. [Resultado](#tonel-de-stop--go-station-em-pt-br) |
 | Baixa | **Caves** | Placas nos mapas de Kongo Jungle, Gorilla Glacier, Kremkroc Industries Inc. e Chimp Caverns. | Localizadas como **GRUTAS** e conferidas nos quatro mapas. [Resultado](#placas-de-cavernas-em-pt-br) |
-| Baixa | **Mine** e **Exit** | Letreiros fixos ao redor da mina no mapa de Chimp Caverns. | Identificar os gráficos e conferir a leitura no mapa. |
+| Baixa | **Mine**, **Exit** e **...rance** | Letreiros fixos ao redor da mina no mapa de Chimp Caverns. | Localizados como **MINA**, **SAÍDA** e **...RADA** e conferidos em jogo. [Resultado](#placas-da-mina-em-chimp-caverns-em-pt-br) |
 
 Foram inspecionados também os seis mapas de mundo, o mapa geral, uma sala de bônus de Jungle Hijinxs e a volta ao título. As marcas Nintendo e Rareware, o nome do jogo, os nomes próprios das áreas e o nome **Kong's Banana Hoard** na placa do depósito seguem a regra editorial de preservar nomes. **Depósito de bananas** descreve o local na fala do Cranky.
 
-A revisão em janela dos menus e o aceite das prévias das 27 dicas de fase permanecem abertos no plano. A auditoria avançou por telas, cenários e capturas com cobertura explícita. P11 e V15–V16 seguem abertas até tratar os textos gráficos confirmados e rever as lacunas do inventário. A próxima tarefa gráfica é localizar **Mine** e **Exit** no mapa de Chimp Caverns.
+A revisão em janela dos menus (P18) e o aceite das prévias das 27 dicas de fase (P23–P28) permanecem como etapas de conferência humana ao vivo. Os textos gráficos confirmados nesta auditoria foram todos localizados e verificados em capturas nativas.
 
 Para reproduzir a conferência estrutural, use o comando da [auditoria de 23/11](#auditoria-de-cobertura-do-piloto-v15) com o manifesto do build atual. O ensaio visual em Jungle Hijinxs usou o início do [roteiro da campanha](../recipes/usa-rev1/campaign-to-ending-title.inputs). Os 68 testes Python passaram. O relatório em JSON e as capturas ficam em `evidence/2026-11-28/v15-v16-cobertura/`.
 
@@ -252,3 +252,13 @@ Em 2026-11-30, quatro placas genéricas **Caves** receberam o letreiro **GRUTAS*
 O teste de Kongo Jungle partiu do menu com o [roteiro de abertura](../recipes/usa-rev1/boot-to-jungle.inputs). Nos outros três casos, o piloto anterior e o atual retomaram o mesmo snapshot de QA no mapa geral. O botão B abriu o mapa local. As 12 capturas coincidiram em WRAM, SRAM, paleta e atributos de sprite. As diferenças na VRAM e na imagem ficaram nos pixels previstos de cada placa. O mapa geral e a entrada em Jungle Hijinxs ficaram visualmente idênticos.
 
 O percurso foi reproduzido sem janela. O executável Windows passou pelo teste de abertura de 120 quadros com áudio reconhecido e cadência de 60,0988 Hz. Os binários verificados estão no caminho do atalho habitual. Passaram os 74 testes Python, os três alvos CTest e os seis pontos do verificador de menus. As capturas e a comparação ficam em `evidence/2026-11-30/v16-placas-cavernas/`.
+
+## Placas da mina em Chimp Caverns em PT-BR
+
+Em 2026-12-10, os três letreiros fixos ao redor da mina no mapa de Chimp Caverns receberam localização no piloto PT-BR: **Mine** passou a **MINA**, **Exit** passou a **SAÍDA** (com acento agudo acima do Í e tinta vermelha uniforme) e o trecho visível **...rance** (atrás da escada) passou a **...RADA**.
+
+O gerador preserva todas as 287 regiões anteriores do manifesto e acrescenta 11 regiões em Chimp Caverns (uma palavra de tilemap de 2 bytes em `0x11056E` para estender a paleta vermelha à margem direita da placa `SAÍDA` sem alterar o fundo, e 10 tiles de 32 bytes somando 320 bytes). Todos os nomes próprios do mapa — inclusive **Chimp Caverns** e **Tanked Up Trouble** — foram preservados.
+
+A comparação antes/depois a partir do snapshot do mapa geral (`chimp-caverns-no-mapa-geral.snap`, entrada com B no quadro `185.078` e estabilização no quadro `185.198`) e dos mapas de Kongo Jungle, Gorilla Glacier e Kremkroc Industries Inc. confirmou WRAM, SRAM, CGRAM e OAM idênticos em todas as 12 capturas, zero pixels alterados fora de Chimp Caverns e exatamente 210 pixels alterados nos 10 tiles previstos dentro da caixa `(120, 136, 192, 181)`. O comparador visual ampliado foi inspecionado em `evidence/2026-12-10/v16-placas-chimp/placas-chimp-em-jogo.png`.
+
+Passaram os 75 testes Python, os três alvos CTest, os seis pontos do verificador de menus e a auditoria V15 com 298 regiões no manifesto (`patchset_sha256` `2e013111c15446a28bca6621c7371383bee3bda4098ab8e8a24406f9c31083d9`). As capturas e logs ficam em `evidence/2026-12-10/v16-placas-chimp/`.

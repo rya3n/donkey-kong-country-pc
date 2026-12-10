@@ -110,6 +110,32 @@ O tonel de **Stop & Go Station** alternou entre **SIGA** e **PARE** durante a tr
 
 As quatro placas **GRUTAS** passaram na revisão sem janela. Em 12 capturas, o estado e os dados de save coincidiram. Os quatro trechos no mapa geral e a entrada em Jungle Hijinxs também coincidiram visualmente. [Placas nos mapas](15-PT-BR.md#placas-de-cavernas-em-pt-br)
 
+As três placas da mina em Chimp Caverns (**MINA**, **SAÍDA** e **...RADA**) passaram na revisão visual em jogo e na regressão do candidato final em 2026-12-10. [Placas da mina](15-PT-BR.md#placas-da-mina-em-chimp-caverns-em-pt-br)
+
+## Regressão completa do candidato final (2026-12-10)
+
+O candidato final PT-BR (`build/ptbr-pilot/DKC-Rev1-PTBR-Piloto.exe`, SHA-256 `5726316cd13b2797f448a1d0e52a846b8a0ca374d8ee6fb927a5a9b3d609e289`, e `dkc_rev1_headless.exe`, SHA-256 `32523e408bd6d0f4f24c4294e60b43554da82bb270b1965fbdc0aa24a786048c`, compilados com Clang/LLVM MinGW UCRT em `build/qa-saida-clang`) passou por bateria completa de regressão automatizada após a inclusão das placas de Chimp Caverns (`patchset_sha256` `2e013111c15446a28bca6621c7371383bee3bda4098ab8e8a24406f9c31083d9`, 298 regiões):
+
+| Verificação | Escopo e métricas observadas | Resultado |
+| --- | --- | --- |
+| Suíte Python e CTest | `python -m unittest discover -s tests -v` (75 testes) e `ctest --test-dir build/qa-saida-clang` (`rev1_gamepad`, `rev1_present`, `rev1_python`) | Aprovados (75/75 e 3/3) |
+| Auditoria V15 | `check_ptbr_catalog.py` contra manifesto de 298 regiões (260 localizados e 86 preservados de 346 registros) | Aprovada |
+| Menus, Candy UI e saves | `verify_ptbr_menu_pilot.py` (6 checkpoints), `verify_ptbr_candy_ui.py` (4.440, 4.800 e 4.936 quadros) e `verify_rev1_saves.py` (Candy save + cold load desktop/headless) | Aprovados |
+| Campanha completa (V14/V17) | `campaign-to-ending-title.inputs` por 254.444 quadros (`frame_sha256` `d46db4a8...`, `sram_sha256` `f51056fe...`, 2.048 bytes) | Aprovada |
+| Reabertura a frio | `cold-load.inputs` por 4.801 quadros no mesmo perfil; `entrance=22`, `save.srm` e `save.srm.bak` idênticos (`f51056fe...`) | Aprovada |
+| Fim de jogo | `game-over-return.inputs` por 12.085 quadros; retorno ao título (`entrance=0`) | Aprovada |
+| Inspeção PE portátil | `inspect_windows_executable.ps1` via `llvm-objdump`: x64 GUI, apenas DLLs nativas do Windows e API sets UCRT; zero DLLs externas ou VC++/MinGW | Aprovada |
+| Abertura direta portátil (V18/V19 local) | Pasta isolada com espaços e acentos (`Pacote Portátil DKC/`), `PATH` restrito ao sistema, duas sessões sem argumentos (132 e 133 quadros, `audio_device=1`, F6 alternado e persistido em `4:3`, `save.srm` e backup preservados) | Aprovada no host local |
+
+Evidências e logs desta bateria permanecem locais em `evidence/2026-12-10/v16-placas-chimp/` e `evidence/2026-12-10/final-candidate/`.
+
+### Pendências que exigem verificação humana ou ambiente limpo
+
+- **V19 (ambiente limpo):** executar o roteiro abaixo em um computador Windows sem ferramentas de desenvolvimento instaladas.
+- **V12 (equipamento físico):** testar ações, perda de foco e reconexão com controle físico XInput.
+- **V09 / V17 (escuta humana):** ouvir em janela a transição Cranky -> caverna e a volta ao mapa após salvar na Candy (regressão do deslocamento digital de 0,62–1,25 ms).
+- **P18 / P23–P28 (aceite visual ao vivo):** confirmação humana em janela dos menus PT-BR e das 27 dicas de fase do Cranky.
+
 Na V16, o título **SALVAR COM A CANDY** passou na revisão em tela. O teste confirmou que a alteração visual ficou na faixa do título, que a volta ao mapa e os saves coincidiram e que a reabertura a frio funcionou. A diferença digital de áudio da V17 após confirmar o slot ficou igual à medida no piloto anterior. [Teste e limites](15-PT-BR.md#título-integrado-no-piloto)
 
 Os sete registros dos créditos do navio passaram na revisão em jogo. A rolagem preservou a posição das atribuições, e a luta retomou até o encerramento com o mesmo save final. [Créditos do navio](15-PT-BR.md#créditos-do-navio-em-pt-br)

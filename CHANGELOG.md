@@ -2,6 +2,12 @@
 
 As datas deste histórico usam o fuso America/Sao_Paulo. As entradas mais recentes ficam no início. Este log registra o nosso projeto; as versões do DKC1Recomp são identificadas como versões de terceiros.
 
+## 2026-12-10 — Placas de Chimp Caverns em PT-BR e regressão do candidato final
+
+- Localizadas as três placas fixas ao redor da mina em Chimp Caverns (**MINA**, **SAÍDA** com acento no Í e **...RADA**), mantendo os nomes próprios e o estado de jogo intactos nos quatro mapas conferidos. [Resultado](docs/15-PT-BR.md#placas-da-mina-em-chimp-caverns-em-pt-br)
+- Atualizado `scripts/inspect_windows_executable.ps1` com suporte opcional a `-Objdump` / fallback para `llvm-objdump` além de `dumpbin`.
+- Concluída a regressão completa do candidato final PT-BR (`DKC-Rev1-PTBR-Piloto.exe` SHA-256 `5726316cd13b2797f448a1d0e52a846b8a0ca374d8ee6fb927a5a9b3d609e289`): 75 testes Python, 3 alvos CTest, auditoria V15 (298 regiões), verificadores de menus/Candy/saves, campanha de 254.444 quadros, reabertura a frio (4.801 quadros), fim de partida (12.085 quadros), inspeção PE portátil e abertura direta em pasta portátil com espaços, acentos e `PATH` restrito ao sistema. [Regressão final](docs/05-VALIDACAO.md#regressão-completa-do-candidato-final-2026-12-10)
+
 ## 2026-11-30 — Placas de cavernas em PT-BR
 
 - As placas **Caves** exibem **GRUTAS** em Kongo Jungle, Gorilla Glacier, Kremkroc Industries Inc. e Chimp Caverns. Os quatro mapas foram conferidos no piloto. [Resultado](docs/15-PT-BR.md#placas-de-cavernas-em-pt-br)

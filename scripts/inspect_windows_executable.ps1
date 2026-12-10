@@ -6,7 +6,9 @@ param(
     [ValidatePattern('^[a-fA-F0-9]{64}$')]
     [string]$ExpectedSha256,
 
-    [string]$Dumpbin = 'dumpbin.exe'
+    [string]$Dumpbin = 'dumpbin.exe',
+
+    [string]$Objdump = ''
 )
 
 $ErrorActionPreference = 'Stop'
@@ -41,13 +43,46 @@ if ($machine -ne 0x8664 -or $magic -ne 0x020B -or $subsystem -ne 2 -or
     throw 'Expected an x64 Windows GUI executable.'
 }
 
-$tool = Get-Command -Name $Dumpbin -CommandType Application
-$dependencies = & $tool.Source /DEPENDENTS $file.FullName
-if ($LASTEXITCODE -ne 0) { throw 'DUMPBIN /DEPENDENTS failed.' }
-$imports = @($dependencies | ForEach-Object {
-    if ($_ -match '^\s+([A-Za-z0-9_.-]+\.dll)\s*$') { $Matches[1].ToLowerInvariant() }
-} | Sort-Object -Unique)
-if (!$imports) { throw 'DUMPBIN returned no DLL imports.' }
+$tool = $null
+$useObjdump = $false
+if ($Objdump) {
+    $tool = Get-Command -Name $Objdump -CommandType Application
+    $useObjdump = $true
+} else {
+    $tool = Get-Command -Name $Dumpbin -CommandType Application -ErrorAction SilentlyContinue
+    if (-not $tool) {
+        $fallback = Get-Command -Name 'llvm-objdump.exe' -CommandType Application -ErrorAction SilentlyContinue
+        if (-not $fallback) {
+            $repoRoot = Split-Path -Parent $PSScriptRoot
+            $localObjdump = Join-Path $repoRoot 'evidence/2026-11-22/p05-upstream/toolchain/llvm-mingw-20261117-ucrt-x86_64/bin/llvm-objdump.exe'
+            if (Test-Path -LiteralPath $localObjdump -PathType Leaf) {
+                $fallback = Get-Item -LiteralPath $localObjdump
+            }
+        }
+        if ($fallback) {
+            $tool = $fallback
+            $useObjdump = $true
+        } else {
+            $tool = Get-Command -Name $Dumpbin -CommandType Application
+        }
+    }
+}
+$toolPath = if ($tool.Source) { $tool.Source } else { $tool.FullName }
+if ($useObjdump) {
+    $dependencies = & $toolPath -p $file.FullName
+    if ($LASTEXITCODE -ne 0) { throw 'llvm-objdump -p failed.' }
+    $imports = @($dependencies | ForEach-Object {
+        if ($_ -match '^\s+DLL Name:\s+([A-Za-z0-9_.-]+\.dll)\s*$') { $Matches[1].ToLowerInvariant() }
+    } | Sort-Object -Unique)
+    if (!$imports) { throw 'llvm-objdump returned no DLL imports.' }
+} else {
+    $dependencies = & $toolPath /DEPENDENTS $file.FullName
+    if ($LASTEXITCODE -ne 0) { throw 'DUMPBIN /DEPENDENTS failed.' }
+    $imports = @($dependencies | ForEach-Object {
+        if ($_ -match '^\s+([A-Za-z0-9_.-]+\.dll)\s*$') { $Matches[1].ToLowerInvariant() }
+    } | Sort-Object -Unique)
+    if (!$imports) { throw 'DUMPBIN returned no DLL imports.' }
+}
 
 $apiSets = @($imports | Where-Object { $_ -match '^(api|ext)-ms-' })
 $sideBySide = @($imports | Where-Object {
@@ -61,7 +96,7 @@ $unresolved = @($imports | Where-Object {
     $_ -notin $apiSets -and $_ -notin $sideBySide -and $_ -notin $inSystemDirectory
 })
 $visualCppRuntime = @($imports | Where-Object {
-    $_ -match '^(msvc[pr]\d|vcruntime\d|concrt\d|vcomp\d|ucrtbased\.)'
+    $_ -match '^(msvc[pr]\d|vcruntime\d|concrt\d|vcomp\d|ucrtbased\.|libgcc_|libstdc\+\+|libwinpthread)'
 })
 if ((Get-FileHash -LiteralPath $file.FullName -Algorithm SHA256).Hash -ne $hash) {
     throw 'The executable changed during inspection.'
