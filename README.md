@@ -77,7 +77,7 @@ A **rota principal da campanha** foi validada até o retorno à tela de título 
 
 ## 🍌 Tradução PT-BR
 
-O piloto reúne **217 diálogos**. São **8 da Candy**, **13 do Funky** e **196 do Cranky**, incluindo **27 dicas** de fases. Os **32 registros dos créditos** tiveram os rótulos traduzidos e as atribuições conferidas no jogo. A apresentação do elenco ganhou sete títulos e quatro falas em PT-BR, com os 36 nomes preservados. O piloto exibe **APRESENTA** na abertura e **FIM DE JOGO** ao perder a última vida. Ainda há textos em inglês na sinalização. [Cobertura e pendências](docs/15-PT-BR.md#cobertura-consolidada-e-pendências)
+O piloto reúne **217 diálogos**. São **8 da Candy**, **13 do Funky** e **196 do Cranky**, incluindo **27 dicas** de fases. Os **32 registros dos créditos** tiveram os rótulos traduzidos e as atribuições conferidas no jogo. A apresentação do elenco ganhou sete títulos e quatro falas em PT-BR, com os 36 nomes preservados. A sinalização gráfica prevista está localizada e verificada em capturas (**APRESENTA** na abertura, **FIM DE JOGO**, placa **SAÍDA**, tonel **PARE**/**SIGA**, placas **GRUTAS** e placas da mina em Chimp Caverns: **MINA**, **SAÍDA** e **...RADA**), com aceite final humano e de equipamento pendente. [Cobertura e pendências](docs/15-PT-BR.md#cobertura-consolidada-e-pendências)
 
 [Preparação e glossário](docs/15-PT-BR.md) · [Piloto dos menus](docs/16-PILOTO-PT-BR.md) · [Inventário dos diálogos](docs/30-DIALOGOS-CRANKY-PT-BR.md)
 

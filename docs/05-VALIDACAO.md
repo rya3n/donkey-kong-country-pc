@@ -129,6 +129,14 @@ O candidato final PT-BR (`build/ptbr-pilot/DKC-Rev1-PTBR-Piloto.exe`, SHA-256 `5
 
 Evidências e logs desta bateria permanecem locais em `evidence/2026-12-10/v16-placas-chimp/` e `evidence/2026-12-10/final-candidate/`.
 
+### Kit de aceite final, revalidação das 27 dicas e pacote V19 (2026-12-10)
+
+Sem alterar nem recompilar os binários validados de `efb522f` (`DKC-Rev1-PTBR-Piloto.exe` SHA-256 `5726316cd13b2797f448a1d0e52a846b8a0ca374d8ee6fb927a5a9b3d609e289` e `dkc_rev1_headless.exe` SHA-256 `32523e408bd6d0f4f24c4294e60b43554da82bb270b1965fbdc0aa24a786048c`), foi preparada e conferida no E: a base de aceite humano e de equipamento:
+
+- **Revalidação das 27 dicas do Cranky (P23–P28):** `verify_ptbr_candy_pilot.py --character cranky-tips --all-messages` passou nos 27 registros dos seis mundos sobre o candidato `efb522f` (`patchset_sha256` `2e013111c15446a28bca6621c7371383bee3bda4098ab8e8a24406f9c31083d9`), com áudio e WRAM integralmente preservados e alterações visuais restritas à faixa de diálogo. A inspeção das pranchas geradas com os 6 menus (P18) e as 27 dicas confirmou acentos (`á`, `é`, `ê`, `ó`, `ã`, `ç`), altura uniforme das letras, quebras de linha, encaixe e destaque amarelo nos três modos.
+- **Pacote portátil V19 para Windows limpo:** preparada a pasta gravável com espaços e acentos `evidence/2026-12-10/pacote-v19-pronto/Donkey Kong Country — Edição PT-BR/` contendo exclusivamente `DKC-Rev1-PTBR-Piloto.exe` e `Donkey Kong Country (USA) (Rev 1).sfc` (SHA-256 `df2644d435330192a13768cc1f79c5aa3084a64217a5250c6dd4ffdbe2175be4`, 4.194.304 bytes), acompanhada de `ROTEIRO-V19-WINDOWS-LIMPO.md`. O host de desenvolvimento atual roda Windows 10 Pro (build `19045`, x64) com ferramentas instaladas e sem Windows Sandbox; por isso, a V19 segue **aguardando teste** em Windows limpo.
+- **Kit isolado de aceite ao vivo e escuta (P18, V09/V17 e V12):** preparado em `evidence/2026-12-10/aceite-humano/` com a galeria HTML consolidada (`revisao-ptbr-p18-p23-p28.html`), dois perfis portáteis de QA (`QA-1-Menus-Limpo` para boot limpo e `QA-2-Audio-Cranky-Caverna-Candy` com cópia protegida do save de campanha `f51056fe...`), smoke test do atalho `--candy` em perfil isolado (`QA-3-Audio-Candy-Direto`, 120 quadros com `audio_device=1`, `saves_enabled=1` e `desktop_exit=0`) e quatro atalhos `.cmd` para conferência humana dos menus, escuta de Cranky -> caverna (V09), escuta do save na Candy -> mapa (V17) e controle físico XInput (`--caverna`, V12). A sonda `XInputGetState` nos quatro slots retornou `ERROR_DEVICE_NOT_CONNECTED` (`1167`), mantendo a V12 aguardando controle físico.
+
 ### Pendências que exigem verificação humana ou ambiente limpo
 
 - **V19 (ambiente limpo):** executar o roteiro abaixo em um computador Windows sem ferramentas de desenvolvimento instaladas.

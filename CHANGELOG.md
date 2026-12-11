@@ -2,6 +2,12 @@
 
 As datas deste histórico usam o fuso America/Sao_Paulo. As entradas mais recentes ficam no início. Este log registra o nosso projeto; as versões do DKC1Recomp são identificadas como versões de terceiros.
 
+## 2026-12-10 — Kit de aceite final, revalidação das 27 dicas e pacote V19
+
+- Revalidadas as 27 dicas de fase do Cranky (`P23–P28`) sobre o candidato final `efb522f` (`DKC-Rev1-PTBR-Piloto.exe` SHA-256 `5726316cd13b2797f448a1d0e52a846b8a0ca374d8ee6fb927a5a9b3d609e289`) sem alterar binários, com áudio, WRAM e pixels fora do diálogo preservados.
+- Preparado o kit isolado de aceite humano no E: (`evidence/2026-12-10/aceite-humano/`) com galeria consolidada dos menus (P18) e das 27 dicas (P23–P28), pranchas inspecionadas em contexto e atalhos curtos para escuta em janela (V09 Cranky -> caverna e V17 Candy save -> mapa) e controle físico XInput (V12; sonda local confirmou ausência de controle nos quatro slots).
+- Preparado o pacote portátil exato da V19 (`evidence/2026-12-10/pacote-v19-pronto/Donkey Kong Country — Edição PT-BR/`) com roteiro dedicado para execução em Windows sem ferramentas de desenvolvimento. Atualizado o resumo de cobertura PT-BR no `README.md`. [Regressão e kit de aceite](docs/05-VALIDACAO.md#kit-de-aceite-final-revalidação-das-27-dicas-e-pacote-v19-2026-12-10)
+
 ## 2026-12-10 — Placas de Chimp Caverns em PT-BR e regressão do candidato final
 
 - Localizadas as três placas fixas ao redor da mina em Chimp Caverns (**MINA**, **SAÍDA** com acento no Í e **...RADA**), mantendo os nomes próprios e o estado de jogo intactos nos quatro mapas conferidos. [Resultado](docs/15-PT-BR.md#placas-da-mina-em-chimp-caverns-em-pt-br)
