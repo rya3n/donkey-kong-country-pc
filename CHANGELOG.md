@@ -2,6 +2,11 @@
 
 As datas deste histórico usam o fuso America/Sao_Paulo. As entradas mais recentes ficam no início. Este log registra o nosso projeto; as versões do DKC1Recomp são identificadas como versões de terceiros.
 
+## 2026-12-14 — Legibilidade da seleção de jogadores e da abertura
+
+- O brilho da opção ativa acompanha o traço principal das letras nos três modos, sem acender a sombra deslocada.
+- O letreiro **APRESENTA** ganhou traços mais firmes, espaçamento maior e sombra discreta. [Validação dos retoques](docs/16-PILOTO-PT-BR.md#retoques-de-legibilidade-de-14-de-dezembro)
+
 ## 2026-12-10 — Kit de aceite final, revalidação das 27 dicas e pacote V19
 
 - Revalidadas as 27 dicas de fase do Cranky (`P23–P28`) sobre o candidato final `efb522f` (`DKC-Rev1-PTBR-Piloto.exe` SHA-256 `5726316cd13b2797f448a1d0e52a846b8a0ca374d8ee6fb927a5a9b3d609e289`) sem alterar binários, com áudio, WRAM e pixels fora do diálogo preservados.

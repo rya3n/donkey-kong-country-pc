@@ -38,6 +38,9 @@ class PilotTests(unittest.TestCase):
             if i%32>=12: struct.pack_into('<H',data,0x2f86be+i*2,1+i%100)
         for i in range(96):
             struct.pack_into("<H", data, 0x2fb29e+i*2, i+1)
+        font = 0x3887b2
+        source_glyph = module.encode_tile([[15, 1, 0, 0, 0, 0, 0, 0] for _ in range(8)])
+        data[font:font + 63 * 32] = source_glyph * 63
         self.rom=bytes(data)
         before=self.rom
         patches, _ = module.make_patch(self.rom, self.config)
@@ -63,7 +66,8 @@ class PilotTests(unittest.TestCase):
                 self.assertEqual(struct.unpack_from("<H", player, 2*((label["y"]+row)*32+x))[0] >> 10, 6)
                 tile = struct.unpack_from("<H", glow_map, 2*position)[0]
                 self.assertGreater(tile, 0)
-                self.assertTrue(any(glow_gfx[tile*32:tile*32+32]))
+                self.assertEqual(module.decode_tile(glow_gfx[tile*32:tile*32+32]),
+                                 [[15, 0, 0, 0, 0, 0, 0, 0] for _ in range(8)])
         self.assertFalse(any(word for i, (word,) in enumerate(struct.iter_unpack("<H", glow_map)) if i%32 < 12))
 
     def test_bad_menu_pointer_rejected(self):

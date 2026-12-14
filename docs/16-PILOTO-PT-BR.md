@@ -84,3 +84,11 @@ O verificador reproduziu seleção de jogo, seleção de cada um dos três modos
 A matriz complementar cobriu 14 pontos no Windows sem janela. Conferiu a navegação pelos três slots, a ativação e o cancelamento de **APAGAR JOGO**, e a exclusão de uma cópia isolada de QA. O cancelamento conservou o arquivo de 2.048 bytes. Os três modos entraram em Kongo Jungle com o índice esperado, e um terceiro toque para baixo voltou ao modo de um jogador. Imagem, estado, áudio e save coincidiram entre as versões após a confirmação de cada modo. O ensaio começa no boot e termina no mapa ou na primeira fase, conforme o roteiro. Os testes de dois jogadores cobrem a seleção e a entrada no mapa.
 
 Passaram os 68 testes Python, os três alvos do CTest de cada build e os cinco pontos do verificador de menus. As evidências ficam em `evidence/2026-11-27/v16-menus/`. O aceite visual ao vivo continua no P18.
+
+## Retoques de legibilidade de 14 de dezembro
+
+As capturas de aceite mostraram um contorno duplo na opção em destaque. A camada de brilho reutilizava também os pixels deslocados da sombra. O gerador passou a iluminar somente os pixels do traço principal, incluindo os acentos. Na abertura, **APRESENTA** ganhou traços mais firmes, mais espaço entre as letras e uma sombra curta abaixo de cada traço.
+
+O verificador comparou a forma do brilho com a do texto em repouso nos três modos. Nos quadros 2.300, 2.380 e 2.460, o brilho coincidiu com os 450, 1.100 e 894 pixels dos traços, respectivamente. As diferenças contra o candidato anterior ficaram no letreiro e na opção ativa de cada captura. A seleção de arquivo e a primeira fase coincidiram. Os seis pontos do verificador preservaram o estado do jogo e a cadeia digital de áudio. O logo da Nintendo coincidiu no quadro 600.
+
+Passaram 75 testes Python, os dois alvos nativos de controle e renderização e a abertura portátil de 120 quadros no host local. As capturas e os relatórios ficam em `evidence/2026-12-14/menu-abertura/`. O aceite visual no P18 segue aguardando o usuário.

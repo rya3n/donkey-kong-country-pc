@@ -19,6 +19,7 @@ from generate_ptbr_ship_credits import make_ship_credits_patch
 from generate_ptbr_ending_credits import make_ending_credits_patches
 
 ROOT = Path(__file__).resolve().parents[1]
+MENU_GLYPH_FACE = 15
 
 GAME_OVER_TILEMAP = 0x387728
 GAME_OVER_GRAPHICS = 0x0468AA
@@ -116,11 +117,11 @@ def glyph(rom: bytes, offset: int, character: str) -> list[list[int]]:
     if character == "Ã":
         # Preserve the entire A body inside the cell; reserve three rows for tilde.
         pixels = [[0]*8 for _ in range(3)] + [pixels[y*16//13][:] for y in range(13)]
-        for x in (2,3,6): pixels[0][x] = 15
-        for x in (1,4,5): pixels[1][x] = 15
+        for x in (2,3,6): pixels[0][x] = MENU_GLYPH_FACE
+        for x in (1,4,5): pixels[1][x] = MENU_GLYPH_FACE
     elif character == "Ç":
         pixels = [pixels[y*16//13][:] for y in range(13)] + [[0]*8 for _ in range(3)]
-        pixels[13][4] = pixels[14][5] = pixels[15][3] = pixels[15][4] = 15
+        pixels[13][4] = pixels[14][5] = pixels[15][3] = pixels[15][4] = MENU_GLYPH_FACE
     return pixels
 
 
@@ -202,9 +203,10 @@ def write_glyph(graphics: bytearray, tiles: tuple[int, int], pixels: list[list[i
 
 
 def paint_pixel_text(
-    pixels: list[bytearray], text: str, top: int, scale: int, face: int, shade: int,
+    pixels: list[bytearray], text: str, top: int, scale: int, face: int, shade: int, spacing: int = 1,
 ) -> None:
-    x = (len(pixels[0]) - (6 * len(text) - 1) * scale) // 2
+    advance = 5 + spacing
+    x = (len(pixels[0]) - (advance * len(text) - spacing) * scale) // 2
     for character in text:
         glyph_rows = PIXEL_LETTERS[character]
         for y, row in enumerate(glyph_rows):
@@ -216,7 +218,7 @@ def paint_pixel_text(
                         color = shade if at_bottom and dy == scale - 1 else face
                         row_y = top + y * scale + dy
                         pixels[row_y][start:start + scale] = bytes([color]) * scale
-        x += 6 * scale
+        x += advance * scale
 
 
 def make_stop_go_barrel(rom: bytes, spec: dict) -> list[tuple[int, bytes]]:
@@ -556,18 +558,15 @@ def make_opening_caption(rom: bytes, spec: dict) -> list[tuple[int, bytes]]:
     logo_tiles = {word & 0x3ff for word in tilemap[:caption_start]}
     available = sorted({word & 0x3ff for word in tilemap[caption_start:]} - logo_tiles - {0})
     ink = [bytearray(256) for _ in range(32)]
-    paint_pixel_text(ink, caption, 7, 2, 11, 8)
+    paint_pixel_text(ink, caption, 7, 2, 11, 8, spacing=2)
     pixels = [bytearray(256) for _ in range(32)]
-    for y, row in enumerate(ink):
-        for x, shade in enumerate(row):
-            if not shade:
-                continue
-            for dy in (-1, 0, 1):
-                pixels[y + dy][x - 1:x + 2] = bytes([4]) * 3
-    for y, row in enumerate(ink):
-        for x, shade in enumerate(row):
-            if shade:
-                pixels[y][x] = shade
+    for y, row in enumerate(ink[:-1]):
+        for x in range(1, len(row)):
+            color = max(row[x - 1], row[x])
+            if color:
+                # Strengthen the stroke and keep the shadow directly below it.
+                pixels[y][x] = color
+                pixels[y + 1][x] = 4
 
     caption_map = [0] * (4 * 32)
     used = place_pixel_tiles(caption_map, graphics, pixels, available, palette=2)
@@ -652,7 +651,9 @@ def make_player_glow(
     for index, (character, pixels) in enumerate(glyphs.items()):
         pair = tiles[2 * index], tiles[2 * index + 1]
         mapping[character] = pair
-        write_glyph(graphics, pair, pixels)
+        # BG2 color 1 lights up the offset shadow and makes the letters look doubled.
+        face_only = [[color if color == MENU_GLYPH_FACE else 0 for color in row] for row in pixels]
+        write_glyph(graphics, pair, face_only)
     tilemap = [0] * len(original)
     for label in spec["labels"]:
         # The original HDMA exposes only the selected row range. BG2 scrolls

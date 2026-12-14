@@ -45,6 +45,7 @@ def main() -> int:
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--rom",required=True,type=Path)
     parser.add_argument("--out",required=True,type=Path)
+    parser.add_argument("--pilot-build", type=Path, default=ROOT / "build/ptbr-pilot")
     args=parser.parse_args()
     out=args.out.resolve()
     if not out.is_relative_to(ROOT/"evidence"):
@@ -110,7 +111,7 @@ def main() -> int:
     boot=ROOT/"recipes/usa-rev1/boot-to-jungle.inputs"
     mode_rois=[(80,0,256,224)]
     # The opening's caption tile rows are displayed one scanline higher.
-    checkpoints=[(600,[(72,111,184,143)],boot),
+    checkpoints=[(600,[(56,111,200,143)],boot),
                  (1700,[(32,23,224,42),(32,183,120,202)],boot),(2300,mode_rois,boot)]
     mode_prefix=player_select_prefix(boot,2300)
     for presses in (1,2):
@@ -121,12 +122,12 @@ def main() -> int:
     checkpoints.append((4800,[],boot))
     for frames,rois,recipe in checkpoints:
         runs={}
-        for kind,build in (("baseline","usa-rev1"),("pilot","ptbr-pilot")):
+        for kind, build in (("baseline", ROOT / "build/usa-rev1"), ("pilot", args.pilot_build.resolve())):
             run_dir=out/f"{frames}-{kind}"
             run_dir.mkdir()
             env={k:v for k,v in os.environ.items() if not k.startswith("DKC_REV1_") and k!="DKC1_PACING_LOG"}
             env.update(SNESRECOMP_TIER2_DIR=str(run_dir),SNESRECOMP_TIER2_MANIFEST=str(run_dir/"tier2.json"))
-            run=subprocess.run([str(ROOT/f"build/{build}/dkc_rev1_headless.exe"),str(args.rom.resolve()),
+            run=subprocess.run([str(build / "dkc_rev1_headless.exe"),str(args.rom.resolve()),
                                 str(frames),str(run_dir/"frame"),str(recipe)],
                                env=env,capture_output=True,timeout=120)
             (run_dir/"stdout.log").write_bytes(run.stdout)
@@ -154,14 +155,24 @@ def main() -> int:
         print(f"frames={frames}: state/audio match, changed_pixels={differences}, outside text regions match",flush=True)
 
     focus_counts=[]
-    for selected,frames in enumerate((2300,2380,2460)):
-        pixels=ppm_pixels(out/f"{frames}-pilot/frame.ppm")
+    mode_frames = (2300, 2380, 2460)
+    menu_pixels = [ppm_pixels(out / f"{frames}-pilot/frame.ppm") for frames in mode_frames]
+    for selected, (frames, pixels) in enumerate(zip(mode_frames, menu_pixels)):
+        inactive = menu_pixels[(selected + 1) % len(menu_pixels)]
         counts=[]
-        for label in config["player_select"]["labels"]:
+        for index, label in enumerate(config["player_select"]["labels"]):
             x0=label["x"]*8
             y0=label["y"]*8
             y1=y0+len(label["text"].splitlines())*16
-            counts.append(sum(pixels[(y*256+x)*3+1]>=220 for y in range(y0,y1) for x in range(x0,256)))
+            offsets = range(x0 * 3, 256 * 3, 3)
+            cells = [y * 256 * 3 + x for y in range(y0, y1) for x in offsets]
+            highlight = {cell for cell in cells if pixels[cell + 1] >= 220}
+            counts.append(len(highlight))
+            if index == selected:
+                # In an unselected reference frame only the glyph face uses this green.
+                face = {cell for cell in cells if inactive[cell:cell + 3] == bytes((0, 165, 0))}
+                if highlight != face:
+                    raise AssertionError(f"{frames}: highlight does not match the resting glyph face")
         if [row for row,count in enumerate(counts) if count] != [selected]:
             raise AssertionError(f"{frames}: player selection highlight is on the wrong row: {counts}")
         focus_counts.append(counts)
