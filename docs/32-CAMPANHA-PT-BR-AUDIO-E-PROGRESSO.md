@@ -52,6 +52,14 @@ python -B scripts/compare_pcm_frames.py --base "$qa/base-6500" --pilot "$qa/pilo
 
 Os 65 testes Python passaram. As capturas, os perfis isolados e a análise de alinhamento ficam nas evidências locais. O coletor usado é o da revisão anterior, em `evidence/2026-11-10/pt-BR/campaign-start/audio-driver/`.
 
+### Estalo ao abrir a Candy pelo atalho de teste
+
+Em 2026-12-14, Ryan relatou um corte ou estalo desde o início da sessão aberta com `--candy`, antes de confirmar o salvamento. O candidato era `2c81bb4`. Os 420 quadros da abertura em QA tiveram intervalo máximo de 19,54 ms entre apresentações e zero estouros do prazo do host. Uma segunda execução mediu dois ou três blocos de áudio na fila a partir da quarta submissão. Nenhuma das medições é uma gravação do som ouvido pelo jogador.
+
+O atalho prepara 4.800 quadros sem reproduzir som e abre a saída quando a música já está em andamento. A primeira amostra estéreo que o coletor de PCM anterior obteve após essa preparação foi `(3698, 3324)` na Candy e `(-3, -3)` na caverna. O salto inicial a partir do silêncio é uma hipótese para o estalo. A medição anterior de 0,62–1,25 ms trata de outro intervalo, após o salvamento.
+
+Para comparar, foi preparado um perfil isolado que carrega pelo menu normal um save de QA feito na Candy de Kongo Jungle. A reabertura confirmou a entrada `0xFA` e preservou o arquivo de 2.048 bytes. A escuta pela entrada normal e após a volta ao mapa continua pendente. As medições privadas ficam em `evidence/2026-12-14/audio-candy-diagnostico/`.
+
 ## Medição da sessão de áudio no Win32
 
 Em 2026-11-22, o piloto PT-BR USA Rev 1 rodou no Windows 10 22H2 (build 19045) em perfis isolados, com salvamento desabilitado. O ensaio executou o host Win32 em duas rodadas para cada fase. Cada rodada observou 720 quadros com o personagem parado após 4.800 quadros de preparação. A cadência alvo do host era 60,0988 Hz.
@@ -124,6 +132,8 @@ O host de QA do piloto também repetiu duas vezes a passagem da despedida do Cra
 Na segunda passagem, a saída do Windows apresentou sinal nas 1.520 leituras. A sessão do jogo registrou 87 leituras silenciosas nas duas pausas da transição. Outra sessão também apresentou sinal na mesma saída. A análise da continuidade usou o medidor da sessão do jogo. [Medidores de pico do Windows](https://learn.microsoft.com/en-us/windows/win32/coreaudio/peak-meters)
 
 A V09 passou para os trechos testados em janela. A interrupção de 1,49 s permaneceu restrita ao ensaio original e o DKC-BUG-5 segue em investigação. Os 65 testes Python e os três alvos do CTest de cada compilação passaram. As evidências locais estão em `evidence/2026-11-26/audio-janela/`.
+
+Em 2026-12-14, Ryan aprovou a escuta da passagem do Cranky até Reptile Rumble no candidato `2c81bb4`, pelo perfil isolado do kit de aceite. Não houve relato de corte nesse trecho. O teste em janela do cenário V09 ficou concluído.
 
 ## Progressão pelo mapa
 

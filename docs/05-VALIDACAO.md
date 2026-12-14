@@ -20,7 +20,7 @@ Um estado inicial pode ser boot limpo ou um snapshot identificado por hash. Não
 | V06 | Movimento e interação | Mover, pular, rolar, resgatar Diddy, trocar e usar barril | Aprovada no roteiro automatizado de um jogador em Jungle Hijinxs na base e no piloto PT-BR. O ensaio verificou rolamento, arremesso do barril DK, resgate, salto de Diddy e troca nos dois sentidos. [Resultados](31-INICIO-CAMPANHA-PT-BR.md#rolamento-barril-dk-e-troca-de-personagem-v06) |
 | V07 | Morte e retorno | Ciclo completo sem travamento e com estado coerente | Retorno ao mapa e nova entrada confirmados em Jungle Hijinxs. Reentrada pelo checkpoint confirmada em Croctopus Chase, Torchlight Trouble, Rope Bridge Rumble, Oil Drum Alley, Trick Track Trek, Elevator Antics, Poison Pond, Mine Cart Madness, Blackout Basement, Tanked Up Trouble, Manic Mincers, Misty Mine, Loopy Lights e Platform Perils |
 | V08 | Concluir fase e voltar ao mapa | Saída, transição e progressão corretas | Rota principal validada até Gang-Plank Galleon. O chefe final foi derrotado e o jogo voltou à tela de título após os créditos |
-| V09 | Áudio e apresentação | Trecho identificado sem cortes persistentes ou defeitos visíveis | Aprovada para Reptile Rumble. Houve sinal nas 2.076 leituras da sessão do jogo com janela visível, somando a base e o piloto PT-BR. A escuta confirmou som sem cortes durante o movimento. A interrupção antiga ficou restrita ao ensaio original e o DKC-BUG-5 segue em investigação. [Áudio em janela](32-CAMPANHA-PT-BR-AUDIO-E-PROGRESSO.md#áudio-em-janela-na-caverna) |
+| V09 | Áudio e apresentação | Trecho identificado sem cortes persistentes ou defeitos visíveis | Aprovada para Reptile Rumble em movimento e para a transição Cranky → Reptile Rumble no candidato `2c81bb4`. A interrupção antiga ficou restrita ao ensaio original e o DKC-BUG-5 segue em investigação. [Áudio em janela](32-CAMPANHA-PT-BR-AUDIO-E-PROGRESSO.md#áudio-em-janela-na-caverna) |
 | V10 | Salvamento do jogo | Salvar com Candy, encerrar normalmente e recuperar em novo processo | Validado em Kongo Jungle e Gorilla Glacier, com reabertura em headless e Win32. Em Monkey Mines, o piloto sem janela reabriu na Candy e entrou na arena de Master Necky. [Teste](32-CAMPANHA-PT-BR-AUDIO-E-PROGRESSO.md#visitas-de-serviço-em-monkey-mines) |
 | V11 | Save state, se incluído no marco | Comparar continuação após load com execução contínua | Não implementado; não faz parte da entrega de SRAM |
 | V12 | Controle físico | Ações e reconexão no dispositivo disponível | XInput implementado. Mapeamento, zona morta, remoção e reconexão simuladas aprovados. Ensaio físico pendente. [Resultados e procedimento](#controle-xinput-v12) |
@@ -155,7 +155,7 @@ Em 2026-12-14, Ryan aprovou o destaque nos três modos e o letreiro **APRESENTA*
 
 - **V19 (ambiente limpo):** executar o roteiro abaixo em um computador Windows sem ferramentas de desenvolvimento instaladas.
 - **V12 (equipamento físico):** testar ações, perda de foco e reconexão com controle físico XInput.
-- **V09 / V17 (escuta humana):** ouvir em janela a transição Cranky -> caverna e a volta ao mapa após salvar na Candy (regressão do deslocamento digital de 0,62–1,25 ms).
+- **V17 (escuta humana):** Ryan relatou estalo a partir da abertura do atalho da Candy. Repetir a escuta entrando pelo menu e observar a volta ao mapa após salvar. [Diagnóstico da abertura](32-CAMPANHA-PT-BR-AUDIO-E-PROGRESSO.md#estalo-ao-abrir-a-candy-pelo-atalho-de-teste)
 - **P23–P28 (aceite visual ao vivo):** confirmação humana das 27 dicas de fase do Cranky.
 
 Na V16, o título **SALVAR COM A CANDY** passou na revisão em tela. O teste confirmou que a alteração visual ficou na faixa do título, que a volta ao mapa e os saves coincidiram e que a reabertura a frio funcionou. A diferença digital de áudio da V17 após confirmar o slot ficou igual à medida no piloto anterior. [Teste e limites](15-PT-BR.md#título-integrado-no-piloto)
@@ -182,7 +182,7 @@ As 37 reclamações apareceram em sete visitas de Diddy à cabana, com avanço a
 
 As 16 falas finais apareceram em sete cenários de encerramento. A rota de campanha retomou a vitória de um jogador com 34% e passou pelo depósito, pelo elenco e pelos créditos até o título. As variantes cooperativa, de 101% e de classificação competitiva usaram estados de QA preparados antes da cena. [Falas do encerramento](30-DIALOGOS-CRANKY-PT-BR.md#falas-do-encerramento-em-contexto)
 
-A V17 comparou 6.500 quadros de PCM no ensaio da Candy. Na volta ao mapa, o deslocamento ficou entre 0,62 e 1,25 ms nas janelas medidas. Nenhum quadro ficou silencioso em apenas um build. A escuta no dispositivo segue pendente. [Medição](32-CAMPANHA-PT-BR-AUDIO-E-PROGRESSO.md#diferença-digital-após-salvar-na-candy-v17)
+A V17 comparou 6.500 quadros de PCM no ensaio da Candy. Na volta ao mapa, o deslocamento ficou entre 0,62 e 1,25 ms nas janelas medidas. Nenhum quadro ficou silencioso em apenas um build. O aceite da volta ao mapa aguarda a escuta com entrada normal na Candy. [Medição](32-CAMPANHA-PT-BR-AUDIO-E-PROGRESSO.md#diferença-digital-após-salvar-na-candy-v17)
 
 A preparação inicial, se necessária, deve ser testada separadamente da abertura habitual. A validação do pacote final precisa acontecer na configuração exata que será usada pelo jogador.
 

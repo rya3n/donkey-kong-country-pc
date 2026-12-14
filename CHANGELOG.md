@@ -2,6 +2,10 @@
 
 As datas deste histórico usam o fuso America/Sao_Paulo. As entradas mais recentes ficam no início. Este log registra o nosso projeto; as versões do DKC1Recomp são identificadas como versões de terceiros.
 
+## 2026-12-14 — Áudio do Cranky aprovado e abertura da Candy em investigação
+
+- Ryan aprovou a escuta da transição do Cranky até Reptile Rumble. Na Candy, relatou estalo desde o início do teste pelo atalho. Foi preparado um perfil que chega à Candy pelo menu normal para comparar a entrada e ouvir a volta ao mapa. [Diagnóstico da abertura](docs/32-CAMPANHA-PT-BR-AUDIO-E-PROGRESSO.md#estalo-ao-abrir-a-candy-pelo-atalho-de-teste)
+
 ## 2026-12-14 — Aceite visual dos menus e da abertura em PT-BR
 
 - Ryan aprovou em janela o destaque dos três modos de seleção de jogadores e o letreiro **APRESENTA** no candidato `2c81bb4`. O P18 foi concluído. [Registro do aceite](docs/16-PILOTO-PT-BR.md#aceite-visual-dos-menus-e-da-abertura)
