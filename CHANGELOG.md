@@ -6,6 +6,7 @@ As datas deste histórico usam o fuso America/Sao_Paulo. As entradas mais recent
 
 - O brilho da opção ativa acompanha o traço principal das letras nos três modos, sem acender a sombra deslocada.
 - O letreiro **APRESENTA** ganhou traços mais firmes, espaçamento maior e sombra discreta. [Validação dos retoques](docs/16-PILOTO-PT-BR.md#retoques-de-legibilidade-de-14-de-dezembro)
+- Revalidadas no candidato `2c81bb4` (`DKC-Rev1-PTBR-Piloto.exe` SHA-256 `747738c789629b28c000620b2dc91b64ba74cfd447db3ce46a300dbe1aeac9ac`) a campanha completa de 254.444 quadros até os créditos e título, a reabertura a frio do save (`4.801` quadros no runner headless e no executável Win32 GUI com `save.srm` e `save.srm.bak` preservados), a inspeção PE portátil e os 75 testes Python; a V19 com o pacote atualizado permanece aguardando execução em Windows limpo. [Revalidação 2c81bb4](docs/05-VALIDACAO.md#revalidação-da-campanha-e-reabertura-no-candidato-2c81bb4-2026-12-14)
 
 ## 2026-12-10 — Kit de aceite final, revalidação das 27 dicas e pacote V19
 
