@@ -91,4 +91,8 @@ As capturas de aceite mostraram um contorno duplo na opção em destaque. A cama
 
 O verificador comparou a forma do brilho com a do texto em repouso nos três modos. Nos quadros 2.300, 2.380 e 2.460, o brilho coincidiu com os 450, 1.100 e 894 pixels dos traços, respectivamente. As diferenças contra o candidato anterior ficaram no letreiro e na opção ativa de cada captura. A seleção de arquivo e a primeira fase coincidiram. Os seis pontos do verificador preservaram o estado do jogo e a cadeia digital de áudio. O logo da Nintendo coincidiu no quadro 600.
 
-Passaram 75 testes Python, os dois alvos nativos de controle e renderização e a abertura portátil de 120 quadros no host local. As capturas e os relatórios ficam em `evidence/2026-12-14/menu-abertura/`. O aceite visual no P18 segue aguardando o usuário.
+Passaram 75 testes Python, os dois alvos nativos de controle e renderização e a abertura portátil de 120 quadros no host local. As capturas e os relatórios ficam em `evidence/2026-12-14/menu-abertura/`.
+
+### Aceite visual dos menus e da abertura
+
+Em 2026-12-14, Ryan aprovou em janela o destaque em **1 JOGADOR**, **COMPETIÇÃO** e **EQUIPE** e a leitura do novo **APRESENTA**. A sessão usou o perfil isolado `QA-1-Menus-Limpo` no Windows e o executável do candidato `2c81bb4`, com SHA-256 `747738c789629b28c000620b2dc91b64ba74cfd447db3ce46a300dbe1aeac9ac`. O resultado conclui o P18. O aceite das 27 dicas segue nos itens P23–P28.

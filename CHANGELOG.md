@@ -2,6 +2,10 @@
 
 As datas deste histórico usam o fuso America/Sao_Paulo. As entradas mais recentes ficam no início. Este log registra o nosso projeto; as versões do DKC1Recomp são identificadas como versões de terceiros.
 
+## 2026-12-14 — Aceite visual dos menus e da abertura em PT-BR
+
+- Ryan aprovou em janela o destaque dos três modos de seleção de jogadores e o letreiro **APRESENTA** no candidato `2c81bb4`. O P18 foi concluído. [Registro do aceite](docs/16-PILOTO-PT-BR.md#aceite-visual-dos-menus-e-da-abertura)
+
 ## 2026-12-14 — Legibilidade da seleção de jogadores e da abertura
 
 - O brilho da opção ativa acompanha o traço principal das letras nos três modos, sem acender a sombra deslocada.

@@ -194,7 +194,7 @@ Doze regiões do manifesto ficam fora do catálogo inicial. Elas sustentam os se
 
 Foram inspecionados também os seis mapas de mundo, o mapa geral, uma sala de bônus de Jungle Hijinxs e a volta ao título. As marcas Nintendo e Rareware, o nome do jogo, os nomes próprios das áreas e o nome **Kong's Banana Hoard** na placa do depósito seguem a regra editorial de preservar nomes. **Depósito de bananas** descreve o local na fala do Cranky.
 
-A revisão em janela dos menus (P18) e o aceite das prévias das 27 dicas de fase (P23–P28) permanecem como etapas de conferência humana ao vivo. Os textos gráficos confirmados nesta auditoria foram todos localizados e verificados em capturas nativas.
+Ryan aprovou o destaque dos menus e a abertura em janela (P18) em 2026-12-14. O aceite das 27 dicas de fase (P23–P28) segue pendente. Os textos gráficos confirmados nesta auditoria foram localizados e verificados em capturas nativas. [Registro do aceite](16-PILOTO-PT-BR.md#aceite-visual-dos-menus-e-da-abertura)
 
 Para reproduzir a conferência estrutural, use o comando da [auditoria de 23/11](#auditoria-de-cobertura-do-piloto-v15) com o manifesto do build atual. O ensaio visual em Jungle Hijinxs usou o início do [roteiro da campanha](../recipes/usa-rev1/campaign-to-ending-title.inputs). Os 68 testes Python passaram. O relatório em JSON e as capturas ficam em `evidence/2026-11-28/v15-v16-cobertura/`.
 

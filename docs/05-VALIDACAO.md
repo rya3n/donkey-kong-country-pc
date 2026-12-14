@@ -147,12 +147,16 @@ Sem alterar nem recompilar os binários validados de `efb522f` (`DKC-Rev1-PTBR-P
 - **Pacote portátil V19 para Windows limpo:** preparada a pasta gravável com espaços e acentos `evidence/2026-12-10/pacote-v19-pronto/Donkey Kong Country — Edição PT-BR/` contendo exclusivamente `DKC-Rev1-PTBR-Piloto.exe` e `Donkey Kong Country (USA) (Rev 1).sfc` (SHA-256 `df2644d435330192a13768cc1f79c5aa3084a64217a5250c6dd4ffdbe2175be4`, 4.194.304 bytes), acompanhada de `ROTEIRO-V19-WINDOWS-LIMPO.md`. O host de desenvolvimento atual roda Windows 10 Pro (build `19045`, x64) com ferramentas instaladas e sem Windows Sandbox; por isso, a V19 segue **aguardando teste** em Windows limpo.
 - **Kit isolado de aceite ao vivo e escuta (P18, V09/V17 e V12):** preparado em `evidence/2026-12-10/aceite-humano/` com a galeria HTML consolidada (`revisao-ptbr-p18-p23-p28.html`), dois perfis portáteis de QA (`QA-1-Menus-Limpo` para boot limpo e `QA-2-Audio-Cranky-Caverna-Candy` com cópia protegida do save de campanha `f51056fe...`), smoke test do atalho `--candy` em perfil isolado (`QA-3-Audio-Candy-Direto`, 120 quadros com `audio_device=1`, `saves_enabled=1` e `desktop_exit=0`) e quatro atalhos `.cmd` para conferência humana dos menus, escuta de Cranky -> caverna (V09), escuta do save na Candy -> mapa (V17) e controle físico XInput (`--caverna`, V12). A sonda `XInputGetState` nos quatro slots retornou `ERROR_DEVICE_NOT_CONNECTED` (`1167`), mantendo a V12 aguardando controle físico.
 
+### Aceite visual dos menus e da abertura (P18)
+
+Em 2026-12-14, Ryan aprovou o destaque nos três modos e o letreiro **APRESENTA** no executável corrigido (`2c81bb4`). O jogo abriu em janela no perfil `QA-1-Menus-Limpo` para o teste. [Registro do aceite](16-PILOTO-PT-BR.md#aceite-visual-dos-menus-e-da-abertura)
+
 ### Pendências que exigem verificação humana ou ambiente limpo
 
 - **V19 (ambiente limpo):** executar o roteiro abaixo em um computador Windows sem ferramentas de desenvolvimento instaladas.
 - **V12 (equipamento físico):** testar ações, perda de foco e reconexão com controle físico XInput.
 - **V09 / V17 (escuta humana):** ouvir em janela a transição Cranky -> caverna e a volta ao mapa após salvar na Candy (regressão do deslocamento digital de 0,62–1,25 ms).
-- **P18 / P23–P28 (aceite visual ao vivo):** confirmação humana em janela dos menus PT-BR e das 27 dicas de fase do Cranky.
+- **P23–P28 (aceite visual ao vivo):** confirmação humana das 27 dicas de fase do Cranky.
 
 Na V16, o título **SALVAR COM A CANDY** passou na revisão em tela. O teste confirmou que a alteração visual ficou na faixa do título, que a volta ao mapa e os saves coincidiram e que a reabertura a frio funcionou. A diferença digital de áudio da V17 após confirmar o slot ficou igual à medida no piloto anterior. [Teste e limites](15-PT-BR.md#título-integrado-no-piloto)
 
