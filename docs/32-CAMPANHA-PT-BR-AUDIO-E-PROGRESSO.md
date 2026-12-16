@@ -68,6 +68,12 @@ O teste de troca de foco confirmou que o Windows zerou a posição de reproduç�
 
 Evidências privadas em `evidence/2026-12-15/audio-abertura-menu/`. A escuta comparativa da abertura e do menu de modos no dispositivo do Ryan segue pendente.
 
+### Reteste até Nintendo APRESENTA
+
+Ryan relatou que os estalos ficaram restritos à abertura até **Nintendo APRESENTA**. O log confirmou que a cópia entregue para escuta reutilizou o executável de diagnóstico, que simulava a perda de foco no quadro 360 e introduzia uma pausa de 180 ms. O host foi recompilado a partir do código do commit `ece1160` e a ausência da simulação foi conferida no novo binário. O teste da abertura percorreu 750 quadros, encerrou com sucesso e mediu 16,28 ms entre as apresentações no quadro 360. Nenhum quadro estourou o prazo do host nessa execução.
+
+A cópia de escuta atualizada tem SHA-256 `43168fae7a692c735be10e63ba11ec3484138ae3cb4f04ab697d77b941eb47d5`. A evidência está em `evidence/2026-12-15/audio-abertura-menu/reteste-abertura/`. O reteste audível cobre da primeira cena até **Nintendo APRESENTA**.
+
 ## Medição da sessão de áudio no Win32
 
 Em 2026-11-22, o piloto PT-BR USA Rev 1 rodou no Windows 10 22H2 (build 19045) em perfis isolados, com salvamento desabilitado. O ensaio executou o host Win32 em duas rodadas para cada fase. Cada rodada observou 720 quadros com o personagem parado após 4.800 quadros de preparação. A cadência alvo do host era 60,0988 Hz.
