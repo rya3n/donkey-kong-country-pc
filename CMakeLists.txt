@@ -72,6 +72,9 @@ if(WIN32)
     endif()
 endif()
 if(BUILD_TESTING AND WIN32)
+    add_executable(rev1_frame_clock_tests tests/frame_clock_tests.c)
+    target_include_directories(rev1_frame_clock_tests PRIVATE runner)
+    add_test(NAME rev1_frame_clock COMMAND rev1_frame_clock_tests)
     add_executable(rev1_dsp_tests tests/dsp_key_on_tests.c "${REV1_DSP_SOURCE}"
         "${SNESRECOMP_RUNNER_ROOT}/src/audio_trace.c"
         "${SNESRECOMP_RUNNER_ROOT}/src/snes/audio_shadow.c"

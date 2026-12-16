@@ -2,7 +2,7 @@
 
 Revisão de 16/12/2026 sobre o [código da beta](https://github.com/rya3n/donkey-kong-country-pc/tree/8575cd2). O objetivo foi procurar estalos após a [correção na troca de notas](32-CAMPANHA-PT-BR-AUDIO-E-PROGRESSO.md#estalos-na-troca-de-notas) e separar falhas na geração do som de atrasos na reprodução pelo Windows.
 
-**Resultado parcial.** A campanha chegou aos créditos e voltou ao título. A saída do Windows ainda apresentou interrupções curtas na visita à Candy e no primeiro bônus de Jungle Hijinxs (DKC-BUG-8). O protótipo de diagnóstico ficou fora da beta. A escuta de V17 pela entrada normal continua pendente.
+**Resultado da beta publicada.** A campanha chegou aos créditos e voltou ao título. A saída do Windows ainda apresentou interrupções curtas na visita à Candy e no primeiro bônus de Jungle Hijinxs (DKC-BUG-8). A [correção posterior](#correção-no-windows) está em avaliação separada. A escuta de V17 pela entrada normal continua pendente.
 
 ## Sinal gerado pelo jogo
 
@@ -78,6 +78,33 @@ Na Candy, sem atrasos artificiais, o protótipo também perdeu a reserva no quad
 - **Primeiro bônus.** O trabalho de um quadro levou 17,72 ms e o seguinte esperou 17,05 ms. Perto de 4,65 s da captura, o som se deslocou em 371 pares (7,73 ms). Houve outra pausa suspeita perto de 11,41 s, com alinhamento menos confiável.
 - **Atalho da Candy.** Na cópia aprovada (`6d1c7c43…`), os 1.700 quadros após a preparação de 4.800 terminaram na entrada `0xFA`. A correlação com a referência superou 0,9999 nos dois canais. Duas execuções anteriores com carga concorrente tiveram pequenas descontinuidades. O atalho não cobre o retorno ao mapa.
 
-**Próxima verificação.** Reduzir a espera após quadros atrasados e medir a reserva durante a gravação, preservando a escrita segura, o backup e a cadência do jogo. Repetir os trechos com e sem carga, comparar o áudio capturado e conferir a reabertura antes de alterar o executável aprovado. A medição digital não inclui alto-falantes ou fones.
-
 Passaram 81 testes Python e três testes nativos. Registros, cópias instrumentadas e capturas permaneceram privados em `evidence/2026-12-15/` e `evidence/2026-12-16/auditoria-beta/`.
+
+## Correção no Windows
+
+Em 16/12/2026, a primeira tentativa de correção ainda gerou um deslocamento de 9 ms quando o disco levou 48,70 ms para salvar. A versão seguinte separou a gravação do processamento de áudio.
+
+- O [relógio](../runner/frame_clock.h) mantém a linha de tempo de 60,0988 Hz. Se um quadro consome o período inteiro, ele libera o próximo sem esperar mais um período. Recupera atrasos pequenos em passos de até 1/16 de período, cerca de 1,04 ms, sem adiantar o jogo em relação ao alvo. Se o atraso chega a dois períodos além do próximo prazo, reinicia a contagem.
+- A [janela](../runner/desktop_win32.c) envia o som antes de solicitar a [gravação em segundo plano](13-SAVES.md). O disco recebe uma cópia da SRAM. Uma nova alteração ou o encerramento aguarda a gravação anterior. O bloqueio do perfil, o backup e a substituição atômica continuam ativos.
+- O Windows recebe cinco blocos juntos ao iniciar ou retomar o áudio. Os quatro blocos em reserva representam cerca de 66,6 ms, acréscimo nominal de 33,3 ms sobre a beta. Essa margem afeta o som. A leitura do controle continua a cada quadro.
+
+### Escolha da reserva
+
+Com três blocos de reserva, o primeiro bônus teve uma pausa de 2,75 ms após um intervalo de 53,45 ms entre apresentações. Um atraso isolado em outra execução passou com as duas reservas. Para repetir o problema, o teste atrasou o início em 31,3 ms e manteve pelo menos 15,65 ms de trabalho nos índices locais 60, 160, 260, 360, 460, 560, 660 e 760 do bônus.
+
+Com três blocos em reserva, a fila esvaziou no índice 660 e a captura mostrou um deslocamento interno de 426 pares. Com quatro, o alinhamento se manteve nos oito atrasos. As cópias que simulam atrasos ficaram restritas à pasta de evidências.
+
+### Validação da correção
+
+Em perfil separado no Windows, repetimos a Candy e o bônus com e sem outro processo executando o jogo. As quatro capturas mantiveram o alinhamento no trecho crítico. Nenhum envio encontrou a fila vazia após a preparação. Os pares PCM enviados, imagem final, WRAM e SRAM coincidiram com as referências da beta. Os números abaixo são o menor coeficiente de correlação dos dois canais na parte alinhada de cada captura.
+
+| Trecho | Quadros | Sem outra execução | Com outra execução |
+| --- | ---: | ---: | ---: |
+| Candy pelo mapa e saída até `0xED` | 3.000 | 0,999942 | 0,999665 |
+| Primeiro bônus de Jungle Hijinxs e volta a `0x08` | 845 | 0,999949 | 0,999949 |
+
+No quadro 34.920, a entrega da cópia do save levou 0,2091 e 0,0383 ms na janela. Esses valores medem a solicitação. A escrita física termina em segundo plano. O deslocamento no ponto da gravação passou de 30,88 ms para zero nos dois ensaios. O backup e o save de 2.048 bytes coincidiram ao reabrir pelo menu automatizado em processo novo, na Candy (`0xFA`).
+
+O executável sem instrumentação extra (`b03fcbcf2778c5ad386728ebd47d4ecd7fe9439ed24992b9f3655d90e2a68aa2`) também passou na abertura de 750 quadros e no atalho da Candy por 1.700 quadros após a preparação. Passaram 84 testes Python e quatro nativos, incluindo encerramento com escrita pendente, ordem de duas gravações, falha e nova tentativa.
+
+**Limites.** A campanha inteira foi verificada na beta anterior. A correção foi testada nos trechos acima. Pausas maiores que a reserva ainda podem causar cortes. Para V17, abrir o perfil de avaliação, carregar o primeiro arquivo pelo menu, salvar na Candy e ouvir a volta ao mapa. Conferir também a sincronia entre um salto e seu efeito sonoro.

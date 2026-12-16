@@ -3,6 +3,7 @@
  */
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include <process.h>
 #include <stdio.h>
 #include <string.h>
 #include "common_rtl.h"
@@ -12,6 +13,12 @@
 static Dkc1SramStore s_store;
 static HANDLE s_lock = INVALID_HANDLE_VALUE;
 static int s_enabled;
+/* Only the writer accesses s_store until the main thread joins it. The
+ * worker never reads live cartridge RAM or calls the window procedure. */
+static HANDLE s_writer;
+static uint8_t s_snapshot[kDkc1SramSize];
+static char s_write_error[512];
+static int s_write_ok;
 
 static int Fail(char *error, size_t size, const char *message) {
     if (error && size) snprintf(error, size, "%s", message);
@@ -44,7 +51,42 @@ int Rev1SavesOpen(const wchar_t *directory, char *error, size_t size) {
     return 1;
 }
 
+static unsigned __stdcall WriteSnapshot(void *unused) {
+    (void)unused;
+    s_write_ok = Dkc1SramFlush(&s_store, s_snapshot, sizeof s_snapshot, true,
+                               s_write_error, sizeof s_write_error);
+    return 0;
+}
+
+static int JoinWriter(char *error, size_t size) {
+    if (!s_writer) return 1;
+    if (WaitForSingleObject(s_writer, INFINITE) != WAIT_OBJECT_0)
+        return Fail(error, size, "Nao foi possivel aguardar a gravacao.");
+    CloseHandle(s_writer);
+    s_writer = NULL;
+    return s_write_ok || Fail(error, size, s_write_error);
+}
+
+int Rev1SavesSubmit(char *error, size_t size) {
+    if (!s_enabled) return 1;
+    if (!g_sram || g_sram_size != kDkc1SramSize)
+        return Fail(error, size, "Tamanho de save inesperado.");
+    if (s_writer) {
+        /* Poll identical frames without blocking. Serialize distinct saves
+         * so an older snapshot can never replace a newer one. */
+        if (!memcmp(s_snapshot, g_sram, sizeof s_snapshot) &&
+            WaitForSingleObject(s_writer, 0) == WAIT_TIMEOUT) return 1;
+        if (!JoinWriter(error, size)) return 0;
+    }
+    if (!memcmp(s_store.persisted, g_sram, sizeof s_snapshot)) return 1;
+    memcpy(s_snapshot, g_sram, sizeof s_snapshot);
+    s_writer = (HANDLE)_beginthreadex(NULL, 0, WriteSnapshot, NULL, 0, NULL);
+    if (!s_writer) return Rev1SavesFlush(1, error, size);
+    return 1;
+}
+
 int Rev1SavesFlush(int force, char *error, size_t size) {
+    if (!JoinWriter(error, size)) return 0;
     return !s_enabled || Dkc1SramFlush(&s_store, g_sram, (size_t)g_sram_size,
                                       force != 0, error, size);
 }
@@ -52,6 +94,9 @@ int Rev1SavesFlush(int force, char *error, size_t size) {
 int Rev1SavesEnabled(void) { return s_enabled; }
 
 void Rev1SavesClose(void) {
+    /* Normal exit already flushed. On a core error only finish the last
+     * good snapshot, never write the failed frame. */
+    if (!JoinWriter(NULL, 0) && s_writer) return;
     s_enabled = 0;
     memset(&s_store, 0, sizeof s_store);
     if (s_lock != INVALID_HANDLE_VALUE) { CloseHandle(s_lock); s_lock = INVALID_HANDLE_VALUE; }

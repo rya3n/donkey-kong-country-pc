@@ -2,6 +2,12 @@
 
 As datas deste histórico usam o fuso America/Sao_Paulo. As entradas mais recentes ficam no início. Este log registra o nosso projeto; as versões do DKC1Recomp são identificadas como versões de terceiros.
 
+## 2026-12-16 — Continuidade do som na Candy e no primeiro bônus
+
+- O Windows mantém a cadência alvo de 60,0988 Hz e evita esperar um período extra quando um quadro atrasa. A reserva de áudio passou de dois para quatro quadros, com acréscimo nominal de 33,3 ms.
+- A gravação da Candy ocorre em segundo plano. Ao fechar, o jogo espera a escrita pendente. O backup e a proteção contra gravações simultâneas foram preservados.
+- Os [testes de DKC-BUG-8](docs/33-AUDITORIA-DE-AUDIO.md#validação-da-correção) passaram com e sem carga concorrente. A escuta no equipamento do jogador está pendente. A beta publicada permanece inalterada.
+
 ## 2026-12-16 — Revisão de áudio da beta
 
 - A [auditoria de áudio](docs/33-AUDITORIA-DE-AUDIO.md) cobriu a campanha até o título, nove bônus, Candy e fim de partida. O save reabriu em um processo novo.

@@ -18,7 +18,9 @@ Os modos --jungle e --caverna continuam como atalhos de teste e não carregam ne
 
 O adaptador próprio reserva o perfil para um único processo gravador. Outra janela usando o mesmo perfil é recusada. O módulo MIT desktop_sram.c, da revisão fixada do DKC1Recomp, confere os 2.048 bytes antes de alterar a SRAM, compara alterações por quadro e grava somente quando os bytes mudam. Primeiro escreve um temporário, sincroniza e então substitui o arquivo de destino. Falhas detectadas na gravação preservam o arquivo anterior.
 
-Na falha de escrita, a janela pausa e oferece nova tentativa. Cancelar mantém a sessão pausada com o progresso ainda em memória; F5 tenta gravar novamente e continuar. Fechar normalmente também tenta gravar antes de encerrar. F5 nesse estado é uma tentativa de concluir a escrita da SRAM; não cria um salvamento em qualquer ponto da fase.
+Desde 16/12/2026, a janela do Windows envia o áudio do quadro e entrega uma cópia dos 2.048 bytes alterados a uma tarefa de gravação em segundo plano. Ela usa a mesma escrita atômica. O jogo pode continuar enquanto o disco conclui a operação. Uma nova alteração aguarda a anterior para manter a ordem. Se a tarefa não puder iniciar, a gravação ocorre na própria janela. O modo de teste sem janela mantém a gravação síncrona.
+
+A janela verifica o resultado nos quadros seguintes e aguarda a escrita pendente ao fechar normalmente. Em caso de erro, tenta gravar outra vez e, se a falha persistir, pausa para oferecer nova tentativa. Cancelar mantém o progresso em memória. F5 repete a gravação pendente e permite continuar. A tecla não cria um ponto de salvamento na fase. Se a execução do jogo falhar, o encerramento só termina a cópia válida já enviada.
 
 Arquivos truncados ou maiores que o esperado interrompem a abertura sem serem substituídos. A checagem do host é de tamanho/leitura; ela não promete detectar toda corrupção em um arquivo de 2.048 bytes. As verificações internas de slots continuam a cargo da ROM. Para restaurar manualmente um backup, fechar todas as janelas antes de copiar os arquivos.
 

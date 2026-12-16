@@ -17,8 +17,9 @@
 #include "gdi_present.h"
 #include "window_mode.h"
 #include "gamepad_win32.h"
+#include "frame_clock.h"
 
-enum { AUDIO_SLOTS = 8, AUDIO_START_BLOCKS = 3, AUDIO_FADE_FRAMES = 160, PATH_CAP = 32768 };
+enum { AUDIO_SLOTS = 8, AUDIO_START_BLOCKS = 5, AUDIO_FADE_FRAMES = 160, PATH_CAP = 32768 };
 static const wchar_t *s_title = L"Donkey Kong Country - Rev 1 experimental";
 #ifdef DKC_REV1_PTBR_PILOT
 #define REV1_USER_DATA L"data\\usa-rev1-ptbr-pilot"
@@ -390,8 +391,8 @@ static int FreeAudioSlot(void) {
 static int SubmitAudio(int slot, int samples) {
     int first = slot;
     s_audio[slot].header.dwBufferLength = (DWORD)samples * 4;
-    /* WinMM can exhaust a single block between writes even at steady frame
-     * rate. Start with two frames in reserve, without advancing guest time. */
+    /* Keep four frames in reserve for short scheduling and presentation
+     * stalls. Priming never advances guest time. */
     if (s_audio_start_blocks < AUDIO_START_BLOCKS) {
         first = 0;
         if (++s_audio_start_blocks < AUDIO_START_BLOCKS) return 1;
@@ -500,8 +501,9 @@ int WINAPI wWinMain(HINSTANCE instance, HINSTANCE previous, PWSTR command_line, 
     QueryPerformanceFrequency(&frequency);
     QueryPerformanceCounter(&now);
     const double frame_ticks = (double)frequency.QuadPart / 60.0988;
-    double next_frame = (double)now.QuadPart;
-    double previous_present = 0, previous_finish = next_frame;
+    Rev1FrameClock clock;
+    Rev1FrameReset(&clock, (double)now.QuadPart);
+    double previous_present = 0, previous_finish = clock.deadline;
     unsigned long overruns = 0;
     const char *pacing_path = getenv("DKC1_PACING_LOG");
     if (pacing_path) {
@@ -518,13 +520,13 @@ int WINAPI wWinMain(HINSTANCE instance, HINSTANCE previous, PWSTR command_line, 
         QueryPerformanceCounter(&now);
         if (s_save_paused || (!s_bench_frames && (!s_active || IsIconic(s_window)))) {
             s_gamepad.require_neutral = true;
-            next_frame = (double)now.QuadPart;
+            Rev1FrameReset(&clock, (double)now.QuadPart);
             previous_present = 0;
-            previous_finish = next_frame;
+            previous_finish = clock.deadline;
             MsgWaitForMultipleObjectsEx(0, NULL, 30, QS_ALLINPUT, MWMO_INPUTAVAILABLE);
             continue;
         }
-        double remaining = (next_frame - (double)now.QuadPart) * 1000.0 / (double)frequency.QuadPart;
+        double remaining = (clock.deadline - (double)now.QuadPart) * 1000.0 / (double)frequency.QuadPart;
         if (remaining > 0) {
             WaitForFrame(remaining);
             continue;
@@ -549,10 +551,9 @@ int WINAPI wWinMain(HINSTANCE instance, HINSTANCE previous, PWSTR command_line, 
             break;
         }
         QueryPerformanceCounter(&cpu_finish);
-        /* The retry dialog resets playback. Discard only the pre-reset audio. */
-        int save_ok = Rev1SavesFlush(0, (char[512]){0}, 512);
-        if (!save_ok && !FlushSaveWithRetry(1)) continue;
-        if (s_device && save_ok) {
+        /* Give WinMM this block before any file I/O. A save retry dialog
+         * resets playback, including any still-queued blocks. */
+        if (s_device) {
             /* Fade in the first five milliseconds after opening or resetting the device. */
             for (int frame = 0; frame < samples && s_audio_fade_remaining; ++frame, --s_audio_fade_remaining) {
                 int gain = AUDIO_FADE_FRAMES - s_audio_fade_remaining;
@@ -564,12 +565,14 @@ int WINAPI wWinMain(HINSTANCE instance, HINSTANCE previous, PWSTR command_line, 
                 CloseAudio();
             }
         }
+        int save_ok = Rev1SavesSubmit(NULL, 0);
+        if (!save_ok && !FlushSaveWithRetry(1)) continue;
         RedrawWindow(s_window, NULL, NULL, RDW_INVALIDATE | RDW_UPDATENOW);
         QueryPerformanceCounter(&present_finish);
         if (s_pacing) {
             const double tick_ms = 1000.0 / (double)frequency.QuadPart;
-            double late = (work_begin.QuadPart - next_frame) * tick_ms;
-            if (present_finish.QuadPart > next_frame + frame_ticks) overruns++;
+            double late = (work_begin.QuadPart - clock.deadline) * tick_ms;
+            if (present_finish.QuadPart > clock.deadline + frame_ticks) overruns++;
             fprintf(s_pacing, "{\"frame\":%lu,\"work_ms\":%.6f,\"wait_ms\":%.6f,\"late_ms\":%.6f,"
                 "\"present_interval_ms\":%.6f,\"overruns\":%lu,\"core_ms\":%.6f,\"gdi_audio_submit_ms\":%.6f}\n",
                 frames, (present_finish.QuadPart - work_begin.QuadPart) * tick_ms,
@@ -580,10 +583,8 @@ int WINAPI wWinMain(HINSTANCE instance, HINSTANCE previous, PWSTR command_line, 
         }
         previous_present = (double)present_finish.QuadPart;
         previous_finish = previous_present;
-        next_frame += frame_ticks;
-        /* An OS/audio stall must not be repaid by a burst of fast guest frames. */
-        if (next_frame <= (double)present_finish.QuadPart)
-            next_frame = (double)present_finish.QuadPart + frame_ticks;
+        Rev1FrameAdvance(&clock, frame_ticks, (double)work_begin.QuadPart,
+                         (double)present_finish.QuadPart);
         if (++frames % 600 == 0) { fprintf(stderr, "interactive_frames=%lu\n", frames); fflush(stderr); }
         if (s_bench_frames && frames >= s_bench_frames)
             SendMessageW(s_window, WM_CLOSE, 0, 0);

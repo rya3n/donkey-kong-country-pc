@@ -34,7 +34,26 @@ class SaveStorageTests(unittest.TestCase):
 
     def test_first_launch_does_not_write_unchanged_ram(self):
         self.assertEqual(self.run_fixture("read"), bytes(2048))
+        self.run_fixture("unchanged")
         self.assertFalse(self.battery.exists())
+
+    def test_close_finishes_only_the_submitted_snapshot(self):
+        self.run_fixture("snapshot", 41)
+        self.assertEqual(self.run_fixture("read"), pattern(41))
+
+    def test_successive_snapshots_and_backup_survive_reopen(self):
+        self.seed(pattern(13))
+        self.run_fixture("successive", 77)
+        self.assertEqual(self.battery.with_suffix(".srm.bak").read_bytes(), pattern(13))
+        self.assertEqual(self.run_fixture("read"), pattern(78))
+
+    def test_background_write_error_reaches_caller_and_can_be_retried(self):
+        self.seed(pattern(19))
+        self.run_fixture("async-block", 53)
+        self.assertEqual(self.battery.read_bytes(), pattern(19))
+        self.run_fixture("async-retry", 53)
+        self.assertEqual(self.battery.read_bytes(), pattern(53))
+        self.assertEqual(self.battery.with_suffix(".srm.bak").read_bytes(), pattern(19))
 
     def test_roundtrip_and_backup_across_processes(self):
         self.run_fixture("write", 17)
