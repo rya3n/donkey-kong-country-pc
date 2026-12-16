@@ -93,6 +93,8 @@ A análise usou PCM estéreo de 16 bits a 32.040 Hz e captura exclusiva do proce
 
 Passaram os 75 testes Python, os três testes nativos e uma gravação na Candy com reabertura a frio em perfis separados. Evidências privadas em `evidence/2026-12-15/continuidade/`. Cópia de escuta com SHA-256 `6d1c7c43eca7b5d0ab03b6fe71a77828b5d59509d3c6d191ef26a8ede7d57687`. Ryan aprovou o áudio dessa cópia em 15/12. O log da sessão registrou saída normal após 6.136 quadros. O relato não especificou a fase nem confirmou a volta ao mapa da Candy (V17). A beta pública inclui a correção em código-fonte. O pacote portátil local permanece na versão anterior. O hash de áudio da campanha completa abaixo pertence à revisão histórica.
 
+Em 16/12/2026, a [revisão de áudio da beta](33-AUDITORIA-DE-AUDIO.md) repetiu a campanha inteira, nove bônus e os roteiros da Candy e de fim de partida. A investigação DKC-BUG-8 acompanha a continuidade da saída do Windows quando um quadro atrasa.
+
 ## Medição da sessão de áudio no Win32
 
 Em 2026-11-22, o piloto PT-BR USA Rev 1 rodou no Windows 10 22H2 (build 19045) em perfis isolados, com salvamento desabilitado. O ensaio executou o host Win32 em duas rodadas para cada fase. Cada rodada observou 720 quadros com o personagem parado após 4.800 quadros de preparação. A cadência alvo do host era 60,0988 Hz.

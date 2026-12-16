@@ -2,6 +2,12 @@
 
 As datas deste histórico usam o fuso America/Sao_Paulo. As entradas mais recentes ficam no início. Este log registra o nosso projeto; as versões do DKC1Recomp são identificadas como versões de terceiros.
 
+## 2026-12-16 — Revisão de áudio da beta
+
+- A [auditoria de áudio](docs/33-AUDITORIA-DE-AUDIO.md) cobriu a campanha até o título, nove bônus, Candy e fim de partida. O save reabriu em um processo novo.
+- A saída do Windows ainda apresentou pausas no bônus e na visita à Candy (DKC-BUG-8). O teste de relógio ficou restrito a cópias de diagnóstico.
+- O [analisador de capturas](scripts/audit_pcm.py) confere a integridade do áudio e localiza trechos para escuta. A beta publicada continua inalterada.
+
 ## [v0.1.0-beta.1](https://github.com/rya3n/donkey-kong-country-pc/releases/tag/v0.1.0-beta.1) — 2026-12-15
 
 Primeira prévia pública do port para Windows x64. Inclui o código, os scripts de compilação e a documentação. Para jogar, é necessário compilar com a própria ROM USA v1.1 (Rev 1). [Como testar](README.md#como-jogar)
