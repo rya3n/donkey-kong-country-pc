@@ -39,6 +39,10 @@ A nova configuração começa pelos vetores da ROM Rev 1. Nenhum trecho do disas
 5. Fazer o README descrever o estado real: documentação, build ou versão testada.
 6. Abrir o repositório publicado e verificar arquivos e visibilidade.
 
+## Primeira prévia pública do código
+
+A [v0.1.0-beta.1](https://github.com/rya3n/donkey-kong-country-pc/releases/tag/v0.1.0-beta.1) registra o port para Windows x64 com o piloto PT-BR. Os arquivos ZIP e tar.gz do GitHub contêm o repositório versionado. A compilação local requer as revisões indicadas em `config/upstream.lock.json` e uma cópia própria da ROM USA Rev 1. A distribuição do executável continua fora desta prévia.
+
 ## Publicação inicial
 
 Em 2026-11-04 foi criado o repositório público [rya3n/donkey-kong-country-pc](https://github.com/rya3n/donkey-kong-country-pc). O conjunto inicial publicado contém README, CHANGELOG, os nove documentos em docs/ e .gitignore; sua visibilidade e os 12 arquivos foram conferidos pela API. O clone de referência permanece independente e não integra essa publicação.

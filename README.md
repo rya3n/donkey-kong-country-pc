@@ -27,15 +27,27 @@
 
 Projeto pessoal de estudo, integração e desenvolvimento de uma versão nativa de Donkey Kong Country para Windows, partindo do trabalho público do DKC1Recomp.
 
-**Meta final:** após estabilizar e validar o port, traduzir o jogo para PT-BR e preparar uma versão de Windows em que o jogador abra o executável e jogue, com saves persistentes e sem configuração repetida.
+**[v0.1.0-beta.1 · Primeira prévia pública](https://github.com/rya3n/donkey-kong-country-pc/releases/tag/v0.1.0-beta.1)** — O port para Windows x64 já permite jogar em PT-BR e retomar o progresso. A beta distribui o código-fonte e exige compilação local. O pacote portátil e a revisão final da tradução seguem em teste.
 
 <a name="como-jogar"></a>
 
 ## 🎮 Como jogar
 
-1. Siga o [guia de ambiente e compilação](docs/04-AMBIENTE-E-REPRODUCAO.md) com a sua cópia da ROM **USA v1.1 (Rev 1)**.
-2. Após compilar, abra [Jogar DKC.cmd](Jogar%20DKC.cmd), escolha um arquivo no menu e salve na Candy. Para continuar, reabra o jogo e selecione o mesmo arquivo.
-3. Para entrar no perfil de testes em português, abra [Testar DKC - PT-BR.cmd](Testar%20DKC%20-%20PT-BR.cmd).
+Para a beta em português, use Windows x64, Git, Python 3.11 ou superior e Visual Studio 2022 ou Build Tools com MSVC x64, SDK do Windows, CMake e Ninja. O download não inclui ROM nem executável.
+
+1. Extraia o código em uma pasta gravável. Coloque sua cópia da **USA v1.1 (Rev 1)** sem cabeçalho adicional na raiz do projeto, com o nome `Donkey Kong Country (USA) (Rev 1).sfc`. Confira a [identificação da ROM](docs/10-USA-REV1-BRINGUP.md#entrada-e-procedência).
+2. Abra o PowerShell nessa pasta. Execute uma linha por vez e resolva eventuais erros antes de avançar. O primeiro comando baixa a base do projeto e só é necessário se a pasta `upstream` ainda não existir.
+
+```powershell
+git clone --branch v0.0.17 --recurse-submodules https://github.com/elliotttate/DKC1Recomp.git upstream
+python scripts/check_project.py
+python scripts/generate_rev1.py --rom '.\Donkey Kong Country (USA) (Rev 1).sfc'
+.\scripts\build_ptbr_pilot.ps1
+```
+
+3. Abra **[Testar DKC - PT-BR.cmd](Testar%20DKC%20-%20PT-BR.cmd)**. Escolha um arquivo no menu e salve na Candy. Para continuar, reabra pelo mesmo atalho e selecione o mesmo arquivo.
+
+Para compilar a versão base, siga o [roteiro da Rev 1](docs/10-USA-REV1-BRINGUP.md#reprodução-atual) e abra [Jogar DKC.cmd](Jogar%20DKC.cmd).
 
 | Comando | Teclas |
 | :--- | :--- |
@@ -47,7 +59,7 @@ Projeto pessoal de estudo, integração e desenvolvimento de uma versão nativa 
 O modo preencher mantém toda a imagem, esticando-a conforme o formato da janela ou monitor. Detalhes em [Teste interativo](docs/11-TESTE-INTERATIVO.md).
 
 > [!TIP]
-> Os saves ficam em `data/usa-rev1/saves/`. Veja como recuperar e validar seu progresso no [guia de salvamento](docs/13-SAVES.md).
+> A beta em português salva em `data/usa-rev1-ptbr-pilot/saves/`. A versão base usa `data/usa-rev1/saves/`. Veja o [guia de salvamento](docs/13-SAVES.md).
 
 <p align="center">
   <a href="docs/13-SAVES.md"><img src="docs/assets/readme/cabana-de-salvamento.webp" width="720" alt="Abrir o guia de salvamento. Uma cabana iluminada na selva em pixel art."></a>

@@ -2,10 +2,18 @@
 
 As datas deste histórico usam o fuso America/Sao_Paulo. As entradas mais recentes ficam no início. Este log registra o nosso projeto; as versões do DKC1Recomp são identificadas como versões de terceiros.
 
+## [v0.1.0-beta.1](https://github.com/rya3n/donkey-kong-country-pc/releases/tag/v0.1.0-beta.1) — 2026-12-15
+
+Primeira prévia pública do port para Windows x64. Inclui o código, os scripts de compilação e a documentação. Para jogar, é necessário compilar com a própria ROM USA v1.1 (Rev 1). [Como testar](README.md#como-jogar)
+
+- O piloto reúne 217 diálogos em PT-BR, menus, placas, elenco e créditos. O jogador pode salvar na Candy e continuar após reabrir o jogo.
+- A rota principal chegou aos créditos e voltou ao título na revisão anterior. Com o áudio corrigido, os primeiros 15.500 quadros preservaram imagem e memória finais. A escuta da cópia de teste foi aprovada.
+- Restam a leitura das 27 dicas do Cranky, a escuta da volta ao mapa na Candy, o controle XInput físico e o teste do pacote em Windows limpo. [Plano de validação](docs/05-VALIDACAO.md)
+
 ## 2026-12-15 — Estalos na troca de notas e no início da reprodução
 
 - O motor descarta a última amostra da nota anterior ao iniciar outra no mesmo canal. A saída do Windows acumula dois quadros de reserva ao abrir ou reiniciar, cerca de 33 ms. A cadência permanece em 60,0988 Hz.
-- A abertura e Jungle Hijinxs passaram na comparação digital da cópia de teste. A escuta de Ryan segue pendente. [Medições e limites](docs/32-CAMPANHA-PT-BR-AUDIO-E-PROGRESSO.md#estalos-na-troca-de-notas)
+- A abertura e Jungle Hijinxs passaram na comparação digital da cópia de teste. Ryan aprovou o áudio da cópia de teste. [Medições e limites](docs/32-CAMPANHA-PT-BR-AUDIO-E-PROGRESSO.md#estalos-na-troca-de-notas)
 
 ## 2026-12-15 — Suavização da abertura e retomada do áudio em avaliação
 
