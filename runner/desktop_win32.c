@@ -18,7 +18,7 @@
 #include "window_mode.h"
 #include "gamepad_win32.h"
 
-enum { AUDIO_SLOTS = 8, AUDIO_FADE_FRAMES = 160, PATH_CAP = 32768 };
+enum { AUDIO_SLOTS = 8, AUDIO_START_BLOCKS = 3, AUDIO_FADE_FRAMES = 160, PATH_CAP = 32768 };
 static const wchar_t *s_title = L"Donkey Kong Country - Rev 1 experimental";
 #ifdef DKC_REV1_PTBR_PILOT
 #define REV1_USER_DATA L"data\\usa-rev1-ptbr-pilot"
@@ -34,6 +34,7 @@ static Rev1Gamepad s_gamepad;
 static HWAVEOUT s_device;
 static HANDLE s_audio_event;
 static int s_audio_fade_remaining;
+static int s_audio_start_blocks;
 static struct { WAVEHDR header; int16_t pcm[2048]; } s_audio[AUDIO_SLOTS];
 static wchar_t s_exe_dir[PATH_CAP], s_project_dir[PATH_CAP];
 static const wchar_t *s_data_root;
@@ -94,6 +95,7 @@ static void ResetAudioPlayback(void) {
     if (!s_device) return;
     waveOutReset(s_device);
     s_audio_fade_remaining = AUDIO_FADE_FRAMES;
+    s_audio_start_blocks = 0;
 }
 
 static int FlushSaveWithRetry(int force) {
@@ -374,13 +376,30 @@ static int OpenAudio(void) {
         }
     }
     s_audio_fade_remaining = AUDIO_FADE_FRAMES;
+    s_audio_start_blocks = 0;
     return 1;
 }
 
 static int FreeAudioSlot(void) {
+    if (s_audio_start_blocks < AUDIO_START_BLOCKS) return s_audio_start_blocks;
     for (int i = 0; i < AUDIO_SLOTS; i++)
         if (!(s_audio[i].header.dwFlags & WHDR_INQUEUE)) return i;
     return -1;
+}
+
+static int SubmitAudio(int slot, int samples) {
+    int first = slot;
+    s_audio[slot].header.dwBufferLength = (DWORD)samples * 4;
+    /* WinMM can exhaust a single block between writes even at steady frame
+     * rate. Start with two frames in reserve, without advancing guest time. */
+    if (s_audio_start_blocks < AUDIO_START_BLOCKS) {
+        first = 0;
+        if (++s_audio_start_blocks < AUDIO_START_BLOCKS) return 1;
+    }
+    for (int i = first; i <= slot; ++i)
+        if (waveOutWrite(s_device, &s_audio[i].header, sizeof(WAVEHDR)) != MMSYSERR_NOERROR)
+            return 0;
+    return 1;
 }
 
 static int PrepareJungle(void) {
@@ -530,17 +549,17 @@ int WINAPI wWinMain(HINSTANCE instance, HINSTANCE previous, PWSTR command_line, 
             break;
         }
         QueryPerformanceCounter(&cpu_finish);
-        if (!Rev1SavesFlush(0, (char[512]){0}, 512) && !FlushSaveWithRetry(1)) continue;
-        if (s_device) {
+        /* The retry dialog resets playback. Discard only the pre-reset audio. */
+        int save_ok = Rev1SavesFlush(0, (char[512]){0}, 512);
+        if (!save_ok && !FlushSaveWithRetry(1)) continue;
+        if (s_device && save_ok) {
             /* Fade in the first five milliseconds after opening or resetting the device. */
             for (int frame = 0; frame < samples && s_audio_fade_remaining; ++frame, --s_audio_fade_remaining) {
                 int gain = AUDIO_FADE_FRAMES - s_audio_fade_remaining;
                 pcm[frame * 2] = (int16_t)(pcm[frame * 2] * gain / AUDIO_FADE_FRAMES);
                 pcm[frame * 2 + 1] = (int16_t)(pcm[frame * 2 + 1] * gain / AUDIO_FADE_FRAMES);
             }
-            WAVEHDR *header = &s_audio[slot].header;
-            header->dwBufferLength = (DWORD)samples * 4;
-            if (waveOutWrite(s_device, header, sizeof *header) != MMSYSERR_NOERROR) {
+            if (!SubmitAudio(slot, samples)) {
                 fprintf(stderr, "audio_write_failed=1\n");
                 CloseAudio();
             }

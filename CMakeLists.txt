@@ -34,6 +34,7 @@ foreach(KEY IN ITEMS commit engine_commit)
     endif()
 endforeach()
 set(ENGINE_SOURCES ${SNESRECOMP_RUNNER_SOURCES})
+include(cmake/Rev1Dsp.cmake)
 list(REMOVE_ITEM ENGINE_SOURCES
     "${SNESRECOMP_ROOT}/runner/src/keybinds.c"
     "${SNESRECOMP_ROOT}/runner/src/host_report.c")
@@ -71,6 +72,13 @@ if(WIN32)
     endif()
 endif()
 if(BUILD_TESTING AND WIN32)
+    add_executable(rev1_dsp_tests tests/dsp_key_on_tests.c "${REV1_DSP_SOURCE}"
+        "${SNESRECOMP_RUNNER_ROOT}/src/audio_trace.c"
+        "${SNESRECOMP_RUNNER_ROOT}/src/snes/audio_shadow.c"
+        "${SNESRECOMP_RUNNER_ROOT}/src/snes/dsp_shadow.c")
+    target_include_directories(rev1_dsp_tests PRIVATE ${SNESRECOMP_RUNNER_INCLUDE_DIRS})
+    target_compile_definitions(rev1_dsp_tests PRIVATE SNESRECOMP_TRACE=0)
+    add_test(NAME rev1_dsp_key_on COMMAND rev1_dsp_tests)
     add_executable(rev1_gamepad_tests tests/gamepad_win32_tests.c
         runner/gamepad_win32.c upstream/runner/desktop_input.c)
     target_include_directories(rev1_gamepad_tests PRIVATE runner upstream/runner)

@@ -2,6 +2,11 @@
 
 As datas deste histórico usam o fuso America/Sao_Paulo. As entradas mais recentes ficam no início. Este log registra o nosso projeto; as versões do DKC1Recomp são identificadas como versões de terceiros.
 
+## 2026-12-15 — Estalos na troca de notas e no início da reprodução
+
+- O motor descarta a última amostra da nota anterior ao iniciar outra no mesmo canal. A saída do Windows acumula dois quadros de reserva ao abrir ou reiniciar, cerca de 33 ms. A cadência permanece em 60,0988 Hz.
+- A abertura e Jungle Hijinxs passaram na comparação digital da cópia de teste. A escuta de Ryan segue pendente. [Medições e limites](docs/32-CAMPANHA-PT-BR-AUDIO-E-PROGRESSO.md#estalos-na-troca-de-notas)
+
 ## 2026-12-15 — Suavização da abertura e retomada do áudio em avaliação
 
 - Aplicada uma entrada gradual de cerca de 5 ms quando a saída de áudio abre ou reinicia, para reduzir estalos. A medição na Candy e na abertura confirmou a rampa. O teste de gravação e reabertura da Candy passou. A escuta da versão de avaliação permanece pendente. [Medições](docs/32-CAMPANHA-PT-BR-AUDIO-E-PROGRESSO.md#estalos-na-abertura-e-na-seleção-de-modo)

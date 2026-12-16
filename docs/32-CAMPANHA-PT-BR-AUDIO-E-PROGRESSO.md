@@ -74,6 +74,25 @@ Ryan relatou que os estalos ficaram restritos à abertura até **Nintendo APRESE
 
 A cópia de escuta atualizada tem SHA-256 `43168fae7a692c735be10e63ba11ec3484138ae3cb4f04ab697d77b941eb47d5`. A evidência está em `evidence/2026-12-15/audio-abertura-menu/reteste-abertura/`. O reteste audível cobre da primeira cena até **Nintendo APRESENTA**.
 
+### Estalos na troca de notas
+
+Em 2026-12-15, Ryan ainda ouviu estalos até **Nintendo APRESENTA** e outros mais discretos durante o jogo. A cópia anterior (`43168fae…`) registrou uma sessão de 7.155 quadros. A rampa de 5 ms na abertura não cobria o defeito que se repetia no meio da música.
+
+O DSP interpolava a amostra antes de processar o início da próxima nota (KON). Ao limpar o canal, mantinha esse valor local e aplicava a ele o ganho da nova nota por um ciclo. Aos 2,42 s da abertura, por exemplo, o canal esquerdo passou de `12, -415, -1724, 6` para `12, 16, 14, 6`. O ajuste de [Rev1Dsp.cmake](../cmake/Rev1Dsp.cmake) zera a amostra daquele ciclo na cópia de compilação da engine. O checkout externo fica intacto. O [teste de regressão](../tests/dsp_key_on_tests.c) falhou antes da correção e passou depois nos oito canais, com ataque rápido e ganho direto.
+
+Em Jungle Hijinxs, a captura do processo no Windows também mostrou interrupções na entrada direta. O host passou a enviar os três primeiros blocos juntos ao abrir ou reiniciar a saída. Isso acrescenta dois quadros de espera ao som (cerca de 33 ms), sem adiantar o jogo nem mudar os 60,0988 Hz.
+
+| Ensaio no perfil de QA | Resultado digital |
+| --- | --- |
+| Abertura normal, 750 quadros | 20 → 0 picos no PCM do motor e 19 → 0 na captura do Windows. |
+| Jungle Hijinxs, 4.800 quadros de preparação e 900 parado, entrada 0x16 | Com o DSP corrigido, o Windows registrou 6, 2 e 0 picos com reserva de zero, um e dois quadros, respectivamente. |
+| Candy, entrada direta 0xFA e 450 quadros | Seis picos acima do limiar. Correlação superior a 0,9999 com a referência nos dois canais. A escuta da visita pelo mapa continua aberta. |
+| Roteiro da campanha, primeiros 15.500 quadros com movimento | Imagem final, WRAM e VRAM idênticas antes e depois. O novo hash acumulado de áudio é `956da2eccb0983e56d085fc11257cf1fae243323c1c6ef5782428ff34940a153`. A execução sem coletor reproduziu os quatro hashes. |
+
+A análise usou PCM estéreo de 16 bits a 32.040 Hz e captura exclusiva do processo a 48.000 Hz. Para localizar impulsos foi aplicado **apenas na análise** um passa-altas Butterworth de ordem 9 a 11 kHz. Contaram-se máximos absolutos entre canais a partir de 100 unidades, separados por pelo menos 31,2 ms. A captura do Windows excluiu os últimos 100 ms de encerramento. O limiar também detecta efeitos musicais legítimos. A contagem não equivale ao número de estalos audíveis. A correlação da captura final alinhada à referência reamostrada superou 0,9998 em cada canal nos três cenários.
+
+Passaram os 75 testes Python, os três testes nativos e uma gravação na Candy com reabertura a frio em perfis separados. Evidências privadas em `evidence/2026-12-15/continuidade/`. Cópia de escuta com SHA-256 `6d1c7c43eca7b5d0ab03b6fe71a77828b5d59509d3c6d191ef26a8ede7d57687`. Falta ouvir a abertura e uma fase em movimento. O pacote principal permanece na versão anterior. O hash de áudio da campanha completa abaixo pertence à revisão histórica.
+
 ## Medição da sessão de áudio no Win32
 
 Em 2026-11-22, o piloto PT-BR USA Rev 1 rodou no Windows 10 22H2 (build 19045) em perfis isolados, com salvamento desabilitado. O ensaio executou o host Win32 em duas rodadas para cada fase. Cada rodada observou 720 quadros com o personagem parado após 4.800 quadros de preparação. A cadência alvo do host era 60,0988 Hz.

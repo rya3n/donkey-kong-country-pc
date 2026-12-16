@@ -155,6 +155,7 @@ Em 2026-12-14, Ryan aprovou o destaque nos três modos e o letreiro **APRESENTA*
 
 - **V19 (ambiente limpo):** executar o roteiro abaixo em um computador Windows sem ferramentas de desenvolvimento instaladas.
 - **V12 (equipamento físico):** testar ações, perda de foco e reconexão com controle físico XInput.
+- **DKC-BUG-7** — Na cópia de teste de 15/12, ouvir desde a abertura até **Nintendo APRESENTA** e depois uma fase em movimento. Registrar a cena se houver estalo. [Comparação digital](32-CAMPANHA-PT-BR-AUDIO-E-PROGRESSO.md#estalos-na-troca-de-notas)
 - **V17 (escuta humana):** Ryan relatou estalo a partir da abertura do atalho da Candy. Repetir a escuta entrando pelo menu e observar a volta ao mapa após salvar. [Diagnóstico da abertura](32-CAMPANHA-PT-BR-AUDIO-E-PROGRESSO.md#estalo-ao-abrir-a-candy-pelo-atalho-de-teste)
 - **P23–P28 (aceite visual ao vivo):** confirmação humana das 27 dicas de fase do Cranky.
 
