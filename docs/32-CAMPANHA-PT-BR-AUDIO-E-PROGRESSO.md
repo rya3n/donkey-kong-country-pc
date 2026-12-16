@@ -60,6 +60,14 @@ O atalho prepara 4.800 quadros sem reproduzir som e abre a saída quando a músi
 
 Para comparar, foi preparado um perfil isolado que carrega pelo menu normal um save de QA feito na Candy de Kongo Jungle. A reabertura confirmou a entrada `0xFA` e preservou o arquivo de 2.048 bytes. A escuta pela entrada normal e após a volta ao mapa continua pendente. As medições privadas ficam em `evidence/2026-12-14/audio-candy-diagnostico/`.
 
+### Estalos na abertura e na seleção de modo
+
+Em 2026-12-15, Ryan ouviu estalos na abertura pelo menu normal e, em menor grau, na seleção entre um e dois jogadores. A sessão de 1.663 quadros registrou duas retomadas da cadência perto do título. Uma reprodução automatizada da abertura e dos três modos percorreu 2.460 quadros. Havia blocos em fila em todos os quadros com PCM ativo nessa reprodução.
+
+O teste de troca de foco confirmou que o Windows zerou a posição de reprodução com a restauração da fila. A tentativa com pausa e retomada de WinMM também zerou a posição no dispositivo testado. A versão de avaliação usa uma rampa de 160 amostras por canal na abertura da saída ou após uma restauração da fila, cerca de 5 ms a 32.040 Hz. Na Candy, a primeira amostra passou de `(3698, 3324)` a `(0, 0)`. Após a perda de foco simulada no quadro 360 da abertura, passou de `(4933, 2286)` a `(0, 0)`. Em ambos os testes, a amostra seguinte à rampa foi preservada.
+
+Evidências privadas em `evidence/2026-12-15/audio-abertura-menu/`. A escuta comparativa da abertura e do menu de modos no dispositivo do Ryan segue pendente.
+
 ## Medição da sessão de áudio no Win32
 
 Em 2026-11-22, o piloto PT-BR USA Rev 1 rodou no Windows 10 22H2 (build 19045) em perfis isolados, com salvamento desabilitado. O ensaio executou o host Win32 em duas rodadas para cada fase. Cada rodada observou 720 quadros com o personagem parado após 4.800 quadros de preparação. A cadência alvo do host era 60,0988 Hz.

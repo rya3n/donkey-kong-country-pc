@@ -2,6 +2,10 @@
 
 As datas deste histórico usam o fuso America/Sao_Paulo. As entradas mais recentes ficam no início. Este log registra o nosso projeto; as versões do DKC1Recomp são identificadas como versões de terceiros.
 
+## 2026-12-15 — Suavização da abertura e retomada do áudio em avaliação
+
+- Aplicada uma entrada gradual de cerca de 5 ms quando a saída de áudio abre ou reinicia, para reduzir estalos. A medição na Candy e na abertura confirmou a rampa. O teste de gravação e reabertura da Candy passou. A escuta da versão de avaliação permanece pendente. [Medições](docs/32-CAMPANHA-PT-BR-AUDIO-E-PROGRESSO.md#estalos-na-abertura-e-na-seleção-de-modo)
+
 ## 2026-12-14 — Áudio do Cranky aprovado e abertura da Candy em investigação
 
 - Ryan aprovou a escuta da transição do Cranky até Reptile Rumble. Na Candy, relatou estalo desde o início do teste pelo atalho. Foi preparado um perfil que chega à Candy pelo menu normal para comparar a entrada e ouvir a volta ao mapa. [Diagnóstico da abertura](docs/32-CAMPANHA-PT-BR-AUDIO-E-PROGRESSO.md#estalo-ao-abrir-a-candy-pelo-atalho-de-teste)

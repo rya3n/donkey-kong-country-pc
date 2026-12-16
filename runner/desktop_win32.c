@@ -18,7 +18,7 @@
 #include "window_mode.h"
 #include "gamepad_win32.h"
 
-enum { AUDIO_SLOTS = 8, PATH_CAP = 32768 };
+enum { AUDIO_SLOTS = 8, AUDIO_FADE_FRAMES = 160, PATH_CAP = 32768 };
 static const wchar_t *s_title = L"Donkey Kong Country - Rev 1 experimental";
 #ifdef DKC_REV1_PTBR_PILOT
 #define REV1_USER_DATA L"data\\usa-rev1-ptbr-pilot"
@@ -33,6 +33,7 @@ static uint32_t s_keys;
 static Rev1Gamepad s_gamepad;
 static HWAVEOUT s_device;
 static HANDLE s_audio_event;
+static int s_audio_fade_remaining;
 static struct { WAVEHDR header; int16_t pcm[2048]; } s_audio[AUDIO_SLOTS];
 static wchar_t s_exe_dir[PATH_CAP], s_project_dir[PATH_CAP];
 static const wchar_t *s_data_root;
@@ -89,13 +90,19 @@ static void UpdateControlsTitle(void) {
         : REV1_WINDOW_PREFIX L" - Proporcao 4:3 | F6: preencher | F11: tela cheia | Enter: Start | Esc: sair");
 }
 
+static void ResetAudioPlayback(void) {
+    if (!s_device) return;
+    waveOutReset(s_device);
+    s_audio_fade_remaining = AUDIO_FADE_FRAMES;
+}
+
 static int FlushSaveWithRetry(int force) {
     if (s_core_failed) return 1;
     char error[512], message[768];
     while (!Rev1SavesFlush(force, error, sizeof error)) {
         s_save_paused = 1;
         s_keys = 0;
-        if (s_device) waveOutReset(s_device);
+        ResetAudioPlayback();
         snprintf(message, sizeof message,
             "Nao foi possivel gravar o progresso. O arquivo anterior foi preservado.\n\n%s\n\n"
             "Tentar novamente repete a gravacao. Cancelar deixa o jogo pausado; F5 tenta salvar e continuar.", error);
@@ -228,7 +235,7 @@ static LRESULT CALLBACK WindowProc(HWND window, UINT message, WPARAM wp, LPARAM 
         s_keys = 0;
         s_gamepad.require_neutral = true;
         s_active = 0;
-        if (s_device) waveOutReset(s_device);
+        ResetAudioPlayback();
         return 0;
     case WM_SETFOCUS: s_active = 1; return 0;
     case WM_SIZE: InvalidateRect(window, NULL, FALSE); return 0;
@@ -366,6 +373,7 @@ static int OpenAudio(void) {
             return 0;
         }
     }
+    s_audio_fade_remaining = AUDIO_FADE_FRAMES;
     return 1;
 }
 
@@ -524,6 +532,12 @@ int WINAPI wWinMain(HINSTANCE instance, HINSTANCE previous, PWSTR command_line, 
         QueryPerformanceCounter(&cpu_finish);
         if (!Rev1SavesFlush(0, (char[512]){0}, 512) && !FlushSaveWithRetry(1)) continue;
         if (s_device) {
+            /* Fade in the first five milliseconds after opening or resetting the device. */
+            for (int frame = 0; frame < samples && s_audio_fade_remaining; ++frame, --s_audio_fade_remaining) {
+                int gain = AUDIO_FADE_FRAMES - s_audio_fade_remaining;
+                pcm[frame * 2] = (int16_t)(pcm[frame * 2] * gain / AUDIO_FADE_FRAMES);
+                pcm[frame * 2 + 1] = (int16_t)(pcm[frame * 2 + 1] * gain / AUDIO_FADE_FRAMES);
+            }
             WAVEHDR *header = &s_audio[slot].header;
             header->dwBufferLength = (DWORD)samples * 4;
             if (waveOutWrite(s_device, header, sizeof *header) != MMSYSERR_NOERROR) {
