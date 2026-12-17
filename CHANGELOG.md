@@ -2,6 +2,10 @@
 
 As datas deste histórico usam o fuso America/Sao_Paulo. As entradas mais recentes ficam no início. Este log registra o nosso projeto; as versões do DKC1Recomp são identificadas como versões de terceiros.
 
+## 2026-12-17 — Áudio da Candy aprovado
+
+Ryan salvou na Candy e voltou ao mapa sem ouvir estalos na cópia de teste de `c0922ec`. A [escuta da Candy](docs/33-AUDITORIA-DE-AUDIO.md#escuta-da-candy) passou. Faltam a sincronia dos saltos e a escuta do primeiro bônus de Jungle Hijinxs.
+
 ## 2026-12-16 — Continuidade do som na Candy e no primeiro bônus
 
 - O Windows mantém a cadência alvo de 60,0988 Hz e evita esperar um período extra quando um quadro atrasa. A reserva de áudio passou de dois para quatro quadros, com acréscimo nominal de 33,3 ms.

@@ -151,12 +151,13 @@ Sem alterar nem recompilar os binários validados de `efb522f` (`DKC-Rev1-PTBR-P
 
 Em 2026-12-14, Ryan aprovou o destaque nos três modos e o letreiro **APRESENTA** no executável corrigido (`2c81bb4`). O jogo abriu em janela no perfil `QA-1-Menus-Limpo` para o teste. [Registro do aceite](16-PILOTO-PT-BR.md#aceite-visual-dos-menus-e-da-abertura)
 
+Ryan aprovou a [escuta da Candy e da volta ao mapa](33-AUDITORIA-DE-AUDIO.md#escuta-da-candy) em 17/12/2026 (V17, DKC-BUG-7).
+
 ### Pendências que exigem verificação humana ou ambiente limpo
 
 - **V19 (ambiente limpo):** executar o roteiro abaixo em um computador Windows sem ferramentas de desenvolvimento instaladas.
 - **V12 (equipamento físico):** testar ações, perda de foco e reconexão com controle físico XInput.
-- **DKC-BUG-7** — Ryan aprovou o áudio da cópia de teste de 15/12 depois do ajuste para a abertura e a partida. A escuta específica da Candy continua em V17. [Comparação digital](32-CAMPANHA-PT-BR-AUDIO-E-PROGRESSO.md#estalos-na-troca-de-notas)
-- **V17 (escuta humana):** Ryan relatou estalo a partir da abertura do atalho da Candy. Repetir a escuta entrando pelo menu e observar a volta ao mapa após salvar. [Diagnóstico da abertura](32-CAMPANHA-PT-BR-AUDIO-E-PROGRESSO.md#estalo-ao-abrir-a-candy-pelo-atalho-de-teste) A [auditoria da beta](33-AUDITORIA-DE-AUDIO.md) reproduziu a visita e identificou atrasos de saída no Windows (DKC-BUG-8). A [correção](33-AUDITORIA-DE-AUDIO.md#validação-da-correção) passou na captura digital com e sem carga. A escuta de V17 e a sincronia dos efeitos seguem pendentes.
+- **DKC-BUG-8** — Conferir a sincronia dos saltos e ouvir o primeiro bônus de Jungle Hijinxs. A [captura digital](33-AUDITORIA-DE-AUDIO.md#validação-da-correção) passou com e sem carga.
 - **P23–P28 (aceite visual ao vivo):** confirmação humana das 27 dicas de fase do Cranky.
 
 Na V16, o título **SALVAR COM A CANDY** passou na revisão em tela. O teste confirmou que a alteração visual ficou na faixa do título, que a volta ao mapa e os saves coincidiram e que a reabertura a frio funcionou. A diferença digital de áudio da V17 após confirmar o slot ficou igual à medida no piloto anterior. [Teste e limites](15-PT-BR.md#título-integrado-no-piloto)

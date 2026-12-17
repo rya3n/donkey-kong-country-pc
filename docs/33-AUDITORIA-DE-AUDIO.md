@@ -2,7 +2,7 @@
 
 Revisão de 16/12/2026 sobre o [código da beta](https://github.com/rya3n/donkey-kong-country-pc/tree/8575cd2). O objetivo foi procurar estalos após a [correção na troca de notas](32-CAMPANHA-PT-BR-AUDIO-E-PROGRESSO.md#estalos-na-troca-de-notas) e separar falhas na geração do som de atrasos na reprodução pelo Windows.
 
-**Resultado da beta publicada.** A campanha chegou aos créditos e voltou ao título. A saída do Windows ainda apresentou interrupções curtas na visita à Candy e no primeiro bônus de Jungle Hijinxs (DKC-BUG-8). A [correção posterior](#correção-no-windows) está em avaliação separada. A escuta de V17 pela entrada normal continua pendente.
+**Resultado da beta publicada.** A campanha chegou aos créditos e voltou ao título. A saída do Windows ainda apresentou interrupções curtas na visita à Candy e no primeiro bônus de Jungle Hijinxs (DKC-BUG-8). A [correção posterior](#correção-no-windows) está em avaliação separada. A [escuta da Candy](#escuta-da-candy) passou em 17/12.
 
 ## Sinal gerado pelo jogo
 
@@ -107,4 +107,10 @@ No quadro 34.920, a entrega da cópia do save levou 0,2091 e 0,0383 ms na janela
 
 O executável sem instrumentação extra (`b03fcbcf2778c5ad386728ebd47d4ecd7fe9439ed24992b9f3655d90e2a68aa2`) também passou na abertura de 750 quadros e no atalho da Candy por 1.700 quadros após a preparação. Passaram 84 testes Python e quatro nativos, incluindo encerramento com escrita pendente, ordem de duas gravações, falha e nova tentativa.
 
-**Limites.** A campanha inteira foi verificada na beta anterior. A correção foi testada nos trechos acima. Pausas maiores que a reserva ainda podem causar cortes. Para V17, abrir o perfil de avaliação, carregar o primeiro arquivo pelo menu, salvar na Candy e ouvir a volta ao mapa. Conferir também a sincronia entre um salto e seu efeito sonoro.
+**Limites.** A campanha inteira foi verificada na beta anterior. A correção foi testada nos trechos acima. Pausas maiores que a reserva ainda podem causar cortes.
+
+## Escuta da Candy
+
+Em 17/12/2026, Ryan confirmou que salvou na Candy e voltou ao mapa sem ouvir estalos. A escuta desse trecho de V17 foi aprovada na cópia `b03fcbcf…` de `c0922ec`. O teste usou perfil separado, com áudio ativo e encerramento normal após 3.322 quadros.
+
+O relato confirma o percurso. O registro mostra a carga do save e nenhuma nova escrita. O arquivo e o backup permaneceram iguais. A validação de escrita com dados alterados consta nos testes anteriores. Falta ouvir o salto e o primeiro bônus de Jungle Hijinxs na cópia corrigida.
