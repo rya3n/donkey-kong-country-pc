@@ -113,4 +113,17 @@ O executável sem instrumentação extra (`b03fcbcf2778c5ad386728ebd47d4ecd7fe94
 
 Em 17/12/2026, Ryan confirmou que salvou na Candy e voltou ao mapa sem ouvir estalos. A escuta desse trecho de V17 foi aprovada na cópia `b03fcbcf…` de `c0922ec`. O teste usou perfil separado, com áudio ativo e encerramento normal após 3.322 quadros.
 
-O relato confirma o percurso. O registro mostra a carga do save e nenhuma nova escrita. O arquivo e o backup permaneceram iguais. A validação de escrita com dados alterados consta nos testes anteriores. Falta ouvir o salto e o primeiro bônus de Jungle Hijinxs na cópia corrigida.
+O relato confirma o percurso. O registro mostra a carga do save e nenhuma nova escrita. O arquivo e o backup permaneceram iguais. A validação de escrita com dados alterados consta nos testes anteriores.
+
+## Saltos e primeiro bônus
+
+Em 17/12/2026, uma cópia instrumentada de `c0922ec` reproduziu 845 quadros da rota do primeiro bônus, da entrada 22 até a sala 6 e o retorno à entrada 8. O PCM enviado coincidiu byte a byte com a referência. A correlação com a captura do processo a 48 kHz superou 0,9999 nos dois canais. Não foram detectados cortes internos no bônus ou nos saltos.
+
+Para cada salto em Jungle Hijinxs, repetimos a mesma sequência até o comando e comparamos o som com uma execução sem aquele pulo. Estimamos a aterrissagem pelo retorno da coordenada vertical observada em memória ao valor de repouso. Medimos a primeira diferença de áudio acima de 50 unidades em qualquer canal e alinhamos o PCM com a captura usando correlação e os horários dos pacotes do Windows.
+
+| Salto | Do retorno ao chão à diferença no PCM | Do fim da apresentação do quadro à diferença na captura |
+| --- | ---: | ---: |
+| Quatro longos, botão por 13 quadros | 84–93 ms | 181–189 ms |
+| Um curto, botão por um quadro | 109 ms | 212 ms |
+
+A diferença surgiu após a descida. O evento exato do jogo que dispara o som ainda precisa ser identificado. Cerca de 96 a 103 ms do intervalo ocorreram entre o áudio gerado e a saída digital. A medição em janela oculta exclui a latência física do monitor e dos fones. Antes de alterar a reserva de áudio, comparar o momento do efeito com uma referência independente. Evidências privadas em `evidence/2026-12-17/saltos/`.

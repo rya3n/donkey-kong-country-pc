@@ -2,6 +2,10 @@
 
 As datas deste histórico usam o fuso America/Sao_Paulo. As entradas mais recentes ficam no início. Este log registra o nosso projeto; as versões do DKC1Recomp são identificadas como versões de terceiros.
 
+## 2026-12-17 — Medição dos saltos e do bônus
+
+A [verificação digital](docs/33-AUDITORIA-DE-AUDIO.md#saltos-e-primeiro-bônus) não detectou cortes no primeiro bônus ou em cinco saltos. O intervalo entre a aterrissagem estimada e o efeito sonoro segue em investigação.
+
 ## 2026-12-17 — Áudio da Candy aprovado
 
 Ryan salvou na Candy e voltou ao mapa sem ouvir estalos na cópia de teste de `c0922ec`. A [escuta da Candy](docs/33-AUDITORIA-DE-AUDIO.md#escuta-da-candy) passou. Faltam a sincronia dos saltos e a escuta do primeiro bônus de Jungle Hijinxs.
