@@ -9,10 +9,10 @@ O usuário confirmou satisfação com a entrega anterior e autorizou avançar. O
 | Fase | Dica em PT-BR | Pista preservada |
 | --- | --- | --- |
 | Jungle Hijinxs | Em Jungle Hijinxs, fique nas copas para ganhar vidas extras. | Rota pelo alto das árvores e vidas extras |
-| Ropey Rampage | A farra de Ropey Rampage fica entre uma pedra e algo bem duro! | A referência física à pedra e a algo duro |
-| Barrel Cannon Canyon | Um salto de fé basta para achar Winky em Barrel Cannon Canyon. | Salto de fé, Winky e a fase correta |
+| Ropey Rampage | Encontre a farra em Ropey Rampage entre uma pedra e um trecho duro! | A referência física à pedra e ao trecho duro |
+| Barrel Cannon Canyon | Um salto de fé basta pra achar Winky em Barrel Cannon Canyon. | Salto de fé, Winky e a fase correta |
 | Reptile Rumble | Há bananas no fosso de cobras de Reptile Rumble! | Bananas, fosso e cobras |
-| Coral Capers | O astuto Croctopus guarda seu tesouro num canto de Coral Capers. | Croctopus, itens guardados e um canto da fase |
+| Coral Capers | O esperto Croctopus guarda seu tesouro num canto de Coral Capers. | Croctopus, itens guardados e um canto da fase |
 
 A revisão editorial compara cada dica com o texto inglês da própria Rev 1 e com sua associação à fase. Os nomes completos das cinco fases, Winky e Croctopus foram preservados e protegidos pelo verificador.
 
@@ -64,3 +64,9 @@ python scripts/verify_rev1_saves.py --rom 'Donkey Kong Country (USA) (Rev 1).sfc
 Evidências privadas em evidence/2026-11-06/pt-BR/cranky-tips/: verified-all/, greeting-regression/, menu-gameplay/, saves/, prior-patches-check.json, editorial-review.json, unit-tests.log e logs de build. Nenhuma captura, catálogo extraído, ROM, dump, save ou binário é publicado no GitHub.
 
 Etapa seguinte implementada: [Dicas de Monkey Mines](22-DICAS-MONKEY-MINES-PT-BR.md). O filtro --world kongo-jungle permite repetir somente este lote com o verificador atual. As cinco prévias de Kongo Jungle continuam com revisão humana pendente; campanha e coleta dos segredos permanecem na matriz de validação.
+
+## Revisão editorial, tipográfica e de alinhamento (2026-12-17)
+
+- **Alinhamento e redação:** ajustadas `Ropey Rampage`, `Barrel Cannon Canyon` e `Coral Capers` para eliminar preenchimento assimétrico e garantir centralização simétrica nas três linhas sem alterar tamanho em bytes nem paridade na WRAM (`Jungle Hijinxs` e `Reptile Rumble` mantidas).
+- **Altura das letras acentuadas:** ativado `preserve_body: true` para `á`, `é` e `ó` na fonte 2bpp compartilhada (`localization/pt-BR/candy-pilot.json`), corrigindo o encolhimento de `fé` e `Há` e o colapso do traço inferior de `é`.
+- **Verificação:** `patchset_sha256` `7d3a16b14dd19f0c5a8f03ff142bcaedfa24139de64a0cf0b07eb5c24bbf17e5`; 27/27 dicas aprovadas em `evidence/2026-12-17/pt-BR/cranky-tips-review/dicas-27/`. O aceite humano visual por Ryan permanece pendente.

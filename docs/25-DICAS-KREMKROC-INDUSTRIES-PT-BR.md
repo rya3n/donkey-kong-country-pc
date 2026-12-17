@@ -6,8 +6,8 @@ Entrega de 2026-11-07 no piloto separado USA v1.1 (Rev 1). Integrado o quarto gr
 
 | Fase | Redação em PT-BR | Pista mantida |
 | --- | --- | --- |
-| Elevator Antics | Em Elevator Antics, você deve subir mais alto que um ninho de vespas! | Subir pelas cordas acima do ninho de vespas (Zingers) no topo da caverna |
-| Trick Track Trek | Em Trick Track Trek, os gêmeos Gnawty sabem de um segredo! | Referência aos dois castores Gnawty no fim do trilho que guardam o segredo |
+| Elevator Antics | Em Elevator Antics, vai ter de subir mais alto que um ninho de vespas! | Subir pelas cordas acima do ninho de vespas (Zingers) no topo da caverna |
+| Trick Track Trek | Lá em Trick Track Trek, os gêmeos Gnawty sabem de um segredo! | Referência aos dois castores Gnawty no fim do trilho que guardam o segredo |
 | Mine Cart Madness | Em Mine Cart Madness, você está a 3 quiques da terra dos prêmios. | Quicar em três pneus seguidos no ar para alcançar a sala secreta |
 | Poison Pond | Ao entrar em Poison Pond, ir pela direita nem sempre é o caminho certo pra ponta. | Duplo sentido entre direita/caminho certo no início da fase e a ponta do peixe-espada Enguarde |
 | Blackout Basement | Blackout Basement pode fazer você achar que afunda, mas você termina lá no céu! | Cair no fosso/plataforma que cede e ser lançado para o alto por um barril oculto |
@@ -59,3 +59,9 @@ python scripts/verify_rev1_saves.py --rom 'Donkey Kong Country (USA) (Rev 1).sfc
 Evidências privadas em `evidence/2026-11-07/pt-BR/kremkroc-industries/`: `verified-all/`, `prior-hints-regression/`, `menu-gameplay/`, `saves/`, `prior-patches-check.json`, `prior-hints-build-check.json`, `editorial-review.json`, `unit-tests.log` e logs de build. Os dados extraídos, capturas, dumps, saves e binários permanecem fora do GitHub público.
 
 Próxima etapa: revisar as prévias de Kremkroc Industries Inc. e traduzir o último grupo de dicas de fases em Chimp Caverns (`0x3C01C4–0x3C01D4`) na Rev 1.
+
+## Revisão editorial, tipográfica e de alinhamento (2026-12-17)
+
+- **Alinhamento e redação:** ajustadas `Elevator Antics` (centraliza a primeira linha sem deslocamento à esquerda) e `Trick Track Trek` (elimina artigo `os` órfão ao fim da primeira linha e centraliza a segunda linha), mantendo `Mine Cart Madness`, `Poison Pond` e `Blackout Basement`.
+- **Altura das letras acentuadas:** ativado `preserve_body: true` para `á` e `é` na fonte 2bpp compartilhada (`localization/pt-BR/candy-pilot.json`), corrigindo `está`, `é`, `Lá` e `lá` com corpo e altura nativos preservados.
+- **Verificação:** `patchset_sha256` `7d3a16b14dd19f0c5a8f03ff142bcaedfa24139de64a0cf0b07eb5c24bbf17e5`; 27/27 dicas aprovadas em `evidence/2026-12-17/pt-BR/cranky-tips-review/dicas-27/`. O aceite humano visual por Ryan permanece pendente.

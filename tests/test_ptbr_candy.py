@@ -82,6 +82,36 @@ class CandyPilotTests(unittest.TestCase):
         self.assertEqual(result[0][3],1)
         self.assertEqual((result[1][2],result[1][4]),(1,1))
 
+    def test_all_accented_vowels_retain_native_body_rows(self):
+        rom=bytearray(self.rom)
+        outline_row=[0,0,2,2,2,2,0,0]
+        bodies={
+            "a":[[0]*8,outline_row[:],
+                 [0,2,1,1,1,1,2,0],[2,1,1,2,2,1,1,2],
+                 [2,1,1,2,2,1,1,2],[2,1,1,2,2,1,1,2],
+                 [0,2,1,1,1,2,1,1],[0,0,2,2,2,0,2,2]],
+            "e":[[0]*8,outline_row[:],
+                 [0,2,1,1,1,1,2,0],[2,1,1,2,2,1,1,2],
+                 [2,1,1,1,1,1,2,0],[2,1,1,2,2,2,2,0],
+                 [0,2,1,1,1,1,1,2],[0,0,2,2,2,2,2,0]],
+            "o":[[0]*8,outline_row[:],
+                 [0,2,1,1,1,1,2,0],[2,1,1,2,2,1,1,2],
+                 [2,1,1,2,2,1,1,2],[2,1,1,2,2,1,1,2],
+                 [0,2,1,1,1,1,2,0],[0,0,2,2,2,2,0,0]],
+        }
+        font=int(self.config["font_offset"],16)
+        for ch,pixels in bodies.items():
+            base=font+(ord(ch)-32)*16
+            rom[base:base+16]=candy.encode_tile(pixels)
+        patches,_=candy.make_candy_patch(bytes(rom),self.config)
+        patch_map=dict(patches)
+        for glyph,slot in self.config["accent_slots"].items():
+            with self.subTest(glyph=glyph):
+                self.assertTrue(slot.get("preserve_body"))
+                dst=font+(slot["code"]-32)*16
+                result=candy.decode_tile(patch_map[dst])
+                self.assertEqual(result[2:],bodies[slot["base"]][2:])
+
     def test_padding_only_adds_balanced_spaces(self):
         message=dict(lines=["Hello","World!"],bytes=30,max_line=29,balanced_padding=True)
         fitted=candy.fitted_lines(message)

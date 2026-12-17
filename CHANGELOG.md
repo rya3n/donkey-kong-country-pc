@@ -2,6 +2,13 @@
 
 As datas deste histórico usam o fuso America/Sao_Paulo. As entradas mais recentes ficam no início. Este log registra o nosso projeto; as versões do DKC1Recomp são identificadas como versões de terceiros.
 
+## 2026-12-17 — Revisão das 27 dicas do Cranky e altura dos acentos
+
+- Revisadas todas as 27 dicas de fase do Cranky (`P23–P28`) quanto à tradução PT-BR, fidelidade às pistas, gramática, acentuação, legibilidade, alinhamento, tamanho das letras e ausência de sobreposição.
+- Ativado `preserve_body: true` para `á`, `é` e `ó` na fonte 2bpp compartilhada (`localization/pt-BR/candy-pilot.json`), preservando todas as linhas do corpo nativo (`pixels[2:]`), corrigindo o encolhimento de `á`/`ó` e eliminando o colapso do traço inferior de `é`.
+- Ajustadas 14 dicas em `localization/pt-BR/cranky-tips-pilot.json` (correções gramaticais em *Slipslide Ride* e *Tanked Up Trouble* e redações simétricas em 12 dicas antes deslocadas à esquerda), alcançando preenchimento 100% simétrico nas 27 dicas (`max |L-R| = 3 px`) com zero bytes alterados na WRAM e preservação integral de nomes próprios e pistas.
+- Revalidada a bateria completa no piloto recompilado (`patchset_sha256` `7d3a16b1...`): 86 testes Python, 5/5 alvos CTest (base e PT-BR), 27/27 dicas do Cranky, regressão da Candy (`3/3` e `8/8`), Funky (`13/13`), amostra do Cranky (`5/5`), menus, Candy UI, saves em QA isolado, auditoria V15 (`298` regiões) e inspeção PE. O aceite visual humano das 27 dicas por Ryan permanece pendente. [Relatório de validação](docs/05-VALIDACAO.md#revisão-editorial-tipográfica-e-de-alinhamento-das-27-dicas-2026-12-17)
+
 ## 2026-12-17 — Medição dos saltos e do bônus
 
 A [verificação digital](docs/33-AUDITORIA-DE-AUDIO.md#saltos-e-primeiro-bônus) não detectou cortes no primeiro bônus ou em cinco saltos. O intervalo entre a aterrissagem estimada e o efeito sonoro segue em investigação.

@@ -56,6 +56,16 @@ class CrankyTipsTests(unittest.TestCase):
             self.assertEqual([s.strip() for s in fitted],m["lines"])
             self.assertEqual(sum(map(len,fitted)),m["bytes"]-1)
 
+    def test_all_hints_use_symmetric_padding(self):
+        for m in self.config["messages"]:
+            widths=self.widths[int(m["offset"],16)]
+            fitted=fitted_lines(m,widths)
+            for idx,line in enumerate(fitted):
+                with self.subTest(stage=m["stage"],line=idx+1):
+                    left_pad=len(line)-len(line.lstrip(" "))
+                    right_pad=len(line)-len(line.rstrip(" "))
+                    self.assertEqual(left_pad,right_pad)
+
     def test_each_complete_phase_name_is_protected(self):
         for m in self.config["messages"]:
             old=m["lines"][:]

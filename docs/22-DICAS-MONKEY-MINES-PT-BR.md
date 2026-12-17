@@ -6,10 +6,10 @@ Entrega de 2026-11-06 no piloto separado USA v1.1 (Rev 1). Integradas quatro dic
 
 | Fase | Redação em PT-BR | Pista mantida |
 | --- | --- | --- |
-| Bouncy Bonanza | Use o pneu: rinoceronte dourado em Bouncy Bonanza. | Pneu e rinoceronte dourado, por extenso |
-| Stop & Go Station | As bananas de Stop & Go Station mostram o caminho! | Bananas como orientação |
+| Bouncy Bonanza | O pneu dá um rinoceronte dourado em Bouncy Bonanza. | Pneu e rinoceronte dourado, por extenso |
+| Stop & Go Station | As bananas lá em Stop & Go Station mostram o rumo! | Bananas como orientação |
 | Mine Cart Carnage | Evite Mine Cart Carnage e pule cedo para ganhar a vida extra. | A construção enigmática do original e o salto antecipado |
-| Millstone Mayhem | Role um pneu para seguir pelo caminho certo em Millstone Mayhem! | Rolar o pneu, sem confundir com o ataque de rolamento do Kong |
+| Millstone Mayhem | Role um pneu para seguir pela trilha certa em Millstone Mayhem! | Rolar o pneu, sem confundir com o ataque de rolamento do Kong |
 
 Os quatro nomes completos foram preservados e adicionados à proteção automática. A tradução de Bouncy Bonanza mantém a descrição genérica do rinoceronte dourado, sem substituí-la por Rambi ou abreviá-la. Não foi criada uma dica adicional para as outras fases do mundo sem um texto correspondente neste grupo.
 
@@ -63,3 +63,9 @@ python scripts/verify_rev1_saves.py --rom 'Donkey Kong Country (USA) (Rev 1).sfc
 Evidências privadas em evidence/2026-11-06/pt-BR/monkey-mines/: verified-all/, kongo-regression/, menu-gameplay/, saves/, prior-patches-check.json, kongo-previous-build-check.json, editorial-review.json, unit-tests.log e logs de build. Os dados extraídos, capturas, dumps, saves e binários permanecem fora do GitHub público.
 
 Etapa seguinte implementada: [Dicas de Vine Valley](23-DICAS-VINE-VALLEY-PT-BR.md). O filtro `--world monkey-mines` permite repetir somente este lote com o verificador atual. As quatro prévias de Monkey Mines continuam com revisão humana pendente; campanha e coleta dos segredos permanecem na matriz de validação.
+
+## Revisão editorial, tipográfica e de alinhamento (2026-12-17)
+
+- **Alinhamento e redação:** ajustadas `Bouncy Bonanza` (elimina pontuação telegráfica com `:` e centraliza a segunda linha), `Stop & Go Station` e `Millstone Mayhem` para obter preenchimento simétrico e centralização exata nas três linhas (`Mine Cart Carnage` mantida).
+- **Altura das letras acentuadas:** `á` em `dá` e `lá` passa a usar `preserve_body: true` na fonte 2bpp compartilhada (`localization/pt-BR/candy-pilot.json`), uniformizando a altura com `a`, `e`, `o` e `ê`.
+- **Verificação:** `patchset_sha256` `7d3a16b14dd19f0c5a8f03ff142bcaedfa24139de64a0cf0b07eb5c24bbf17e5`; 27/27 dicas aprovadas em `evidence/2026-12-17/pt-BR/cranky-tips-review/dicas-27/`. O aceite humano visual por Ryan permanece pendente.

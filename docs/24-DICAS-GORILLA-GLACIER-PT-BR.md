@@ -9,7 +9,7 @@ Entrega de 2026-11-07 no piloto separado USA v1.1 (Rev 1). Integrado o terceiro 
 | Snow Barrel Blast | Em Snow Barrel Blast, descer nem sempre tira você do jogo; pode fazer você ir adiante. | Descer/cair no trecho de barris como atalho para avançar na fase |
 | Croctopus Chase | Em Croctopus Chase, há um jeito certo e um jeito errado pra passar pelos barris. | Contraste entre o caminho certo e o errado ao cruzar os barris |
 | Ice Age Alley | Em Ice Age Alley, aves do mesmo bando voam juntas pra dar asas a você. | Usar o bando de aves alinhadas para alcançar as asas (Expresso) |
-| Slipslide Ride | Pular bem no saltador vai deslizar você ao sucesso em Slipslide Ride! | Quicar no inimigo saltador para alcançar a corda e deslizar até o segredo |
+| Slipslide Ride | Pular bem no saltador faz você deslizar ao sucesso em Slipslide Ride! | Quicar no inimigo saltador para alcançar a corda e deslizar até o segredo |
 | Torchlight Trouble | O TNT rende um bom par de estouros de parede em parede em Torchlight Trouble. | Usar dois barris de TNT para abrir paredes com segredos na fase |
 
 Os cinco nomes completos (Snow Barrel Blast, Croctopus Chase, Ice Age Alley, Slipslide Ride e Torchlight Trouble), além de Croctopus e TNT, foram preservados e protegidos pelo verificador em `localization/pt-BR/policy.json`.
@@ -59,3 +59,9 @@ python scripts/verify_rev1_saves.py --rom 'Donkey Kong Country (USA) (Rev 1).sfc
 Evidências privadas em `evidence/2026-11-07/pt-BR/gorilla-glacier/`: `verified-all/`, `prior-hints-regression/`, `menu-gameplay/`, `saves/`, `prior-patches-check.json`, `prior-hints-build-check.json`, `editorial-review.json`, `unit-tests.log` e logs de build. Os dados extraídos, capturas, dumps, saves e binários permanecem fora do GitHub público.
 
 Próxima etapa: revisar as prévias de Gorilla Glacier e traduzir o grupo de Kremkroc Industries Inc. (`0x3C01B4–0x3C01C4`) na Rev 1.
+
+## Revisão editorial, tipográfica e de alinhamento (2026-12-17)
+
+- **Gramática e fidelidade:** ajustada `Slipslide Ride` de `vai deslizar você` para `faz você deslizar`, corrigindo o uso transitivo indevido do verbo mantendo `[25, 27, 15]` colunas e o alinhamento simétrico (`Snow Barrel Blast`, `Croctopus Chase`, `Ice Age Alley` e `Torchlight Trouble` mantidas).
+- **Altura das letras acentuadas:** ativado `preserve_body: true` para `á` na fonte 2bpp compartilhada (`localization/pt-BR/candy-pilot.json`), uniformizando `há` em `Croctopus Chase`.
+- **Verificação:** `patchset_sha256` `7d3a16b14dd19f0c5a8f03ff142bcaedfa24139de64a0cf0b07eb5c24bbf17e5`; 27/27 dicas aprovadas em `evidence/2026-12-17/pt-BR/cranky-tips-review/dicas-27/`. O aceite humano visual por Ryan permanece pendente.

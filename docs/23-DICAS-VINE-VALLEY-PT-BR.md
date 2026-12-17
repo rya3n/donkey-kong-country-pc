@@ -20,7 +20,7 @@ Confirmado o sexto grupo inglês em `0x3C01D4–0x3C01E4` antes da tradução, e
 | Fase | Redação em PT-BR | Pista mantida |
 | --- | --- | --- |
 | Orang-utan Gang | Em Orang-utan Gang, siga o barril final abaixo para um barril de risadas! | Seguir o último barril para baixo e o jogo de palavras com o barril de bônus |
-| Tree Top Town | Uma só banana basta para abrir o segredo de Tree Top Town. | A banana isolada como pista de entrada para o segredo da fase |
+| Tree Top Town | Uma só banana basta pra achar o segredo de Tree Top Town. | A banana isolada como pista de entrada para o segredo da fase |
 | Temple Tempest | Caia dentro com as bananas e se prepare pra festa em Temple Tempest! | Descer acompanhando as bananas e o tom de festa da recompensa |
 
 Os três nomes completos (`Orang-utan Gang`, `Tree Top Town` e `Temple Tempest`) foram preservados com grafia e hífen originais e adicionados à proteção automática em `localization/pt-BR/policy.json`. Nenhuma dica extra foi inventada para fases de Vine Valley que não possuem entrada própria neste grupo da tabela.
@@ -70,3 +70,9 @@ python scripts/verify_rev1_saves.py --rom 'Donkey Kong Country (USA) (Rev 1).sfc
 Evidências privadas em `evidence/2026-11-07/pt-BR/vine-valley/`: `verified-all/`, `prior-hints-regression/`, `menu-gameplay/`, `saves/`, `prior-patches-check.json`, `prior-hints-build-check.json`, `editorial-review.json`, `unit-tests.log` e logs de build. Os dados extraídos, capturas, dumps, saves e binários permanecem fora do GitHub público.
 
 Etapa seguinte implementada: [Dicas de Gorilla Glacier](24-DICAS-GORILLA-GLACIER-PT-BR.md). O filtro `--world vine-valley` permite repetir somente este lote com o verificador atual. As três prévias de Vine Valley continuam com revisão humana pendente; campanha e coleta dos segredos permanecem na matriz de validação.
+
+## Revisão editorial, tipográfica e de alinhamento (2026-12-17)
+
+- **Alinhamento e redação:** ajustada `Tree Top Town` (`basta pra achar`) para eliminar preenchimento assimétrico na segunda linha e aprimorar a fidelidade semântica ao segredo da fase (`Orang-utan Gang` e `Temple Tempest` mantidas).
+- **Altura das letras acentuadas:** `ó` em `só` passa a usar `preserve_body: true` na fonte 2bpp compartilhada (`localization/pt-BR/candy-pilot.json`), igualando a altura da letra à de `o`.
+- **Verificação:** `patchset_sha256` `7d3a16b14dd19f0c5a8f03ff142bcaedfa24139de64a0cf0b07eb5c24bbf17e5`; 27/27 dicas aprovadas em `evidence/2026-12-17/pt-BR/cranky-tips-review/dicas-27/`. O aceite humano visual por Ryan permanece pendente.

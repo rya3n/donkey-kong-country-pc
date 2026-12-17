@@ -11,12 +11,12 @@
     {
       "id": "dialogue_en.3c0f72", "world": "kongo-jungle", "stage": "Ropey Rampage",
       "offset": "0x3C0F72", "bytes": 70, "max_line": 29, "balanced_padding": true,
-      "lines": ["A farra de Ropey Rampage", "fica entre uma pedra", "e algo bem duro!"]
+      "lines": ["Encontre a farra em", "Ropey Rampage entre", "uma pedra e um trecho duro!"]
     },
     {
       "id": "dialogue_en.3c0fb8", "world": "kongo-jungle", "stage": "Barrel Cannon Canyon",
       "offset": "0x3C0FB8", "bytes": 68, "max_line": 29, "balanced_padding": true,
-      "lines": ["Um salto de fé basta", "para achar Winky em", "Barrel Cannon Canyon."]
+      "lines": ["Um salto de fé", "basta pra achar Winky", "em Barrel Cannon Canyon."]
     },
     {
       "id": "dialogue_en.3c0ffc", "world": "kongo-jungle", "stage": "Reptile Rumble",
@@ -26,17 +26,17 @@
     {
       "id": "dialogue_en.3c102e", "world": "kongo-jungle", "stage": "Coral Capers",
       "offset": "0x3C102E", "bytes": 70, "max_line": 29, "balanced_padding": true,
-      "lines": ["O astuto Croctopus guarda", "seu tesouro num canto", "de Coral Capers."]
+      "lines": ["O esperto Croctopus guarda", "seu tesouro num canto", "de Coral Capers."]
     },
     {
       "id": "dialogue_en.3c1074", "world": "monkey-mines", "stage": "Bouncy Bonanza",
       "offset": "0x3C1074", "bytes": 50, "max_line": 29, "balanced_padding": true,
-      "lines": ["Use o pneu:", "rinoceronte dourado", "em Bouncy Bonanza."]
+      "lines": ["O pneu dá", "um rinoceronte dourado", "em Bouncy Bonanza."]
     },
     {
       "id": "dialogue_en.3c10a6", "world": "monkey-mines", "stage": "Stop & Go Station",
       "offset": "0x3C10A6", "bytes": 51, "max_line": 29, "balanced_padding": true,
-      "lines": ["As bananas de", "Stop & Go Station", "mostram o caminho!"]
+      "lines": ["As bananas lá em", "Stop & Go Station", "mostram o rumo!"]
     },
     {
       "id": "dialogue_en.3c10d9", "world": "monkey-mines", "stage": "Mine Cart Carnage",
@@ -46,7 +46,7 @@
     {
       "id": "dialogue_en.3c1115", "world": "monkey-mines", "stage": "Millstone Mayhem",
       "offset": "0x3C1115", "bytes": 70, "max_line": 29, "balanced_padding": true,
-      "lines": ["Role um pneu para seguir", "pelo caminho certo", "em Millstone Mayhem!"]
+      "lines": ["Role um pneu para seguir", "pela trilha certa", "em Millstone Mayhem!"]
     },
     {
       "id": "dialogue_en.3c1565", "world": "vine-valley", "stage": "Orang-utan Gang",
@@ -56,7 +56,7 @@
     {
       "id": "dialogue_en.3c15b3", "world": "vine-valley", "stage": "Tree Top Town",
       "offset": "0x3C15B3", "bytes": 60, "max_line": 29, "balanced_padding": true,
-      "lines": ["Uma só banana", "basta para abrir", "o segredo de Tree Top Town."]
+      "lines": ["Uma só banana", "basta pra achar", "o segredo de Tree Top Town."]
     },
     {
       "id": "dialogue_en.3c15ef", "world": "vine-valley", "stage": "Temple Tempest",
@@ -81,7 +81,7 @@
     {
       "id": "dialogue_en.3c1244", "world": "gorilla-glacier", "stage": "Slipslide Ride",
       "offset": "0x3C1244", "bytes": 68, "max_line": 29, "balanced_padding": true,
-      "lines": ["Pular bem no saltador vai", "deslizar você ao sucesso em", "Slipslide Ride!"]
+      "lines": ["Pular bem no saltador faz", "você deslizar ao sucesso em", "Slipslide Ride!"]
     },
     {
       "id": "dialogue_en.3c1288", "world": "gorilla-glacier", "stage": "Torchlight Trouble",
@@ -91,12 +91,12 @@
     {
       "id": "dialogue_en.3c12d4", "world": "kremkroc-industries", "stage": "Elevator Antics",
       "offset": "0x3C12D4", "bytes": 69, "max_line": 29, "balanced_padding": true,
-      "lines": ["Em Elevator Antics, você", "deve subir mais alto", "que um ninho de vespas!"]
+      "lines": ["Em Elevator Antics,", "vai ter de subir mais alto", "que um ninho de vespas!"]
     },
     {
       "id": "dialogue_en.3c1319", "world": "kremkroc-industries", "stage": "Trick Track Trek",
       "offset": "0x3C1319", "bytes": 60, "max_line": 29, "balanced_padding": true,
-      "lines": ["Em Trick Track Trek, os", "gêmeos Gnawty sabem", "de um segredo!"]
+      "lines": ["Lá em Trick Track Trek,", "os gêmeos Gnawty sabem", "de um segredo!"]
     },
     {
       "id": "dialogue_en.3c1355", "world": "kremkroc-industries", "stage": "Mine Cart Madness",
@@ -116,17 +116,17 @@
     {
       "id": "dialogue_en.3c1435", "world": "chimp-caverns", "stage": "Manic Mincers",
       "offset": "0x3C1435", "bytes": 44, "max_line": 29, "balanced_padding": true,
-      "lines": ["Deixe Diddy segurar o TNT", "em Manic Mincers."]
+      "lines": ["Diddy deve segurar o TNT", "em Manic Mincers."]
     },
     {
       "id": "dialogue_en.3c1461", "world": "chimp-caverns", "stage": "Misty Mine",
       "offset": "0x3C1461", "bytes": 60, "max_line": 29, "balanced_padding": true,
-      "lines": ["Use bastante corda e", "você se surpreenderá", "lá em Misty Mine."]
+      "lines": ["Use bastante corda e", "você vai se surpreender", "em Misty Mine."]
     },
     {
       "id": "dialogue_en.3c149d", "world": "chimp-caverns", "stage": "Loopy Lights",
       "offset": "0x3C149D", "bytes": 53, "max_line": 29, "balanced_padding": true,
-      "lines": ["Em Loopy Lights, o barril", "do abutre joga você longe."]
+      "lines": ["Lá em Loopy Lights, o barril", "do abutre te joga longe."]
     },
     {
       "id": "dialogue_en.3c14d2", "world": "chimp-caverns", "stage": "Platform Perils",
@@ -136,7 +136,7 @@
     {
       "id": "dialogue_en.3c151f", "world": "chimp-caverns", "stage": "Tanked Up Trouble",
       "offset": "0x3C151F", "bytes": 70, "max_line": 29, "balanced_padding": true,
-      "lines": ["Você terá Tanked Up Trouble", "se tiver o tanque cheio", "e sem ter aonde ir!"]
+      "lines": ["Você terá Tanked Up Trouble", "se ficar sem aonde ir", "com o tanque cheio!"]
     }
   ]
 }

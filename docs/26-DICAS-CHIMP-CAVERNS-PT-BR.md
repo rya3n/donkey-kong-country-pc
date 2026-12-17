@@ -6,11 +6,11 @@ Entrega de 2026-11-07 no piloto separado USA v1.1 (Rev 1). Integrado o quinto gr
 
 | Fase | Redação em PT-BR | Pista mantida |
 | --- | --- | --- |
-| Manic Mincers | Deixe Diddy segurar o TNT em Manic Mincers. | Diddy segura o barril de TNT à frente do corpo para abrir a parede do bônus |
-| Misty Mine | Use bastante corda e você se surpreenderá lá em Misty Mine. | Descer até o fim da longa corda no fosso para encontrar a entrada secreta |
-| Loopy Lights | Em Loopy Lights, o barril do abutre joga você longe. | Saltar no abutre (Necky) próximo ao barril para alcançar a sala de bônus |
+| Manic Mincers | Diddy deve segurar o TNT em Manic Mincers. | Diddy segura o barril de TNT à frente do corpo para abrir a parede do bônus |
+| Misty Mine | Use bastante corda e você vai se surpreender em Misty Mine. | Descer até o fim da longa corda no fosso para encontrar a entrada secreta |
+| Loopy Lights | Lá em Loopy Lights, o barril do abutre te joga longe. | Saltar no abutre (Necky) próximo ao barril para alcançar a sala de bônus |
 | Platform Perils | O abutre de Platform Perils sabe que por vezes é melhor descer para a terra. | Quicar no abutre ou descer com a plataforma para achar o barril oculto abaixo |
-| Tanked Up Trouble | Você terá Tanked Up Trouble se tiver o tanque cheio e sem ter aonde ir! | Trocadilho com o combustível da plataforma sobre trilhos e o fim do percurso |
+| Tanked Up Trouble | Você terá Tanked Up Trouble se ficar sem aonde ir com o tanque cheio! | Trocadilho com o combustível da plataforma sobre trilhos e o fim do percurso |
 
 Os cinco nomes completos (Manic Mincers, Misty Mine, Loopy Lights, Platform Perils e Tanked Up Trouble), além de Diddy e TNT, foram preservados e protegidos pelo verificador em `localization/pt-BR/policy.json`.
 
@@ -59,3 +59,9 @@ python scripts/verify_rev1_saves.py --rom 'Donkey Kong Country (USA) (Rev 1).sfc
 Evidências privadas em `evidence/2026-11-07/pt-BR/chimp-caverns/`: `verified-all/`, `prior-hints-regression/`, `menu-gameplay/`, `saves/`, `prior-patches-check.json`, `prior-hints-build-check.json`, `editorial-review.json`, `unit-tests.log` e logs de build. Os dados extraídos, capturas, dumps, saves e binários permanecem fora do GitHub público.
 
 Próxima etapa: falas de retorno rápido do Cranky em [Retorno rápido do Cranky](27-RETORNO-RAPIDO-CRANKY-PT-BR.md).
+
+## Revisão editorial, tipográfica e de alinhamento (2026-12-17)
+
+- **Alinhamento, gramática e fluidez:** ajustadas `Manic Mincers`, `Misty Mine`, `Loopy Lights` (preenchimento simétrico nas linhas antes desalinhadas e troca do futuro rígido `se surpreenderá` por `vai se surpreender`) e `Tanked Up Trouble` (corrige a coordenação agramatical `se tiver ... e sem ter` para `se ficar sem aonde ir com o tanque cheio!`), mantendo `Platform Perils`.
+- **Altura das letras acentuadas:** ativado `preserve_body: true` para `á` e `é` na fonte 2bpp compartilhada (`localization/pt-BR/candy-pilot.json`), corrigindo `Lá`, `é` e `terá` com traços completos.
+- **Verificação:** `patchset_sha256` `7d3a16b14dd19f0c5a8f03ff142bcaedfa24139de64a0cf0b07eb5c24bbf17e5`; 27/27 dicas aprovadas em `evidence/2026-12-17/pt-BR/cranky-tips-review/dicas-27/`. O aceite humano visual por Ryan permanece pendente.
