@@ -35,6 +35,7 @@ foreach(KEY IN ITEMS commit engine_commit)
 endforeach()
 set(ENGINE_SOURCES ${SNESRECOMP_RUNNER_SOURCES})
 include(cmake/Rev1Dsp.cmake)
+include(cmake/Rev1Audio.cmake)
 list(REMOVE_ITEM ENGINE_SOURCES
     "${SNESRECOMP_ROOT}/runner/src/keybinds.c"
     "${SNESRECOMP_ROOT}/runner/src/host_report.c")

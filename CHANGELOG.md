@@ -2,6 +2,12 @@
 
 As datas deste histórico usam o fuso America/Sao_Paulo. As entradas mais recentes ficam no início. Este log registra o nosso projeto; as versões do DKC1Recomp são identificadas como versões de terceiros.
 
+## 2026-12-17 — Diagnóstico independente e correção da sincronia sonora dos saltos (DKC-BUG-8)
+
+- Identificado o evento original dos saltos em Jungle Hijinxs (SFX `$64`, aterrissagem de Donkey Kong na Voz 5, sem som na decolagem) e comparado contra `bsnes-mercury v094 (Accuracy)` e `Snes9x 1.63`. O +1 quadro do salto curto e os ~32–47 ms iniciais do SPC700 coincidem com o SNES original; o atraso extra de ~52,1 ms no PCM gerado vinha do alvo assíncrono `RTL_AUDIO_TARGET_NATIVES = 2136u` no ring do S-DSP de `RtlRenderAudio`.
+- Adicionado [cmake/Rev1Audio.cmake](cmake/Rev1Audio.cmake) (`RTL_AUDIO_TARGET_NATIVES = 560u` na cópia de compilação, mantendo `upstream/`, os 60,0988 Hz e os 4 blocos de reserva WinMM intactos) e os testes contratuais em [tests/test_rev1_audio_ring.py](tests/test_rev1_audio_ring.py). Os saltos passaram para os mesmos quadros do `bsnes-mercury` (`f = 131/251/371/491` nos longos e `f = 125` no curto, `-50,7 ms` no PCM gerado), e o primeiro bônus manteve continuidade integral solo e sob carga concorrente (`0` impulsos e `0` silêncios abruptos).
+- Revalidada a regressão completa (89/89 testes Python, 5/5 CTest na base e PT-BR, 27/27 dicas do Cranky idênticas byte a byte a `45ad98f`, menus, Candy UI, saves e inspeção PE). A escuta humana dos saltos e do primeiro bônus segue pendente. [Diagnóstico e medições](docs/33-AUDITORIA-DE-AUDIO.md#investigação-independente-e-correção-do-buffer-síncrono)
+
 ## 2026-12-17 — Aceite das 27 dicas do Cranky
 
 - Ryan aprovou a tradução das 27 dicas de fase na revisão de `45ad98f`. As etapas P23–P28 estão concluídas. [Registro da validação](docs/05-VALIDACAO.md#três-dicas-revisadas-no-piloto-2026-12-17)

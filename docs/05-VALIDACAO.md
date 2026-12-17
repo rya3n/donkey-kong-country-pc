@@ -191,7 +191,7 @@ Ryan aprovou a [escuta da Candy e da volta ao mapa](33-AUDITORIA-DE-AUDIO.md#esc
 
 - **V19 (ambiente limpo):** executar o roteiro abaixo em um computador Windows sem ferramentas de desenvolvimento instaladas.
 - **V12 (equipamento físico):** testar ações, perda de foco e reconexão com controle físico XInput.
-- **DKC-BUG-8** — Conferir a sincronia dos saltos e ouvir o primeiro bônus de Jungle Hijinxs. A [captura digital](33-AUDITORIA-DE-AUDIO.md#validação-da-correção) passou com e sem carga.
+- **DKC-BUG-8** — Ouvir os saltos e o primeiro bônus de Jungle Hijinxs no equipamento do jogador. A [investigação independente com `bsnes-mercury` e `Snes9x`](33-AUDITORIA-DE-AUDIO.md#investigação-independente-e-correção-do-buffer-síncrono) identificou o SFX `$64` (aterrissagem) e corrigiu ~50,7 ms de atraso estacionário no buffer síncrono (`cmake/Rev1Audio.cmake`), alinhando o PCM aos mesmos quadros do SNES original e mantendo o primeiro bônus contínuo com e sem carga concorrente.
 
 
 Na V16, o título **SALVAR COM A CANDY** passou na revisão em tela. O teste confirmou que a alteração visual ficou na faixa do título, que a volta ao mapa e os saves coincidiram e que a reabertura a frio funcionou. A diferença digital de áudio da V17 após confirmar o slot ficou igual à medida no piloto anterior. [Teste e limites](15-PT-BR.md#título-integrado-no-piloto)
