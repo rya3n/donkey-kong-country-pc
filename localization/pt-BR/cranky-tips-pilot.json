@@ -51,7 +51,7 @@
     {
       "id": "dialogue_en.3c1565", "world": "vine-valley", "stage": "Orang-utan Gang",
       "offset": "0x3C1565", "bytes": 78, "max_line": 30, "balanced_padding": true,
-      "lines": ["Em Orang-utan Gang, siga o", "barril final abaixo para", "um barril de risadas!"]
+      "lines": ["Em Orang-utan Gang, siga", "o barril final pra baixo", "e caia na risada!"]
     },
     {
       "id": "dialogue_en.3c15b3", "world": "vine-valley", "stage": "Tree Top Town",
@@ -106,7 +106,7 @@
     {
       "id": "dialogue_en.3c1395", "world": "kremkroc-industries", "stage": "Poison Pond",
       "offset": "0x3C1395", "bytes": 82, "max_line": 30, "balanced_padding": true,
-      "lines": ["Ao entrar em Poison Pond,", "ir pela direita nem sempre", "é o caminho certo pra ponta."]
+      "lines": ["Ao entrar em Poison Pond,", "a direita é só uma das rotas", "até a ponta!"]
     },
     {
       "id": "dialogue_en.3c13e7", "world": "kremkroc-industries", "stage": "Blackout Basement",
@@ -136,7 +136,7 @@
     {
       "id": "dialogue_en.3c151f", "world": "chimp-caverns", "stage": "Tanked Up Trouble",
       "offset": "0x3C151F", "bytes": 70, "max_line": 29, "balanced_padding": true,
-      "lines": ["Você terá Tanked Up Trouble", "se ficar sem aonde ir", "com o tanque cheio!"]
+      "lines": ["De tanque cheio", "e sem ter aonde ir?", "Isso é Tanked Up Trouble!"]
     }
   ]
 }

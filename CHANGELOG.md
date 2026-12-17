@@ -2,6 +2,11 @@
 
 As datas deste histórico usam o fuso America/Sao_Paulo. As entradas mais recentes ficam no início. Este log registra o nosso projeto; as versões do DKC1Recomp são identificadas como versões de terceiros.
 
+## 2026-12-17 — Três pistas do Cranky no piloto PT-BR
+
+- Em *Poison Pond*, Cranky indica que existe outra rota. Em *Orang-utan Gang*, ele orienta o jogador a acompanhar a descida do barril. Em *Tanked Up Trouble*, o nome da fase fecha a piada sobre o tanque cheio.
+- As 27 dicas passaram na verificação automática. As outras 24 imagens permaneceram idênticas. O aceite visual de Ryan segue pendente. [Resultados e limites](docs/05-VALIDACAO.md#três-dicas-revisadas-no-piloto-2026-12-17)
+
 ## 2026-12-17 — Conferência independente das dicas do Cranky
 
 - Reproduzidos os 27 resultados e as 27 capturas de `5ed8359`. Os 86 testes Python e os cinco alvos CTest de cada versão passaram. A [revisão de leitura](docs/05-VALIDACAO.md#conferência-independente-das-dicas-2026-12-17) registra uma ressalva de sentido e duas sugestões de redação para avaliar antes do aceite visual. O executável e as traduções permanecem iguais.

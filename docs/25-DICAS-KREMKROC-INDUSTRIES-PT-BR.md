@@ -65,3 +65,5 @@ Próxima etapa: revisar as prévias de Kremkroc Industries Inc. e traduzir o úl
 - **Alinhamento e redação:** ajustadas `Elevator Antics` (centraliza a primeira linha sem deslocamento à esquerda) e `Trick Track Trek` (elimina artigo `os` órfão ao fim da primeira linha e centraliza a segunda linha), mantendo `Mine Cart Madness`, `Poison Pond` e `Blackout Basement`.
 - **Altura das letras acentuadas:** ativado `preserve_body: true` para `á` e `é` na fonte 2bpp compartilhada (`localization/pt-BR/candy-pilot.json`), corrigindo `está`, `é`, `Lá` e `lá` com corpo e altura nativos preservados.
 - **Verificação:** `patchset_sha256` `7d3a16b14dd19f0c5a8f03ff142bcaedfa24139de64a0cf0b07eb5c24bbf17e5`; 27/27 dicas aprovadas em `evidence/2026-12-17/pt-BR/cranky-tips-review/dicas-27/`. O aceite humano visual por Ryan permanece pendente.
+
+**Atualização de 17/12/2026** — Em Poison Pond, a direita é apresentada como uma das rotas possíveis. [Conferência das três dicas](05-VALIDACAO.md#três-dicas-revisadas-no-piloto-2026-12-17)

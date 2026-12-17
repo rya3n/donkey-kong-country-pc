@@ -76,3 +76,5 @@ Etapa seguinte implementada: [Dicas de Gorilla Glacier](24-DICAS-GORILLA-GLACIER
 - **Alinhamento e redação:** ajustada `Tree Top Town` (`basta pra achar`) para eliminar preenchimento assimétrico na segunda linha e aprimorar a fidelidade semântica ao segredo da fase (`Orang-utan Gang` e `Temple Tempest` mantidas).
 - **Altura das letras acentuadas:** `ó` em `só` passa a usar `preserve_body: true` na fonte 2bpp compartilhada (`localization/pt-BR/candy-pilot.json`), igualando a altura da letra à de `o`.
 - **Verificação:** `patchset_sha256` `7d3a16b14dd19f0c5a8f03ff142bcaedfa24139de64a0cf0b07eb5c24bbf17e5`; 27/27 dicas aprovadas em `evidence/2026-12-17/pt-BR/cranky-tips-review/dicas-27/`. O aceite humano visual por Ryan permanece pendente.
+
+**Atualização de 17/12/2026** — Em Orang-utan Gang, a fala agora deixa claro que o jogador deve seguir o barril para baixo. [Conferência das três dicas](05-VALIDACAO.md#três-dicas-revisadas-no-piloto-2026-12-17)

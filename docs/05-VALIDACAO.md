@@ -139,6 +139,15 @@ Após os retoques de legibilidade do menu e da abertura (`2c81bb4`, `patchset_sh
 - **Reabertura a frio do save (4.801 quadros):** `cold-load.inputs` foi executada no `dkc_rev1_headless.exe` e no executável desktop `DKC-Rev1-PTBR-Piloto.exe --jungle` (em perfis isolados separados). Ambos retornaram código `0`, `[sram] loaded`, `entrance=22` (Jungle Hijinxs), `save.srm` e `save.srm.bak` preservados com SHA-256 `f51056fe02a631c24d6a3224322e3bb131e74e12401f49779d58e6d7be25934c`, e os mesmos hashes finais (`frame_sha256` `af9dd68ac569249fbf38f762632d2d356ff6157575677f6d9dc661239acfaafd`, `wram_sha256` `e16a97ebdb916fc87b2d0b662b5028f4418097909b874415bc70cbc85ff0e574`).
 - **V19 (Windows limpo):** este host continua sendo Windows 10 Pro (`10.0.19045`, build `19045`, `64 bits`) com ferramentas de desenvolvimento e sem `WindowsSandbox.exe`, VirtualBox, VMware ou QEMU; por isso, a V19 permanece **aguardando teste** com o pacote atualizado (`747738c7...`).
 
+### Três dicas revisadas no piloto (2026-12-17)
+
+As três sugestões da conferência de `9f16dc7` foram aplicadas em `localization/pt-BR/cranky-tips-pilot.json` e renderizadas no piloto Windows USA Rev 1. Mudaram apenas os trechos de Orang-utan Gang (`0x3C1565`, 78 bytes), Poison Pond (`0x3C1395`, 82 bytes) e Tanked Up Trouble (`0x3C151F`, 70 bytes). As outras 295 regiões mantiveram seus hashes.
+
+- **Compilação** — `patchset_sha256` `1fbb3b2fdb5c1d8ccc6f02f5117e86cf5157313d6f32a0e6509092ac7d4c6e69`. SHA-256 do piloto com janela `3cee22eb562f1be291a1b64b6f713de5fff3ed542239b3255f7a7909585f1dfc` e do piloto sem janela `999d2ca30549b6b43108b2522c444635841608016d7f620b8671ac7e80fa8e56`.
+- **Regressão** — 86 testes Python e 5/5 alvos CTest em cada configuração, base e PT-BR. A auditoria do catálogo confirmou intervalos exatos para os 217 diálogos.
+- **Capturas** — `verify_ptbr_candy_pilot.py --character cranky-tips --all-messages` comparou as 27 dicas no quadro 4.350. O áudio digital, a WRAM e os pixels fora do diálogo coincidiram com a base. Em relação à revisão anterior, só as três imagens previstas mudaram. Nas 78 linhas, as margens diferiram em até 3 px, com pelo menos 13 px nas laterais e 4 px livres entre linhas. A leitura das três novas imagens confirmou os acentos e as quebras de linha sem sobreposição.
+- **Alcance** — Seleção de mensagens sem janela. A rodada não cobre a execução dos segredos, a escuta nos fones ou uma nova campanha. A revisão visual de Ryan ainda está pendente. As evidências locais ficam em `evidence/2026-12-17/pt-BR/dicas-finais-1844/`, com `comparar.html` para as três mudanças e `dicas-27/preview.html` para o conjunto.
+
 ### Conferência independente das dicas (2026-12-17)
 
 No Windows, com os binários USA Rev 1 identificados abaixo e o código de `5ed8359`, passaram 86 testes Python e 5/5 alvos CTest em cada configuração (base e PT-BR). A nova execução de `verify_ptbr_candy_pilot.py` com `--character cranky-tips --all-messages` reproduziu os resultados anteriores e os 27 PNGs byte a byte. No quadro 4.350 de cada dica, o áudio comparado, a WRAM e a imagem fora do diálogo coincidiram com a base. Essa comparação não avalia a saída de som nos fones.

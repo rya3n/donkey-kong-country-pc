@@ -65,3 +65,5 @@ Próxima etapa: falas de retorno rápido do Cranky em [Retorno rápido do Cranky
 - **Alinhamento, gramática e fluidez:** ajustadas `Manic Mincers`, `Misty Mine`, `Loopy Lights` (preenchimento simétrico nas linhas antes desalinhadas e troca do futuro rígido `se surpreenderá` por `vai se surpreender`) e `Tanked Up Trouble` (corrige a coordenação agramatical `se tiver ... e sem ter` para `se ficar sem aonde ir com o tanque cheio!`), mantendo `Platform Perils`.
 - **Altura das letras acentuadas:** ativado `preserve_body: true` para `á` e `é` na fonte 2bpp compartilhada (`localization/pt-BR/candy-pilot.json`), corrigindo `Lá`, `é` e `terá` com traços completos.
 - **Verificação:** `patchset_sha256` `7d3a16b14dd19f0c5a8f03ff142bcaedfa24139de64a0cf0b07eb5c24bbf17e5`; 27/27 dicas aprovadas em `evidence/2026-12-17/pt-BR/cranky-tips-review/dicas-27/`. O aceite humano visual por Ryan permanece pendente.
+
+**Atualização de 17/12/2026** — A dica de Tanked Up Trouble agora termina com o nome da fase para preservar a piada. [Conferência das três dicas](05-VALIDACAO.md#três-dicas-revisadas-no-piloto-2026-12-17)
