@@ -2,6 +2,10 @@
 
 As datas deste histórico usam o fuso America/Sao_Paulo. As entradas mais recentes ficam no início. Este log registra o nosso projeto; as versões do DKC1Recomp são identificadas como versões de terceiros.
 
+## 2026-12-17 — Conferência independente das dicas do Cranky
+
+- Reproduzidos os 27 resultados e as 27 capturas de `5ed8359`. Os 86 testes Python e os cinco alvos CTest de cada versão passaram. A [revisão de leitura](docs/05-VALIDACAO.md#conferência-independente-das-dicas-2026-12-17) registra uma ressalva de sentido e duas sugestões de redação para avaliar antes do aceite visual. O executável e as traduções permanecem iguais.
+
 ## 2026-12-17 — Revisão das 27 dicas do Cranky e altura dos acentos
 
 - Revisadas todas as 27 dicas de fase do Cranky (`P23–P28`) quanto à tradução PT-BR, fidelidade às pistas, gramática, acentuação, legibilidade, alinhamento, tamanho das letras e ausência de sobreposição.

@@ -139,6 +139,20 @@ Após os retoques de legibilidade do menu e da abertura (`2c81bb4`, `patchset_sh
 - **Reabertura a frio do save (4.801 quadros):** `cold-load.inputs` foi executada no `dkc_rev1_headless.exe` e no executável desktop `DKC-Rev1-PTBR-Piloto.exe --jungle` (em perfis isolados separados). Ambos retornaram código `0`, `[sram] loaded`, `entrance=22` (Jungle Hijinxs), `save.srm` e `save.srm.bak` preservados com SHA-256 `f51056fe02a631c24d6a3224322e3bb131e74e12401f49779d58e6d7be25934c`, e os mesmos hashes finais (`frame_sha256` `af9dd68ac569249fbf38f762632d2d356ff6157575677f6d9dc661239acfaafd`, `wram_sha256` `e16a97ebdb916fc87b2d0b662b5028f4418097909b874415bc70cbc85ff0e574`).
 - **V19 (Windows limpo):** este host continua sendo Windows 10 Pro (`10.0.19045`, build `19045`, `64 bits`) com ferramentas de desenvolvimento e sem `WindowsSandbox.exe`, VirtualBox, VMware ou QEMU; por isso, a V19 permanece **aguardando teste** com o pacote atualizado (`747738c7...`).
 
+### Conferência independente das dicas (2026-12-17)
+
+No Windows, com os binários USA Rev 1 identificados abaixo e o código de `5ed8359`, passaram 86 testes Python e 5/5 alvos CTest em cada configuração (base e PT-BR). A nova execução de `verify_ptbr_candy_pilot.py` com `--character cranky-tips --all-messages` reproduziu os resultados anteriores e os 27 PNGs byte a byte. No quadro 4.350 de cada dica, o áudio comparado, a WRAM e a imagem fora do diálogo coincidiram com a base. Essa comparação não avalia a saída de som nos fones.
+
+A contagem de espaços do teste de alinhamento foi complementada pela medição dos pixels brancos em `170 <= y < 212`. Nas 78 linhas, a diferença entre as margens laterais foi de até 3 px, com margem mínima de 13 px e pelo menos 4 px livres entre linhas. A inspeção das pranchas não mostrou cortes ou letras sobrepostas. Os quatro glifos acentuados conservaram o corpo da letra original.
+
+| Fase | Observação ao comparar com o inglês | Sugestão para leitura |
+| --- | --- | --- |
+| Poison Pond | A pista indica outra rota possível. “Nem sempre é o caminho certo” pode desaconselhar ir à direita. | Ao entrar em Poison Pond, a direita é só uma das rotas até a ponta! |
+| Orang-utan Gang | “Barril final abaixo” pode indicar a posição do barril. A pista pede que se acompanhe a descida. | Em Orang-utan Gang, siga o barril final pra baixo e caia na risada! |
+| Tanked Up Trouble | A ordem da frase dificulta a leitura da piada com o nome da fase. | De tanque cheio e sem ter aonde ir? Isso é Tanked Up Trouble! |
+
+As duas primeiras redações já existiam antes de `5ed8359`. As sugestões cabem no espaço reservado em teste de codificação em memória. Ainda não foram aplicadas ou renderizadas. Avaliar as três frases antes do aceite de P23–P28 e repetir a captura se houver mudanças. A galeria privada da versão conferida está em `evidence/2026-12-17/pt-BR/revisao-codex-183704/dicas-27/preview.html`.
+
 ### Revisão editorial, tipográfica e de alinhamento das 27 dicas (2026-12-17)
 
 Após revisão completa das 27 dicas de fase do Cranky (`P23–P28`), foram corrigidos os glifos acentuados `á`, `é` e `ó` na fonte 2bpp compartilhada (`preserve_body: true` em `localization/pt-BR/candy-pilot.json`), duas falhas gramaticais (`Slipslide Ride` e `Tanked Up Trouble`) e doze desvios de preenchimento assimétrico em `localization/pt-BR/cranky-tips-pilot.json`. A bateria de regressão executada com os binários recompilados em Clang 23.1.6 / LLVM MinGW UCRT (`patchset_sha256` `7d3a16b14dd19f0c5a8f03ff142bcaedfa24139de64a0cf0b07eb5c24bbf17e5`, 298 regiões) aprovou integralmente todas as verificações:
