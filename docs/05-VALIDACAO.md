@@ -146,7 +146,7 @@ As três sugestões da conferência de `9f16dc7` foram aplicadas em `localizatio
 - **Compilação** — `patchset_sha256` `1fbb3b2fdb5c1d8ccc6f02f5117e86cf5157313d6f32a0e6509092ac7d4c6e69`. SHA-256 do piloto com janela `3cee22eb562f1be291a1b64b6f713de5fff3ed542239b3255f7a7909585f1dfc` e do piloto sem janela `999d2ca30549b6b43108b2522c444635841608016d7f620b8671ac7e80fa8e56`.
 - **Regressão** — 86 testes Python e 5/5 alvos CTest em cada configuração, base e PT-BR. A auditoria do catálogo confirmou intervalos exatos para os 217 diálogos.
 - **Capturas** — `verify_ptbr_candy_pilot.py --character cranky-tips --all-messages` comparou as 27 dicas no quadro 4.350. O áudio digital, a WRAM e os pixels fora do diálogo coincidiram com a base. Em relação à revisão anterior, só as três imagens previstas mudaram. Nas 78 linhas, as margens diferiram em até 3 px, com pelo menos 13 px nas laterais e 4 px livres entre linhas. A leitura das três novas imagens confirmou os acentos e as quebras de linha sem sobreposição.
-- **Alcance** — Seleção de mensagens sem janela. A rodada não cobre a execução dos segredos, a escuta nos fones ou uma nova campanha. A revisão visual de Ryan ainda está pendente. As evidências locais ficam em `evidence/2026-12-17/pt-BR/dicas-finais-1844/`, com `comparar.html` para as três mudanças e `dicas-27/preview.html` para o conjunto.
+- **Alcance** — Seleção de mensagens sem janela. A rodada não cobre a execução dos segredos, a escuta nos fones ou uma nova campanha. Em 17/12/2026, Ryan aprovou a tradução das 27 dicas apresentadas na revisão de `45ad98f` (P23–P28). As evidências locais ficam em `evidence/2026-12-17/pt-BR/dicas-finais-1844/`, com `comparar.html` para as três mudanças e `dicas-27/preview.html` para o conjunto.
 
 ### Conferência independente das dicas (2026-12-17)
 
@@ -171,7 +171,7 @@ Após revisão completa das 27 dicas de fase do Cranky (`P23–P28`), foram corr
 - **27 dicas do Cranky (`P23–P28`) e diálogos compartilhados:** `verify_ptbr_candy_pilot.py` aprovou `27/27` dicas (`cranky-tips`), `3/3` e `8/8` falas da Candy, `13/13` falas do Funky e `5/5` falas de amostra do Cranky (`07a4`, `09bd`, `0a14`, `0c2c`, `2e3b`), com áudio preservado, zero alterações fora da faixa de diálogo (`170 <= y < 212`) e zero bytes alterados na WRAM para Cranky e Funky.
 - **Alinhamento, tipografia e sobreposição:** `alignment-check.json` e `font-body-check.json` comprovaram `4/4` glifos com corpo nativo (`pixels[2:]`) preservado e `27/27` dicas com preenchimento estritamente simétrico (`max |L-R| = 3 px` por largura natural de caracteres, zero cortes horizontais e zero sobreposições entre linhas), confirmados na inspeção visual das pranchas e capturas individuais.
 - **Menus, Candy UI, saves, catálogo V15 e inspeção PE:** `verify_ptbr_menu_pilot.py` (destaque nos três modos `[[450,0,0],[0,1100,0],[0,0,894]]`), `verify_ptbr_candy_ui.py` (título `4800` na faixa exata e `entrance_and_sram_match=true`), `verify_rev1_saves.py` (save e reabertura a frio idênticos em desktop/headless/disco), `check_ptbr_catalog.py` (`passed=true`, `298` regiões, `217/217` diálogos) e `inspect_windows_executable.ps1` (`windows-x64-gui`, zero DLLs externas ou VC++) passaram.
-- **Evidências privadas:** `evidence/2026-12-17/pt-BR/cranky-tips-review/`. O aceite visual humano das 27 dicas (`P23–P28`) por Ryan permanece pendente.
+- **Evidências privadas:** `evidence/2026-12-17/pt-BR/cranky-tips-review/`. O aceite ocorreu na revisão posterior de `45ad98f`.
 
 ### Kit de aceite final, revalidação das 27 dicas e pacote V19 (2026-12-10)
 
@@ -192,7 +192,7 @@ Ryan aprovou a [escuta da Candy e da volta ao mapa](33-AUDITORIA-DE-AUDIO.md#esc
 - **V19 (ambiente limpo):** executar o roteiro abaixo em um computador Windows sem ferramentas de desenvolvimento instaladas.
 - **V12 (equipamento físico):** testar ações, perda de foco e reconexão com controle físico XInput.
 - **DKC-BUG-8** — Conferir a sincronia dos saltos e ouvir o primeiro bônus de Jungle Hijinxs. A [captura digital](33-AUDITORIA-DE-AUDIO.md#validação-da-correção) passou com e sem carga.
-- **P23–P28 (aceite visual ao vivo):** confirmação humana das 27 dicas de fase do Cranky.
+
 
 Na V16, o título **SALVAR COM A CANDY** passou na revisão em tela. O teste confirmou que a alteração visual ficou na faixa do título, que a volta ao mapa e os saves coincidiram e que a reabertura a frio funcionou. A diferença digital de áudio da V17 após confirmar o slot ficou igual à medida no piloto anterior. [Teste e limites](15-PT-BR.md#título-integrado-no-piloto)
 
