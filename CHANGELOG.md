@@ -2,6 +2,10 @@
 
 As datas deste histórico usam o fuso America/Sao_Paulo. As entradas mais recentes ficam no início. Este log registra o nosso projeto; as versões do DKC1Recomp são identificadas como versões de terceiros.
 
+## 2026-12-17 — Revisão das medições de aterrissagem e bônus
+
+- A [conferência de DKC-BUG-8](docs/33-AUDITORIA-DE-AUDIO.md#conferência-da-revisão-9a68573) reproduziu os estados finais dos dois percursos. Nas gravações, o início do efeito de aterrissagem adiantou cerca de 51 ms no áudio gerado e de 32 a 42 ms na captura do Windows. A escuta no equipamento do jogador segue pendente.
+
 ## 2026-12-17 — Diagnóstico independente e correção da sincronia sonora dos saltos (DKC-BUG-8)
 
 - Identificado o evento original dos saltos em Jungle Hijinxs (SFX `$64`, aterrissagem de Donkey Kong na Voz 5, sem som na decolagem) e comparado contra `bsnes-mercury v094 (Accuracy)` e `Snes9x 1.63`. O +1 quadro do salto curto e os ~32–47 ms iniciais do SPC700 coincidem com o SNES original; o atraso extra de ~52,1 ms no PCM gerado vinha do alvo assíncrono `RTL_AUDIO_TARGET_NATIVES = 2136u` no ring do S-DSP de `RtlRenderAudio`.

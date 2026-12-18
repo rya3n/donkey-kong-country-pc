@@ -152,3 +152,20 @@ Em 17/12/2026, o rastreamento em 65816/SPC700 na ROM USA Rev 1 e a comparação 
    - **Regressão completa:** passaram **89/89** testes Python (incluindo `tests/test_rev1_audio_ring.py`), **5/5** alvos CTest nas configurações base e PT-BR, abertura de 750 quadros (`0` impulsos, `r >= 0,99989`), `verify_rev1_saves.py` (salvamento e reabertura a frio idênticos em desktop/headless/disco), `verify_ptbr_menu_pilot.py` (`6/6`), `verify_ptbr_candy_ui.py` (`3/3`), `verify_ptbr_candy_pilot.py --character cranky-tips --all-messages` (`27/27`, com os 27 PNGs idênticos byte a byte à revisão aprovada `45ad98f`), `check_ptbr_catalog.py` (V15, 298 regiões), inspeção PE portátil e paridade bit a bit de imagem/WRAM/VRAM/SRAM (`underflows = 1` apenas no quadro 0 silencioso, `dropped = 0`).
 
 A escuta humana dos saltos e do primeiro bônus no equipamento do jogador continua pendente para o encerramento audível de DKC-BUG-8. Evidências privadas desta investigação em `evidence/2026-12-17/dkc-bug-8-investigacao/`.
+
+### Conferência da revisão 9a68573
+
+Em 17/12/2026, a comparação da fonte gerada para base e PT-BR com o arquivo original confirmou uma única linha alterada, o alvo de 560 pares. Passaram os 89 testes Python e os cinco alvos CTest em cada configuração. Os 27 PNGs das dicas do Cranky coincidem com a galeria aprovada.
+
+Repetimos sem janela os roteiros `jump.inputs` (5.370 quadros) e `bonus.inputs` (8.235 quadros) nos pilotos PT-BR anterior e atual, com perfis separados. A imagem final, WRAM, VRAM, SRAM e entrada final coincidiram em cada par. Apenas o resumo do áudio e o número de quadros com áudio ativo mudaram.
+
+Recalculamos os tempos nas gravações existentes. A tabela usa o retorno estimado ao chão como origem. O início suave e o impacto principal são a primeira diferença acima de 50 e de 2.000 unidades, respectivamente, contra o controle sem aquele salto. Os valores na saída digital usam o fim da apresentação do quadro e os horários dos pacotes WASAPI.
+
+| Salto | Início no Windows antes | Início no Windows depois | Impacto principal no Windows depois |
+| --- | ---: | ---: | ---: |
+| Quatro longos | 180,5–189,1 ms | 137,9–147,2 ms | 187,4–195,5 ms |
+| Um curto | 212,4 ms | 180,6 ms | 231,1 ms |
+
+O início no PCM adiantou cerca de 50,7 ms e caiu nos mesmos quadros das duas referências emuladas. O impacto principal ainda difere do bsnes em até um quadro nos cinco saltos. No bônus, as duas capturas percorreram 22 → 6 → 8, com o mesmo PCM de origem e sem sinalização de descontinuidade ou fila vazia. A correlação mínima por canal foi de 0,99994 ou superior.
+
+A conferência usa as gravações já coletadas e não mede a latência física do monitor ou dos fones. Falta ouvir os saltos e o primeiro bônus no piloto PT-BR `7c96ee86…` com `--jungle`. Resultados locais em `evidence/2026-12-17/dkc-bug-8-investigacao/revisao-codex-2213/`.
