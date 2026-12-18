@@ -151,7 +151,7 @@ Em 17/12/2026, o rastreamento em 65816/SPC700 na ROM USA Rev 1 e a comparação 
    - **Primeiro bônus (solo e sob carga concorrente):** as transições silenciosas passaram de `+79,7 ms` (`ent = 6`) e `+89,1 ms` (`ent = 8`) para **`+29,0 ms`** (`bsnes`: `+34,5 ms`) e **`+38,4 ms`** (`Snes9x`: `+45,3 ms`, `bsnes`: `+53,7 ms`). `audit_pcm.py` retornou **0 impulsos e 0 silêncios abruptos**. As capturas WASAPI solo e sob execução concorrente de `dkc_rev1_headless.exe` mantiveram PCM idêntico byte a byte, `0` `queue_empty`, `0` flags WASAPI, correlação global `0,999953 / 0,999948` e `0` desvios de alinhamento em 123/123 (solo) e 122/122 (sob carga) janelas de 250 ms (`r >= 0,999629`).
    - **Regressão completa:** passaram **89/89** testes Python (incluindo `tests/test_rev1_audio_ring.py`), **5/5** alvos CTest nas configurações base e PT-BR, abertura de 750 quadros (`0` impulsos, `r >= 0,99989`), `verify_rev1_saves.py` (salvamento e reabertura a frio idênticos em desktop/headless/disco), `verify_ptbr_menu_pilot.py` (`6/6`), `verify_ptbr_candy_ui.py` (`3/3`), `verify_ptbr_candy_pilot.py --character cranky-tips --all-messages` (`27/27`, com os 27 PNGs idênticos byte a byte à revisão aprovada `45ad98f`), `check_ptbr_catalog.py` (V15, 298 regiões), inspeção PE portátil e paridade bit a bit de imagem/WRAM/VRAM/SRAM (`underflows = 1` apenas no quadro 0 silencioso, `dropped = 0`).
 
-A escuta humana dos saltos e do primeiro bônus no equipamento do jogador continua pendente para o encerramento audível de DKC-BUG-8. Evidências privadas desta investigação em `evidence/2026-12-17/dkc-bug-8-investigacao/`.
+O [teste posterior no equipamento de Ryan](#escuta-em-jungle-hijinxs) encerrou DKC-BUG-8. Evidências privadas desta investigação em `evidence/2026-12-17/dkc-bug-8-investigacao/`.
 
 ### Conferência da revisão 9a68573
 
@@ -168,4 +168,10 @@ Recalculamos os tempos nas gravações existentes. A tabela usa o retorno estima
 
 O início no PCM adiantou cerca de 50,7 ms e caiu nos mesmos quadros das duas referências emuladas. O impacto principal ainda difere do bsnes em até um quadro nos cinco saltos. No bônus, as duas capturas percorreram 22 → 6 → 8, com o mesmo PCM de origem e sem sinalização de descontinuidade ou fila vazia. A correlação mínima por canal foi de 0,99994 ou superior.
 
-A conferência usa as gravações já coletadas e não mede a latência física do monitor ou dos fones. Falta ouvir os saltos e o primeiro bônus no piloto PT-BR `7c96ee86…` com `--jungle`. Resultados locais em `evidence/2026-12-17/dkc-bug-8-investigacao/revisao-codex-2213/`.
+A conferência usa as gravações já coletadas e não mede a latência física do monitor ou dos fones. Resultados locais em `evidence/2026-12-17/dkc-bug-8-investigacao/revisao-codex-2213/`.
+
+### Escuta em Jungle Hijinxs
+
+**DKC-BUG-8 resolvido em 17/12/2026.** Ryan confirmou que ouviu os saltos e a entrada e saída do primeiro bônus sem problemas. A aprovação vale para esses trechos no piloto PT-BR de `9a68573` (SHA-256 `7c96ee86bccddd0ecfc5544f9f6116af3d42fea7cd491da980429517a2e14820`).
+
+O atalho `--jungle` iniciou a fase sem carregar os saves pessoais. O registro confirma 4.800 quadros de preparação, dispositivo de áudio ativo, 4.105 quadros interativos e saída normal às 22h33 de Brasília. A identificação dos trechos ouvidos vem do relato de Ryan. Registro local em `evidence/2026-12-17/dkc-bug-8-investigacao/escuta-223351/sessao.log`.

@@ -2,9 +2,13 @@
 
 As datas deste histórico usam o fuso America/Sao_Paulo. As entradas mais recentes ficam no início. Este log registra o nosso projeto; as versões do DKC1Recomp são identificadas como versões de terceiros.
 
+## 2026-12-17 — Áudio aprovado em Jungle Hijinxs
+
+- Ryan confirmou que os saltos e a entrada e saída do primeiro bônus soaram bem no piloto PT-BR de `9a68573`. [DKC-BUG-8 resolvido](docs/33-AUDITORIA-DE-AUDIO.md#escuta-em-jungle-hijinxs).
+
 ## 2026-12-17 — Revisão das medições de aterrissagem e bônus
 
-- A [conferência de DKC-BUG-8](docs/33-AUDITORIA-DE-AUDIO.md#conferência-da-revisão-9a68573) reproduziu os estados finais dos dois percursos. Nas gravações, o início do efeito de aterrissagem adiantou cerca de 51 ms no áudio gerado e de 32 a 42 ms na captura do Windows. A escuta no equipamento do jogador segue pendente.
+- A [conferência de DKC-BUG-8](docs/33-AUDITORIA-DE-AUDIO.md#conferência-da-revisão-9a68573) reproduziu os estados finais dos dois percursos. Nas gravações, o início do efeito de aterrissagem adiantou cerca de 51 ms no áudio gerado e de 32 a 42 ms na captura do Windows. A escuta posterior está registrada acima.
 
 ## 2026-12-17 — Diagnóstico independente e correção da sincronia sonora dos saltos (DKC-BUG-8)
 

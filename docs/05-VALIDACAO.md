@@ -187,11 +187,12 @@ Em 2026-12-14, Ryan aprovou o destaque nos três modos e o letreiro **APRESENTA*
 
 Ryan aprovou a [escuta da Candy e da volta ao mapa](33-AUDITORIA-DE-AUDIO.md#escuta-da-candy) em 17/12/2026 (V17, DKC-BUG-7).
 
+Ryan aprovou a [escuta dos saltos e do primeiro bônus](33-AUDITORIA-DE-AUDIO.md#escuta-em-jungle-hijinxs) de Jungle Hijinxs em 17/12/2026, incluindo a entrada e a saída da sala. DKC-BUG-8 resolvido no piloto PT-BR `7c96ee86…`.
+
 ### Pendências que exigem verificação humana ou ambiente limpo
 
 - **V19 (ambiente limpo):** executar o roteiro abaixo em um computador Windows sem ferramentas de desenvolvimento instaladas.
 - **V12 (equipamento físico):** testar ações, perda de foco e reconexão com controle físico XInput.
-- **DKC-BUG-8** — Ouvir os saltos e o primeiro bônus de Jungle Hijinxs no equipamento do jogador. A [investigação independente com `bsnes-mercury` e `Snes9x`](33-AUDITORIA-DE-AUDIO.md#investigação-independente-e-correção-do-buffer-síncrono) identificou o SFX `$64` (aterrissagem) e corrigiu ~50,7 ms de atraso estacionário no buffer síncrono (`cmake/Rev1Audio.cmake`), alinhando o PCM aos mesmos quadros do SNES original e mantendo o primeiro bônus contínuo com e sem carga concorrente.
 
 
 Na V16, o título **SALVAR COM A CANDY** passou na revisão em tela. O teste confirmou que a alteração visual ficou na faixa do título, que a volta ao mapa e os saves coincidiram e que a reabertura a frio funcionou. A diferença digital de áudio da V17 após confirmar o slot ficou igual à medida no piloto anterior. [Teste e limites](15-PT-BR.md#título-integrado-no-piloto)
