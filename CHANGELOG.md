@@ -2,6 +2,11 @@
 
 As datas deste histórico usam o fuso America/Sao_Paulo. As entradas mais recentes ficam no início. Este log registra o nosso projeto; as versões do DKC1Recomp são identificadas como versões de terceiros.
 
+## 2026-12-18 — Pacote portátil PT-BR para teste em outro PC
+
+- O [empacotador](scripts/package_ptbr.py) separa a cópia local do ZIP de teste. O ZIP contém apenas o executável aprovado e o guia de uso. Cada jogador utiliza sua própria ROM USA Rev 1.
+- Testados o áudio ativo na abertura, a localização automática da ROM, a preferência de imagem e a leitura do save da Candy. O [ensaio local](docs/05-VALIDACAO.md#pacote-portátil-de-18122026) passou. V19 aguarda o teste em outro computador.
+
 ## 2026-12-17 — Áudio aprovado em Jungle Hijinxs
 
 - Ryan confirmou que os saltos e a entrada e saída do primeiro bônus soaram bem no piloto PT-BR de `9a68573`. [DKC-BUG-8 resolvido](docs/33-AUDITORIA-DE-AUDIO.md#escuta-em-jungle-hijinxs).

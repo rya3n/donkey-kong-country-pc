@@ -38,6 +38,21 @@ Para usar uma pasta portátil, coloque o executável compilado e sua ROM local U
 
 O host identifica a árvore de trabalho pelo diretório `build` e pela presença de `config/roms/usa-rev1.json` na raiz. Fora dessa estrutura, usa a pasta do executável para os dados. A busca usa os caminhos do executável, e o seletor de arquivo é a alternativa quando a ROM compatível não está nos locais automáticos. [Validação da abertura direta](05-VALIDACAO.md#abertura-direta-no-windows-v18)
 
+### Preparar uma cópia portátil PT-BR
+
+Após conferir a compilação local e seu SHA-256, execute na raiz do projeto o comando abaixo. O hash do exemplo identifica o piloto aprovado em 17/12/2026. Para outra compilação, use o hash validado para ela.
+
+```powershell
+python scripts/package_ptbr.py --expected-exe 7c96ee86bccddd0ecfc5544f9f6116af3d42fea7cd491da980429517a2e14820
+```
+
+O script valida o executável e a ROM local antes de criar `artifacts/Windows-PT-BR-7c96ee86/`. Ele recusa uma pasta de destino existente para preservar os dados de quem já jogou.
+
+- **Neste PC** — Abra `Jogar/Donkey Kong Country.exe`. A pasta contém a ROM privada e começa com um perfil novo. O progresso da pasta de desenvolvimento permanece separado.
+- **Teste em outro PC** — Extraia o ZIP de teste em uma pasta gravável. Siga o `LEIA-ME.txt` e coloque sua própria ROM com o nome indicado ao lado do executável. Mantenha a pasta `data` ao mover o jogo.
+
+As duas saídas ficam fora do repositório público. [Verificações do pacote](05-VALIDACAO.md#pacote-portátil-de-18122026)
+
 ## Controle XInput
 
 O host Windows reconhece um controle XInput para o primeiro jogador ao abrir o jogo ou ao conectá-lo com o aplicativo em foco. O teclado continua disponível. A leitura usa a biblioteca XInput 9.1.0 do Windows. [Versões do XInput](https://learn.microsoft.com/en-us/windows/win32/xinput/xinput-versions)

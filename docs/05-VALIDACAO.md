@@ -256,6 +256,20 @@ No PowerShell de desenvolvedor x64, use o script na raiz do projeto. Passe `-Exp
 
 O script foi testado em PowerShell 7. Rejeitou um executável de console, um arquivo truncado e uma divergência de hash. Relatórios locais em `evidence/2026-11-23/v19-pacote/`.
 
+### Pacote portátil de 18/12/2026
+
+**Aprovado no computador de desenvolvimento. V19 aguarda outro PC.** O [empacotador](11-TESTE-INTERATIVO.md#preparar-uma-cópia-portátil-pt-br) usou o executável de `9a68573` com o áudio aprovado em `41c1384` e o conjunto de traduções `1fbb3b2f…`. O pacote anterior `747738c7…` continua como registro histórico.
+
+| Artefato local | SHA-256 |
+| --- | --- |
+| Donkey Kong Country.exe | `7c96ee86bccddd0ecfc5544f9f6116af3d42fea7cd491da980429517a2e14820` |
+| DKC-PT-BR-teste-7c96ee86.zip | `20a8d856805e86c9aa0da8a45a422a90d6a91bf1443181f4c397a187f5cf953c` |
+
+- A inspeção identificou um aplicativo gráfico x64, sem DLLs auxiliares na pasta, importações diretas do redistribuível do Visual C++ ou dependências pendentes no host.
+- O ZIP extraído continha apenas o executável e o guia. Após adicionar a ROM local Rev 1, duas sessões automatizadas sem argumentos abriram com diretório de trabalho externo e `PATH` restrito ao Windows. A ROM foi encontrada ao lado do executável. O áudio abriu nas duas sessões, que encerraram normalmente com 179 e 151 quadros. A escolha de 4:3 por F6 persistiu.
+- O teste de gravação da Candy em perfil isolado e a reabertura em processos novos produziram a mesma SRAM no disco, no aplicativo e na versão sem janela. Antes da segunda sessão portátil, inserimos o save de teste no perfil novo. O aplicativo o carregou e manteve o arquivo e o backup idênticos, com 2.048 bytes cada. O teste em outro PC ainda deve percorrer o salvamento pelo menu.
+- Passaram os 92 testes Python, incluindo conteúdo do ZIP, rejeição de arquivos divergentes e preservação da pasta existente. Evidências privadas em `evidence/2026-12-18/v19-7c96ee86/`.
+
 ### Ensaio do pacote em Windows sem ferramentas de desenvolvimento
 
 1. Registrar versão, build e arquitetura do Windows. Conferir o SHA-256 do executável entregue com `Get-FileHash -LiteralPath 'CAMINHO_DO_EXECUTAVEL' -Algorithm SHA256` e comparar com o relatório da compilação escolhida para o pacote.
