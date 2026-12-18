@@ -23,7 +23,7 @@ Um estado inicial pode ser boot limpo ou um snapshot identificado por hash. Não
 | V09 | Áudio e apresentação | Trecho identificado sem cortes persistentes ou defeitos visíveis | Aprovada para Reptile Rumble em movimento e para a transição Cranky → Reptile Rumble no candidato `2c81bb4`. A interrupção antiga ficou restrita ao ensaio original e o DKC-BUG-5 segue em investigação. [Áudio em janela](32-CAMPANHA-PT-BR-AUDIO-E-PROGRESSO.md#áudio-em-janela-na-caverna) |
 | V10 | Salvamento do jogo | Salvar com Candy, encerrar normalmente e recuperar em novo processo | Validado em Kongo Jungle e Gorilla Glacier, com reabertura em headless e Win32. Em Monkey Mines, o piloto sem janela reabriu na Candy e entrou na arena de Master Necky. [Teste](32-CAMPANHA-PT-BR-AUDIO-E-PROGRESSO.md#visitas-de-serviço-em-monkey-mines) |
 | V11 | Save state, se incluído no marco | Comparar continuação após load com execução contínua | Não implementado; não faz parte da entrega de SRAM |
-| V12 | Controle físico | Ações e reconexão no dispositivo disponível | XInput implementado. Mapeamento, zona morta, remoção e reconexão simuladas aprovados. Ensaio físico pendente. [Resultados e procedimento](#controle-xinput-v12) |
+| V12 | Controle físico | Ações e reconexão | [DualShock 4 Bluetooth aprovado na beta 2](#beta-2-para-windows). [XInput](#controle-xinput-v12) aprovado em simulação e pendente com hardware Xbox. |
 | V13 | Repetição determinística | Três replays com mesma entrada e hashes dos estados comparados iguais | Aprovada na rota principal do piloto sem janela. Três replays de 254.444 quadros e três reaberturas de 4.801 quadros coincidiram. [Relatório](32-CAMPANHA-PT-BR-AUDIO-E-PROGRESSO.md#repetição-determinística-da-rota-principal) |
 
 Salvar com Candy e usar save state são funcionalidades diferentes e exigem testes distintos. Um quicksave bem-sucedido não comprova persistência do progresso do cartucho.
@@ -36,6 +36,16 @@ Em 2026-11-22, as configurações Release da Rev 1 base e do piloto PT-BR passar
 - `rev1_python` executou os 59 testes do port em cada configuração, incluindo os sete testes de persistência com o auxiliar do próprio build.
 
 O comando direto `python -m unittest discover -s tests` também passou com 59 testes. A configuração sem Python registrou apenas `rev1_present` e exibiu o aviso esperado. Com `BUILD_TESTING=OFF`, nenhum teste foi registrado. Logs locais em `evidence/2026-11-22/ctest-win32/`. [Comandos de reprodução](04-AMBIENTE-E-REPRODUCAO.md#testes-do-port-usa-rev-1-no-windows)
+
+## Beta 2 para Windows
+
+Em 18/12/2026, o executável PT-BR x64 de 699.904 bytes foi validado localmente. SHA-256 `1de13a168d9dcb6c622b8403894d22fc40bcbb5c19c270dfca1c72b8a96590a5`.
+
+- Ryan confirmou em Reptile Rumble o direcional, o analógico, os botões e a reconexão do DualShock 4 Bluetooth sem o auxiliar usado no primeiro ensaio. A simulação cobriu os relatórios básico e Bluetooth, diagonais, desconexão, expiração e retorno ao neutro.
+- Cinco grupos de testes passaram na base e no PT-BR. A suíte Python final passou em 92 testes. As 298 regiões da tradução reconstruídas coincidiram com os hashes anteriores.
+- O salvamento da Candy e a reabertura em perfis isolados coincidiram em imagem, memória e SRAM entre janela e execução sem interface. O backup correspondeu ao save.
+- O ZIP extraído iniciou sem argumentos com a ROM própria na mesma pasta, áudio e saves ativos. Foram 478 quadros com alvo de 60,0988 Hz e saída normal. A inspeção das dependências locais não encontrou DLL ausente.
+- V19 aguarda o teste no outro PC com Windows sem ferramentas de desenvolvimento. O controle Xbox físico continua pendente. Evidências locais em `evidence/2026-12-18/dualshock-release/`.
 
 ## Controle XInput (V12)
 
@@ -51,7 +61,7 @@ O piloto PT-BR `7c96ee86…` abriu em Reptile Rumble com `--caverna` e sem usar 
 
 Uma adaptação local de teste com SDL 2.32.10 via pygame leu o DualShock 4 e enviou comandos de teclado apenas à janela do piloto em foco. O registro mostrou direcional, analógico esquerdo, pulo, corrida e retomada após alternar a janela. Ryan confirmou o funcionamento dos comandos solicitados, incluindo pausa. O registro marcou a perda de foco às 16h46min12s, a desconexão às 16h46min17s e a reconexão às 16h46min47s. Ryan confirmou que o personagem parou e voltou a responder. Como a janela já estava sem foco na desconexão, o teste não isolou o efeito de desligar o controle durante o movimento.
 
-A adaptação termina ao fechar a janela. O executável e o ZIP continuam sem suporte direto ao DualShock 4. A validação de XInput com hardware compatível segue pendente. Evidências privadas em `evidence/2026-12-18/v12-ps4-1643/`.
+A adaptação termina ao fechar a janela. O executável e o ZIP daquele ensaio ainda dependiam do auxiliar para o DualShock 4. A validação de XInput com hardware compatível segue pendente. Evidências privadas em `evidence/2026-12-18/v12-ps4-1643/`.
 
 ## Suíte pública do upstream
 

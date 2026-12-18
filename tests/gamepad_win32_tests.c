@@ -1,5 +1,6 @@
 #define WIN32_LEAN_AND_MEAN
 #include "gamepad_win32.h"
+#include "dualshock_win32.h"
 #include <stdio.h>
 #include <stdlib.h>
 
@@ -23,7 +24,46 @@ static DWORD WINAPI ReadGamepad(DWORD index, XINPUT_STATE *state) {
     return ERROR_SUCCESS;
 }
 
+static void TestDualShock(void) {
+    Rev1DualShock pad = {0};
+    HANDLE first = (HANDLE)&pad, other = (HANDLE)&reads;
+    BYTE basic[] = {1, 128, 128, 128, 128, 0x28, 0};
+    Rev1Ds4Report(&pad, first, basic, sizeof basic, 1);
+    CHECK(!Rev1Ds4Poll(&pad, 1)); /* held on connection */
+    basic[5] = 8;
+    Rev1Ds4Report(&pad, first, basic, sizeof basic, 2);
+    CHECK(pad.armed);
+    const struct { BYTE face, extra; uint32_t expected; } examples[] = {
+        {0x28, 0, 1}, {0x18, 0, 2}, {8, 16, 4}, {8, 32, 8},
+        {0x48, 0, 0x100}, {0x88, 0, 0x200}, {8, 1, 0x400}, {8, 2, 0x800},
+        {1, 0, 0x90}, {3, 0, 0xa0}, {5, 0, 0x60}, {7, 0, 0x50}
+    };
+    for (size_t i = 0; i < sizeof examples / sizeof *examples; ++i) {
+        basic[5] = examples[i].face;
+        basic[6] = examples[i].extra;
+        Rev1Ds4Report(&pad, first, basic, sizeof basic, 3 + i);
+        CHECK(Rev1Ds4Poll(&pad, 3 + i) == examples[i].expected);
+    }
+    BYTE bt[] = {0x11, 0, 0, 255, 255, 128, 128, 0x38, 0};
+    Rev1Ds4Report(&pad, first, bt, sizeof bt - 1, 20);
+    Rev1Ds4Report(&pad, other, bt, sizeof bt, 21);
+    Rev1Ds4Remove(&pad, other);
+    CHECK(Rev1Ds4Poll(&pad, 21) == 0x50);
+    Rev1Ds4Report(&pad, first, bt, sizeof bt, 22);
+    CHECK(Rev1Ds4Poll(&pad, 22) == 0xa3);
+    Rev1Ds4Remove(&pad, first);
+    CHECK(!Rev1Ds4Poll(&pad, 23));
+    Rev1Ds4Report(&pad, other, bt, sizeof bt, 24);
+    CHECK(!Rev1Ds4Poll(&pad, 24));
+    basic[5] = 8;
+    Rev1Ds4Report(&pad, other, basic, sizeof basic, 25);
+    Rev1Ds4Report(&pad, other, bt, sizeof bt, 26);
+    CHECK(Rev1Ds4Poll(&pad, 26) == 0xa3);
+    CHECK(!Rev1Ds4Poll(&pad, 527) && !pad.armed);
+}
+
 int main(void) {
+    TestDualShock();
     Rev1Gamepad gamepad = {0};
     CHECK(Rev1GamepadPoll(&gamepad, 0, ReadGamepad) == 0);
     CHECK(reads == 4);

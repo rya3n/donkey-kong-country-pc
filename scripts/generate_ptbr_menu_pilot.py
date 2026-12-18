@@ -817,15 +817,24 @@ def main() -> int:
               f'#define PTBR_FUNKY_MESSAGE_COUNT {funky_summary["messages"]}',
               f'#define PTBR_CRANKY_MESSAGE_COUNT {cranky_summary["messages"]+tips_summary["messages"]}',
               f'#define PTBR_CRANKY_TIP_COUNT {tips_summary["messages"]}',
-              "typedef struct PtbrMenuPatch { unsigned offset, size; const unsigned char *bytes; const char *before; } PtbrMenuPatch;"]
+              "typedef struct PtbrMenuPatch { unsigned offset, size; const unsigned char *mask, *edits; const char *before; } PtbrMenuPatch;"]
     for i, (offset,data) in enumerate(changes):
-        header.append(f"static const unsigned char s_ptbr_data_{i}[] = {{")
-        header.extend(",".join(f"0x{x:02x}" for x in data[j:j+24])+"," for j in range(0,len(data),24))
-        header.append("};")
+        # Preserve unchanged bytes exclusively in the player's ROM.
+        mask = bytearray((len(data) + 7) // 8)
+        edits = bytearray()
+        for index, byte in enumerate(data):
+            if byte != rom[offset + index]:
+                mask[index // 8] |= 1 << (index % 8)
+                edits.append(byte)
+        for label, values in (("mask", mask), ("edits", edits or bytes(1))):
+            header.append(f"static const unsigned char s_ptbr_{label}_{i}[] = {{")
+            header.extend(",".join(f"0x{x:02x}" for x in values[j:j+24]) + ","
+                          for j in range(0, len(values), 24))
+            header.append("};")
     header.append("static const PtbrMenuPatch s_ptbr_patches[] = {")
     for i,(offset,data) in enumerate(changes):
         before=hashlib.sha256(rom[offset:offset+len(data)]).hexdigest()
-        header.append(f'{{{offset},{len(data)},s_ptbr_data_{i},"{before}"}},')
+        header.append(f'{{{offset},{len(data)},s_ptbr_mask_{i},s_ptbr_edits_{i},"{before}"}},')
     header.append("};\n")
     header_path=out/"ptbr_menu_data.h"
     header_text="\n".join(header)

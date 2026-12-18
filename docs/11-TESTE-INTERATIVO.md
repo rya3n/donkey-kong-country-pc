@@ -40,18 +40,24 @@ O host identifica a árvore de trabalho pelo diretório `build` e pela presença
 
 ### Preparar uma cópia portátil PT-BR
 
-Após conferir a compilação local e seu SHA-256, execute na raiz do projeto o comando abaixo. O hash do exemplo identifica o piloto aprovado em 17/12/2026. Para outra compilação, use o hash validado para ela.
+Após conferir a compilação local e seu SHA-256, execute na raiz do projeto o comando abaixo. O hash do exemplo identifica a beta 2 de 18/12/2026. Para outra compilação, use o hash validado para ela.
 
 ```powershell
-python scripts/package_ptbr.py --expected-exe 7c96ee86bccddd0ecfc5544f9f6116af3d42fea7cd491da980429517a2e14820
+python scripts/package_ptbr.py --expected-exe 1de13a168d9dcb6c622b8403894d22fc40bcbb5c19c270dfca1c72b8a96590a5
 ```
 
-O script valida o executável e a ROM local antes de criar `artifacts/Windows-PT-BR-7c96ee86/`. Ele recusa uma pasta de destino existente para preservar os dados de quem já jogou.
+O script valida o executável e a ROM local antes de criar `artifacts/Windows-PT-BR-1de13a16/`. Ele recusa uma pasta de destino existente para preservar os dados de quem já jogou.
 
 - **Neste PC** — Abra `Jogar/Donkey Kong Country.exe`. A pasta contém a ROM privada e começa com um perfil novo. O progresso da pasta de desenvolvimento permanece separado.
 - **Teste em outro PC** — Extraia o ZIP de teste em uma pasta gravável. Siga o `LEIA-ME.txt` e coloque sua própria ROM com o nome indicado ao lado do executável. Mantenha a pasta `data` ao mover o jogo.
 
-As duas saídas ficam fora do repositório público. [Verificações do pacote](05-VALIDACAO.md#pacote-portátil-de-18122026)
+A pasta privada `Jogar` fica no computador local. A [beta 2](https://github.com/rya3n/donkey-kong-country-pc/releases/tag/v0.1.0-beta.2) distribui o executável avulso e o ZIP com o mesmo executável, guia e licenças. [Verificações da beta 2](05-VALIDACAO.md#beta-2-para-windows)
+
+## DualShock 4
+
+O jogador 1 pode usar o DualShock 4 sem programa auxiliar. Com a janela em foco, solte os comandos após conectar ou religar. Use o direcional ou analógico esquerdo para andar, ✕ para pular, □ para correr ou rolar, ○ para trocar e Options para pausar. Se houver um controle XInput conectado, ele tem prioridade.
+
+O Windows entrega os comandos via Raw Input. O programa reconhece os modelos Sony 054C:05C4 e 054C:09CC. Ao perder foco ou receber aviso de remoção, limpa os comandos. Uma pausa superior a 500 ms nos relatórios também libera os comandos. O ensaio físico foi por Bluetooth com o modelo 09CC.
 
 ## Controle XInput
 

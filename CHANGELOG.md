@@ -2,6 +2,12 @@
 
 As datas deste histórico usam o fuso America/Sao_Paulo. As entradas mais recentes ficam no início. Este log registra o nosso projeto; as versões do DKC1Recomp são identificadas como versões de terceiros.
 
+## 2026-12-18 — [v0.1.0-beta.2](https://github.com/rya3n/donkey-kong-country-pc/releases/tag/v0.1.0-beta.2) · Windows x64
+
+- Executável portátil em PT-BR e ZIP com guia e licenças. Cada jogador fornece a ROM USA Rev 1.
+- Suporte direto ao DualShock 4. Ryan confirmou os comandos e a reconexão por Bluetooth na caverna.
+- A tradução aplica apenas os bytes alterados. [Testes da beta](docs/05-VALIDACAO.md#beta-2-para-windows) incluíram as 298 regiões, abertura do ZIP e reabertura do save da Candy. Xbox físico e outro PC seguem pendentes.
+
 ## 2026-12-18 — Teste de controle de PS4 por Bluetooth
 
 - Ryan confirmou os comandos em Reptile Rumble com um DualShock 4 e uma adaptação temporária para a janela de teste. O [teste físico de XInput](docs/05-VALIDACAO.md#controle-xinput-v12) continua pendente. O pacote portátil permanece inalterado.

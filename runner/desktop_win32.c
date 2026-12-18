@@ -17,7 +17,9 @@
 #include "gdi_present.h"
 #include "window_mode.h"
 #include "gamepad_win32.h"
+#include "dualshock_win32.h"
 #include "frame_clock.h"
+#include "rev1_notices.h"
 
 enum { AUDIO_SLOTS = 8, AUDIO_START_BLOCKS = 5, AUDIO_FADE_FRAMES = 160, PATH_CAP = 32768 };
 static const wchar_t *s_title = L"Donkey Kong Country - Rev 1 experimental";
@@ -32,6 +34,7 @@ static HWND s_window;
 static int s_running = 1, s_active, s_ready;
 static uint32_t s_keys;
 static Rev1Gamepad s_gamepad;
+static Rev1DualShock s_ds4;
 static HWAVEOUT s_device;
 static HANDLE s_audio_event;
 static int s_audio_fade_remaining;
@@ -209,6 +212,13 @@ static void Paint(HWND window, HDC dc) {
 
 static LRESULT CALLBACK WindowProc(HWND window, UINT message, WPARAM wp, LPARAM lp) {
     switch (message) {
+    case WM_INPUT:
+        if (s_ready && s_active && GET_RAWINPUT_CODE_WPARAM(wp) == RIM_INPUT)
+            Rev1Ds4Input(&s_ds4, (HRAWINPUT)lp);
+        return DefWindowProcW(window, message, wp, lp);
+    case WM_INPUT_DEVICE_CHANGE:
+        if (wp == GIDC_REMOVAL) Rev1Ds4Remove(&s_ds4, (HANDLE)lp);
+        return 0;
     case WM_PAINT: {
         PAINTSTRUCT ps;
         HDC dc = BeginPaint(window, &ps);
@@ -236,6 +246,7 @@ static LRESULT CALLBACK WindowProc(HWND window, UINT message, WPARAM wp, LPARAM 
     case WM_KEYUP: s_keys &= ~KeyMask(wp); return 0;
     case WM_KILLFOCUS:
         s_keys = 0;
+        s_ds4 = (Rev1DualShock){0};
         s_gamepad.require_neutral = true;
         s_active = 0;
         ResetAudioPlayback();
@@ -439,6 +450,11 @@ static int PrepareJungle(void) {
 
 int WINAPI wWinMain(HINSTANCE instance, HINSTANCE previous, PWSTR command_line, int show) {
     (void)previous;
+    if (wcscmp(command_line, L"--licenses") == 0) {
+        DWORD written = 0;
+        return WriteFile(GetStdHandle(STD_OUTPUT_HANDLE), rev1_notices, sizeof rev1_notices,
+                         &written, NULL) && written == sizeof rev1_notices ? 0 : 1;
+    }
     s_start_cave = wcscmp(command_line, L"--caverna") == 0;
     s_start_candy = wcscmp(command_line, L"--candy") == 0;
     SetProcessDPIAware();
@@ -466,6 +482,8 @@ int WINAPI wWinMain(HINSTANCE instance, HINSTANCE previous, PWSTR command_line, 
         CW_USEDEFAULT, CW_USEDEFAULT, size.right - size.left, size.bottom - size.top,
         NULL, NULL, instance, NULL);
     if (!s_window) return 2;
+    if (!s_bench_frames && !Rev1Ds4Register(s_window))
+        fprintf(stderr, "ds4_registration_failed=%lu\n", GetLastError());
     ShowWindow(s_window, show);
     UpdateWindow(s_window);
     if (!LoadRom()) { DestroyWindow(s_window); return 2; }
@@ -520,6 +538,7 @@ int WINAPI wWinMain(HINSTANCE instance, HINSTANCE previous, PWSTR command_line, 
         QueryPerformanceCounter(&now);
         if (s_save_paused || (!s_bench_frames && (!s_active || IsIconic(s_window)))) {
             s_gamepad.require_neutral = true;
+            s_ds4 = (Rev1DualShock){0};
             Rev1FrameReset(&clock, (double)now.QuadPart);
             previous_present = 0;
             previous_finish = clock.deadline;
@@ -541,8 +560,12 @@ int WINAPI wWinMain(HINSTANCE instance, HINSTANCE previous, PWSTR command_line, 
         QueryPerformanceCounter(&work_begin);
         int16_t *pcm = s_device ? s_audio[slot].pcm : discarded_audio;
         uint32_t input = 0;
-        if (!s_bench_frames)
-            input = s_keys | Rev1GamepadPoll(&s_gamepad, GetTickCount64(), XInputGetState);
+        if (!s_bench_frames) {
+            ULONGLONG tick = GetTickCount64();
+            input = s_keys | Rev1GamepadPoll(&s_gamepad, tick, XInputGetState);
+            if (!s_gamepad.connected) input |= Rev1Ds4Poll(&s_ds4, tick);
+            else s_ds4 = (Rev1DualShock){0};
+        }
         if (!Rev1Step(input, pcm, &samples)) {
             s_core_failed = 1;
             CloseAudio();

@@ -53,9 +53,10 @@ add_executable(dkc_rev1_headless ${REV1_SOURCES})
 target_compile_definitions(dkc_rev1_headless PRIVATE SNESRECOMP_TIER2_TEST=1)
 if(WIN32)
     add_executable(dkc_rev1_desktop WIN32 ${REV1_SOURCES}
-        runner/desktop_win32.c runner/gamepad_win32.c runner/gdi_present.c
+        runner/desktop_win32.c runner/gamepad_win32.c runner/dualshock_win32.c runner/gdi_present.c
         runner/window_mode.c upstream/runner/desktop_input.c)
     target_compile_definitions(dkc_rev1_desktop PRIVATE DKC_REV1_DESKTOP=1 UNICODE _UNICODE)
+    include(cmake/ThirdPartyNotices.cmake)
     target_link_libraries(dkc_rev1_desktop PRIVATE gdi32 winmm comdlg32 pathcch xinput9_1_0)
     set_target_properties(dkc_rev1_desktop PROPERTIES OUTPUT_NAME "DKC-Rev1-Teste")
     add_executable(rev1_saves_io_tests tests/saves_io_fixture.c
@@ -84,7 +85,7 @@ if(BUILD_TESTING AND WIN32)
     target_compile_definitions(rev1_dsp_tests PRIVATE SNESRECOMP_TRACE=0)
     add_test(NAME rev1_dsp_key_on COMMAND rev1_dsp_tests)
     add_executable(rev1_gamepad_tests tests/gamepad_win32_tests.c
-        runner/gamepad_win32.c upstream/runner/desktop_input.c)
+        runner/gamepad_win32.c runner/dualshock_win32.c upstream/runner/desktop_input.c)
     target_include_directories(rev1_gamepad_tests PRIVATE runner upstream/runner)
     add_test(NAME rev1_gamepad COMMAND rev1_gamepad_tests)
     add_test(NAME rev1_present COMMAND rev1_present_tests)

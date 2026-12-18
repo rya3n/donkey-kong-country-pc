@@ -27,13 +27,24 @@
 
 Projeto pessoal de estudo, integração e desenvolvimento de uma versão nativa de Donkey Kong Country para Windows, partindo do trabalho público do DKC1Recomp.
 
-**[v0.1.0-beta.1 · Primeira prévia pública](https://github.com/rya3n/donkey-kong-country-pc/releases/tag/v0.1.0-beta.1)** — O port para Windows x64 já permite jogar em PT-BR e retomar o progresso. A beta distribui o código-fonte e exige compilação local. O pacote portátil e a revisão final da tradução seguem em teste.
+**[Baixar o executável para Windows x64](https://github.com/rya3n/donkey-kong-country-pc/releases/download/v0.1.0-beta.2/DKC-PT-BR-Windows-x64.exe)** · [ZIP com guia e licenças](https://github.com/rya3n/donkey-kong-country-pc/releases/download/v0.1.0-beta.2/DKC-PT-BR-Windows-x64.zip) · [Notas da v0.1.0-beta.2](https://github.com/rya3n/donkey-kong-country-pc/releases/tag/v0.1.0-beta.2)
+
+A beta em PT-BR exige uma cópia própria da ROM USA Rev 1. O executável é portátil e inclui suporte a teclado, XInput e DualShock 4.
 
 <a name="como-jogar"></a>
 
 ## 🎮 Como jogar
 
-Para a beta em português, use Windows x64, Git, Python 3.11 ou superior e Visual Studio 2022 ou Build Tools com MSVC x64, SDK do Windows, CMake e Ninja. O download não inclui ROM nem executável.
+1. Baixe o executável ou extraia o ZIP em uma pasta onde você possa gravar arquivos.
+2. Coloque sua ROM **USA v1.1 (Rev 1)** sem cabeçalho nessa pasta com o nome `Donkey Kong Country (USA) (Rev 1).sfc`. Se preferir outro nome, escolha o arquivo quando o jogo abrir.
+3. Dê dois cliques no executável. Ao atualizar, mantenha a pasta `data` junto dele para preservar seu progresso.
+
+No DualShock 4, use o direcional ou analógico esquerdo para mover, ✕ para pular, □ para correr, ○ para trocar e Options para pausar. Solte os comandos ao reconectar. Um controle XInput conectado tem prioridade.
+
+<details>
+<summary>Compilar a partir do código-fonte</summary>
+
+Use Windows x64, Git, Python 3.11 ou superior e Visual Studio 2022 ou Build Tools com MSVC x64, SDK do Windows, CMake e Ninja.
 
 1. Extraia o código em uma pasta gravável. Coloque sua cópia da **USA v1.1 (Rev 1)** sem cabeçalho adicional na raiz do projeto, com o nome `Donkey Kong Country (USA) (Rev 1).sfc`. Confira a [identificação da ROM](docs/10-USA-REV1-BRINGUP.md#entrada-e-procedência).
 2. Abra o PowerShell nessa pasta. Execute uma linha por vez e resolva eventuais erros antes de avançar. O primeiro comando baixa a base do projeto e só é necessário se a pasta `upstream` ainda não existir.
@@ -48,6 +59,8 @@ python scripts/generate_rev1.py --rom '.\Donkey Kong Country (USA) (Rev 1).sfc'
 3. Abra **[Testar DKC - PT-BR.cmd](Testar%20DKC%20-%20PT-BR.cmd)**. Escolha um arquivo no menu e salve na Candy. Para continuar, reabra pelo mesmo atalho e selecione o mesmo arquivo.
 
 Para compilar a versão base, siga o [roteiro da Rev 1](docs/10-USA-REV1-BRINGUP.md#reprodução-atual) e abra [Jogar DKC.cmd](Jogar%20DKC.cmd).
+
+</details>
 
 | Comando | Teclas |
 | :--- | :--- |

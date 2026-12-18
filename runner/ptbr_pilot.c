@@ -16,7 +16,11 @@ int Rev1ApplyPtbrMenuPilot(uint8_t *rom, size_t size) {
     }
     for (size_t i = 0; i < sizeof s_ptbr_patches / sizeof s_ptbr_patches[0]; i++) {
         const PtbrMenuPatch *patch = &s_ptbr_patches[i];
-        memcpy(rom + patch->offset, patch->bytes, patch->size);
+        const uint8_t *next = patch->edits;
+        for (unsigned j = 0; j < patch->size; ++j) {
+            if (patch->mask[j / 8] & (1u << (j % 8)))
+                rom[patch->offset + j] = *next++;
+        }
     }
     fprintf(stderr, "ptbr_menu_pilot=1 data_regions=%zu source_rom_unchanged=1\n",
             sizeof s_ptbr_patches / sizeof s_ptbr_patches[0]);

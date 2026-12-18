@@ -39,6 +39,12 @@ A nova configuração começa pelos vetores da ROM Rev 1. Nenhum trecho do disas
 5. Fazer o README descrever o estado real: documentação, build ou versão testada.
 6. Abrir o repositório publicado e verificar arquivos e visibilidade.
 
+## Beta 2 para Windows
+
+A [v0.1.0-beta.2](https://github.com/rya3n/donkey-kong-country-pc/releases/tag/v0.1.0-beta.2) disponibiliza o executável e um ZIP com o mesmo aplicativo, guia e avisos. A lista de arquivos do ZIP é explícita. A pasta privada com ROM e dados de usuário fica fora dos anexos. A tradução só grava em memória as diferenças sobre a ROM verificada.
+
+Os avisos de DKC1Recomp, snesrecomp e componentes de terceiros ficam incorporados ao executável por `cmake/ThirdPartyNotices.cmake`. Consulte `LICENCAS.txt` no ZIP ou use `DKC-PT-BR-Windows-x64.exe --licenses > LICENCAS.txt` pelo CMD. Uso não comercial. Os arquivos de código-fonte gerados localmente permanecem privados.
+
 ## Primeira prévia pública do código
 
 A [v0.1.0-beta.1](https://github.com/rya3n/donkey-kong-country-pc/releases/tag/v0.1.0-beta.1) registra o port para Windows x64 com o piloto PT-BR. Os arquivos ZIP e tar.gz do GitHub contêm o repositório versionado. A compilação local requer as revisões indicadas em `config/upstream.lock.json` e uma cópia própria da ROM USA Rev 1. A distribuição do executável continua fora desta prévia.

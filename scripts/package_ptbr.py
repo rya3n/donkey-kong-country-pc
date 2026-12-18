@@ -11,19 +11,23 @@ GAME = "Donkey Kong Country.exe"
 ROM = "Donkey Kong Country (USA) (Rev 1).sfc"
 FOLDER = "Donkey Kong Country - PT-BR"
 GUIDE = "LEIA-ME.txt"
+NOTICES = "LICENCAS.txt"
 
 
 def digest(data):
     return hashlib.sha256(data).hexdigest()
 
 
-def stage(parent, executable, rom, *, expected_exe, expected_rom):
+def stage(parent, executable, rom, *, expected_exe, expected_rom, notices):
     """Only package exact, reviewed inputs. Never collect files from a profile."""
     sha = digest(executable)
     if sha != expected_exe.lower():
         raise ValueError("Unexpected executable SHA-256")
     if digest(rom) != expected_rom.lower():
         raise ValueError("Expected the headerless USA Rev 1 ROM")
+
+    if not notices.strip() or notices.rstrip() not in executable:
+        raise ValueError("Missing or mismatched embedded notices")
 
     output = parent / f"Windows-PT-BR-{sha[:8]}"
     output.mkdir(parents=True, exist_ok=False)
@@ -33,7 +37,7 @@ def stage(parent, executable, rom, *, expected_exe, expected_rom):
     (local / ROM).write_bytes(rom)
 
     guide = f"""DONKEY KONG COUNTRY   |   EDIÇÃO PT-BR   |   WINDOWS x64
-Teste do pacote portátil   •   {sha[:8]}
+Pacote portátil   •   {sha[:8]}
 
 COMO ABRIR
 
@@ -54,6 +58,13 @@ Z       Pular                  X       Correr ou rolar
 C       Trocar personagem      F6      Alternar entre preencher e 4:3
 F11     Tela cheia             Esc     Sair
 
+DualShock 4    Direcional ou analógico esquerdo para mover
+               ✕ para pular, □ para correr, ○ para trocar, Options para pausar
+Solte os comandos ao conectar ou voltar para a janela. Se houver
+um controle XInput conectado, ele tem prioridade sobre o DualShock 4.
+
+Projeto independente de uso não comercial. Consulte LICENCAS.txt.
+
 TESTE EM OUTRO PC
 
 Use um Windows sem ferramentas de desenvolvimento e uma pasta nova.
@@ -70,8 +81,9 @@ SHA-256 do executável
 """
     # Never build a ZIP by walking the local directory. It contains private data.
     members = {f"{FOLDER}/{GAME}": executable,
+               f"{FOLDER}/{NOTICES}": notices,
                f"{FOLDER}/{GUIDE}": guide.replace("\n", "\r\n").encode("utf-8-sig")}
-    archive = output / f"DKC-PT-BR-teste-{sha[:8]}.zip"
+    archive = output / "DKC-PT-BR-Windows-x64.zip"
     with ZipFile(archive, "x") as package:
         for name, data in members.items():
             package.writestr(ZipInfo(name), data, compress_type=ZIP_DEFLATED)
@@ -90,4 +102,5 @@ if __name__ == "__main__":
     print(stage(ROOT / "artifacts",
                 (ROOT / "build/ptbr-pilot/DKC-Rev1-PTBR-Piloto.exe").read_bytes(),
                 (ROOT / ROM).read_bytes(), expected_exe=args.expected_exe,
-                expected_rom=profile["sha256"]))
+                expected_rom=profile["sha256"],
+                notices=(ROOT / "build/ptbr-pilot/LICENCAS.txt").read_bytes()))
