@@ -2,6 +2,10 @@
 
 As datas deste histórico usam o fuso America/Sao_Paulo. As entradas mais recentes ficam no início. Este log registra o nosso projeto; as versões do DKC1Recomp são identificadas como versões de terceiros.
 
+## 2026-12-18 — Teste de controle de PS4 por Bluetooth
+
+- Ryan confirmou os comandos em Reptile Rumble com um DualShock 4 e uma adaptação temporária para a janela de teste. O [teste físico de XInput](docs/05-VALIDACAO.md#controle-xinput-v12) continua pendente. O pacote portátil permanece inalterado.
+
 ## 2026-12-18 — Pacote portátil PT-BR para teste em outro PC
 
 - O [empacotador](scripts/package_ptbr.py) separa a cópia local do ZIP de teste. O ZIP contém apenas o executável aprovado e o guia de uso. Cada jogador utiliza sua própria ROM USA Rev 1.

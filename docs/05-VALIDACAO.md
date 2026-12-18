@@ -45,6 +45,14 @@ Todos os quatro slots consultados pela biblioteca do Windows retornaram `ERROR_D
 
 A V12 segue aguardando um controle físico XInput. Os logs locais estão em `evidence/2026-11-23/xinput/`. [Mapeamento e roteiro com controle físico](11-TESTE-INTERATIVO.md#controle-xinput)
 
+### DualShock 4 por Bluetooth em 18/12/2026
+
+O piloto PT-BR `7c96ee86…` abriu em Reptile Rumble com `--caverna` e sem usar os saves pessoais. O Windows reconheceu o controle como Wireless Controller. As consultas aos quatro slots XInput retornaram 1167. Ryan confirmou que o jogo não respondia diretamente ao controle.
+
+Uma adaptação local de teste com SDL 2.32.10 via pygame leu o DualShock 4 e enviou comandos de teclado apenas à janela do piloto em foco. O registro mostrou direcional, analógico esquerdo, pulo, corrida e retomada após alternar a janela. Ryan confirmou o funcionamento dos comandos solicitados, incluindo pausa. A desconexão e a reconexão por Bluetooth ainda precisam de confirmação.
+
+A adaptação termina ao fechar a janela. O executável e o ZIP continuam sem suporte direto ao DualShock 4. A validação de XInput com hardware compatível segue pendente. Evidências privadas em `evidence/2026-12-18/v12-ps4-1643/`.
+
 ## Suíte pública do upstream
 
 Em 2026-11-22, a P05 repetiu `python -B -m unittest discover -s tests -v` no DKC1Recomp v0.0.17. A revisão `559bab62596a97e91f389b39cdeb6cda981ab7c9` e os dois submódulos coincidiram com `config/upstream.lock.json`.
