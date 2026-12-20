@@ -1,5 +1,7 @@
 # Áudio e progresso na campanha PT-BR
 
+**Entrega concluída em 19/12/2026.** A [rota principal](#gang-plank-galleon-e-final-da-campanha) chegou ao retorno ao título. O áudio e a retomada do progresso foram aprovados. A confirmação de uso em outro PC e com os controles de PS4 e Xbox está no [aceite final](05-VALIDACAO.md#aceite-final). Os relatos seguintes mantêm a ordem histórica.
+
 Sessão de 2026-11-10 em Windows, com o piloto de 217 diálogos e a ROM USA Rev 1. A comparação de áudio repetiu os 15.354 quadros do [primeiro percurso](31-INICIO-CAMPANHA-PT-BR.md).
 
 Sessão continuada em 2026-11-11 em Windows, com o piloto de 217 diálogos e a ROM USA Rev 1. A fase Barrel Cannon Canyon foi concluída, Candy's Save Point foi visitado via navegação normal no mapa, e o teste de salvamento e persistência a frio foi validado com sucesso.

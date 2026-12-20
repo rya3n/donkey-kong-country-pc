@@ -3,13 +3,13 @@
 </p>
 
 <p align="center">
-  <img src="docs/assets/readme/traducao-pt-br.gif" width="800" alt="Piloto do Donkey Kong Country. Tradução PT-BR em andamento, em animação pixel art.">
+  <img src="docs/assets/readme/traduzido-pt-br.gif" width="800" alt="Donkey Kong Country traduzido para PT-BR, em animação pixel art.">
 </p>
 
 # Donkey Kong Country — Port para PC
 
 <p align="center">
-  <strong>Port nativo para Windows</strong> · <strong>Piloto em português do Brasil</strong> · <strong>USA v1.1 (Rev 1)</strong>
+  <strong>Port nativo para Windows</strong> · <strong>Traduzido para PT-BR</strong> · <strong>USA v1.1 (Rev 1)</strong>
 </p>
 
 <p align="center">
@@ -25,7 +25,9 @@
 
 ---
 
-Projeto pessoal de estudo, integração e desenvolvimento de uma versão nativa de Donkey Kong Country para Windows, partindo do trabalho público do DKC1Recomp.
+**Projeto concluído em 19/12/2026.** A campanha principal foi validada até os créditos e o retorno ao título. A tradução em português do Brasil, o áudio e o salvamento foram aprovados. O teste em outro computador e os testes com controles de PS4 e Xbox encerraram a validação. [Registro do aceite](docs/05-VALIDACAO.md#aceite-final).
+
+Este port para Windows foi desenvolvido a partir do trabalho público do DKC1Recomp.
 
 **[Baixar o executável para Windows x64](https://github.com/rya3n/donkey-kong-country-pc/releases/download/v0.1.0-beta.2/DKC-PT-BR-Windows-x64.exe)** · [ZIP com guia e licenças](https://github.com/rya3n/donkey-kong-country-pc/releases/download/v0.1.0-beta.2/DKC-PT-BR-Windows-x64.zip) · [Notas da v0.1.0-beta.2](https://github.com/rya3n/donkey-kong-country-pc/releases/tag/v0.1.0-beta.2)
 
@@ -102,7 +104,7 @@ A **rota principal da campanha** foi validada até o retorno à tela de título 
 
 ## 🍌 Tradução PT-BR
 
-O piloto reúne **217 diálogos**. São **8 da Candy**, **13 do Funky** e **196 do Cranky**, incluindo **27 dicas** de fases. Os **32 registros dos créditos** tiveram os rótulos traduzidos e as atribuições conferidas no jogo. A apresentação do elenco ganhou sete títulos e quatro falas em PT-BR, com os 36 nomes preservados. A sinalização gráfica prevista está localizada e verificada em capturas (**APRESENTA** na abertura, **FIM DE JOGO**, placa **SAÍDA**, tonel **PARE**/**SIGA**, placas **GRUTAS** e placas da mina em Chimp Caverns: **MINA**, **SAÍDA** e **...RADA**), com aceite final humano e de equipamento pendente. [Cobertura e pendências](docs/15-PT-BR.md#cobertura-consolidada-e-pendências)
+A tradução reúne **217 diálogos**. São **8 da Candy**, **13 do Funky** e **196 do Cranky**, incluindo **27 dicas** de fases. Os **32 registros dos créditos** tiveram os rótulos traduzidos e as atribuições conferidas no jogo. A apresentação do elenco ganhou sete títulos e quatro falas em PT-BR, com os 36 nomes preservados. A sinalização gráfica prevista está localizada e verificada em capturas (**APRESENTA** na abertura, **FIM DE JOGO**, placa **SAÍDA**, tonel **PARE**/**SIGA**, placas **GRUTAS** e placas da mina em Chimp Caverns: **MINA**, **SAÍDA** e **...RADA**). [Cobertura da tradução](docs/15-PT-BR.md#cobertura-consolidada-e-pendências)
 
 [Preparação e glossário](docs/15-PT-BR.md) · [Piloto dos menus](docs/16-PILOTO-PT-BR.md) · [Inventário dos diálogos](docs/30-DIALOGOS-CRANKY-PT-BR.md)
 
@@ -170,7 +172,7 @@ Após o primeiro teste do usuário, corrigimos a cadência da janela preservando
 - A configuração Rev 1 começa pelos vetores da própria ROM, sem importar os endereços e adaptações de gameplay da v1.0.
 - A base de desenvolvimento está fixada na v0.0.17, commit `559bab62596a97e91f389b39cdeb6cda981ab7c9`, com engine e submódulos identificados em `config/upstream.lock.json`.
 - MSVC, CMake e Ninja foram instalados e verificados em E:\Ferramentas. O SDK do Windows e o instalador compartilhado da Microsoft permanecem no C:.
-- O usuário confirmou a fluidez e os saves da Candy passaram por três reinícios em processos novos. Campanha completa, save states e cobertura ampliada continuam pendentes.
+- O usuário confirmou a fluidez e os saves da Candy passaram por três reinícios em processos novos. A rota principal foi concluída. Save states e ampliação experimental da recompilação ficam fora da entrega.
 
 ## Organização dos arquivos
 

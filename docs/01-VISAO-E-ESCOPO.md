@@ -1,6 +1,6 @@
 # Visão e escopo
 
-Edição inicial: 2026-11-04. Estado: objetivo acordado, requisitos técnicos iniciais propostos.
+**Entrega aceita em 19/12/2026.** O port para Windows x64 em PT-BR foi concluído no escopo acordado. [Resultados e limites dos testes finais](05-VALIDACAO.md#aceite-final). Os requisitos iniciais abaixo foram definidos em 04/11/2026.
 
 ## Objetivo
 
@@ -52,4 +52,4 @@ Inventariar textos e telas; definir glossário e tom em PT-BR; verificar fonte e
 
 A abertura habitual deve iniciar o jogo sem terminal, comandos, compilação ou escolha repetida de ROM. Saves e preferências devem persistir, e os arquivos necessários devem acompanhar a instalação ou a versão portátil. O usuário não exigiu um único arquivo físico: o executável pode ter dados e bibliotecas de suporte, desde que a abertura continue simples.
 
-Como proposta técnica, a instalação ou primeira preparação poderá importar os dados da ROM local uma única vez. O formato final — instalador, pacote portátil, dados embutidos ou arquivo de dados separado — permanece em aberto. A preparação e o pacote local devem manter a separação entre o código publicado e os dados do jogo.
+A distribuição pública usa um executável portátil para Windows x64. Coloque a ROM própria USA Rev 1 com o nome indicado [nas instruções](../README.md#como-jogar) ao lado do executável para abrir diretamente. A pasta `data` mantém o progresso e as preferências.

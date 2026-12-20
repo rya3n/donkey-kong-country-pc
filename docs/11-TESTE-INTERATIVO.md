@@ -76,7 +76,7 @@ O host Windows reconhece um controle XInput para o primeiro jogador ao abrir o j
 
 Se o controle desconectar, o jogo libera seus comandos no próximo quadro e volta a procurar por um controle a cada segundo enquanto estiver em foco. Ao conectar ou voltar à janela, solte os botões e centralize o analógico antes de jogar. Isso evita enviar ao jogo um botão que já estava pressionado.
 
-Para concluir a V12, use `Testar caverna.cmd` com um controle físico. Mova com o direcional e o analógico, pule com A, corra com X e pause com Menu. Desconecte enquanto estiver movendo, solte os comandos e reconecte. O personagem deve parar de receber comandos do controle na desconexão e voltar a responder após a reconexão. Registre também se a perda de foco e a retomada exigem soltar os comandos mantidos. [Situação da V12](05-VALIDACAO.md#controle-xinput-v12)
+Para repetir o teste da V12, use `Testar caverna.cmd` com um controle físico. Mova com o direcional e o analógico, pule com A, corra com X e pause com Menu. Desconecte enquanto estiver movendo, solte os comandos e reconecte. O personagem deve parar de receber comandos do controle na desconexão e voltar a responder após a reconexão. Registre também se a perda de foco e a retomada exigem soltar os comandos mantidos. [Situação da V12](05-VALIDACAO.md#controle-xinput-v12)
 
 ## Implementação e resultado
 

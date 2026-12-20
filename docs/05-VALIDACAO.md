@@ -1,6 +1,15 @@
 # Plano de validação
 
-Estado: protótipo Rev 1 com teste humano de fluidez e validação de persistência em processos novos, detalhada em [Salvamento de progresso](13-SAVES.md). Resultados automatizados não substituem a cobertura de campanha ou comparação com referência independente.
+## Aceite final
+
+Em 19/12/2026, Ryan confirmou que o jogo funcionou normalmente em outro computador e nos testes com controles físicos de PS4 e Xbox. Ele aceitou a entrega e encerrou o projeto. A data é a da confirmação.
+
+| Teste | Resultado | Evidência e alcance |
+| --- | --- | --- |
+| V12 · Controles | Aprovado | Relato de uso com DualShock 4 e Xbox. A reconexão do DualShock 4 por Bluetooth foi confirmada na caverna. A reconexão do Xbox foi verificada em simulação, sem relato específico dessa manobra no aparelho físico. |
+| V19 · Outro computador | Aprovado pelo usuário | O jogo funcionou no segundo PC. A versão do Windows, a presença de ferramentas de desenvolvimento, o arquivo utilizado e a repetição de cada passo do roteiro não foram informados. |
+
+A campanha principal, a tradução, o áudio, o salvamento e a reabertura têm registros próprios abaixo. As pendências mencionadas nos ensaios anteriores refletem as datas das respectivas execuções.
 
 ## Identidade mínima de uma execução
 
@@ -23,7 +32,7 @@ Um estado inicial pode ser boot limpo ou um snapshot identificado por hash. Não
 | V09 | Áudio e apresentação | Trecho identificado sem cortes persistentes ou defeitos visíveis | Aprovada para Reptile Rumble em movimento e para a transição Cranky → Reptile Rumble no candidato `2c81bb4`. A interrupção antiga ficou restrita ao ensaio original e o DKC-BUG-5 segue em investigação. [Áudio em janela](32-CAMPANHA-PT-BR-AUDIO-E-PROGRESSO.md#áudio-em-janela-na-caverna) |
 | V10 | Salvamento do jogo | Salvar com Candy, encerrar normalmente e recuperar em novo processo | Validado em Kongo Jungle e Gorilla Glacier, com reabertura em headless e Win32. Em Monkey Mines, o piloto sem janela reabriu na Candy e entrou na arena de Master Necky. [Teste](32-CAMPANHA-PT-BR-AUDIO-E-PROGRESSO.md#visitas-de-serviço-em-monkey-mines) |
 | V11 | Save state, se incluído no marco | Comparar continuação após load com execução contínua | Não implementado; não faz parte da entrega de SRAM |
-| V12 | Controle físico | Ações e reconexão | [DualShock 4 Bluetooth aprovado na beta 2](#beta-2-para-windows). [XInput](#controle-xinput-v12) aprovado em simulação e pendente com hardware Xbox. |
+| V12 | Controle físico | Ações e reconexão | [Aceite final dos controles de PS4 e Xbox](#aceite-final). [Teste local do DualShock 4](#beta-2-para-windows). |
 | V13 | Repetição determinística | Três replays com mesma entrada e hashes dos estados comparados iguais | Aprovada na rota principal do piloto sem janela. Três replays de 254.444 quadros e três reaberturas de 4.801 quadros coincidiram. [Relatório](32-CAMPANHA-PT-BR-AUDIO-E-PROGRESSO.md#repetição-determinística-da-rota-principal) |
 
 Salvar com Candy e usar save state são funcionalidades diferentes e exigem testes distintos. Um quicksave bem-sucedido não comprova persistência do progresso do cartucho.
@@ -45,7 +54,7 @@ Em 18/12/2026, o executável PT-BR x64 de 699.904 bytes foi validado localmente.
 - Cinco grupos de testes passaram na base e no PT-BR. A suíte Python final passou em 92 testes. As 298 regiões da tradução reconstruídas coincidiram com os hashes anteriores.
 - O salvamento da Candy e a reabertura em perfis isolados coincidiram em imagem, memória e SRAM entre janela e execução sem interface. O backup correspondeu ao save.
 - O ZIP extraído iniciou sem argumentos com a ROM própria na mesma pasta, áudio e saves ativos. Foram 478 quadros com alvo de 60,0988 Hz e saída normal. A inspeção das dependências locais não encontrou DLL ausente.
-- V19 aguarda o teste no outro PC com Windows sem ferramentas de desenvolvimento. O controle Xbox físico continua pendente. Evidências locais em `evidence/2026-12-18/dualshock-release/`.
+- Em 18/12, faltavam o segundo PC e o Xbox físico. [Aceite registrado em 19/12](#aceite-final). Evidências locais em `evidence/2026-12-18/dualshock-release/`.
 
 ## Controle XInput (V12)
 
@@ -53,7 +62,7 @@ Em 2026-11-23, os builds Release da Rev 1 base e do piloto PT-BR no Windows pass
 
 Todos os quatro slots consultados pela biblioteca do Windows retornaram `ERROR_DEVICE_NOT_CONNECTED`. Em um ensaio de 17 segundos no piloto Win32 com teclado, iniciado com `--caverna` em um diretório isolado, o host completou 1.022 quadros e encerrou normalmente. A mediana entre apresentações ficou em 16,64 ms e houve sinal nas 1.040 leituras de pico da sessão de áudio.
 
-A V12 segue aguardando um controle físico XInput. Os logs locais estão em `evidence/2026-11-23/xinput/`. [Mapeamento e roteiro com controle físico](11-TESTE-INTERATIVO.md#controle-xinput)
+O teste físico com controle Xbox foi [aceito em 19/12](#aceite-final). Os logs locais estão em `evidence/2026-11-23/xinput/`. [Mapeamento e roteiro com controle físico](11-TESTE-INTERATIVO.md#controle-xinput)
 
 ### DualShock 4 por Bluetooth em 18/12/2026
 
@@ -114,7 +123,7 @@ Estes critérios propostos dão forma verificável à meta de PT-BR e abertura d
 | V16 | Qualidade linguística e visual | Revisão em contexto, acentos corretos, texto legível e sem cortes ou estouros de caixas |
 | V17 | Regressão da tradução | Rotas, progressão, áudio e persistência continuam corretos após a localização |
 | V18 | Abertura direta | Após a preparação inicial definida, abrir o executável inicia o jogo sem terminal ou nova seleção de ROM. [Ensaio das compilações atuais](#abertura-direta-no-windows-v18) |
-| V19 | Pacote de aplicativo | Testar em ambiente Windows sem ferramentas de desenvolvimento, incluindo caminho com espaços/acentos, saves e preferências entre sessões. [Preferência de imagem validada nos builds locais](#preferência-de-imagem-no-windows-v19) |
+| V19 | Pacote de aplicativo | [Aceito em outro PC](#aceite-final). O roteiro previa um Windows sem ferramentas de desenvolvimento. [Preferências e reabertura verificadas no ambiente local](#preferência-de-imagem-no-windows-v19). |
 
 A auditoria V15–V16 confirmou 260 registros localizados e 86 preservados entre os 346 do inventário inicial. O piloto então carregava 242 regiões em memória. As capturas confirmaram rótulos gráficos na abertura, no fim de partida, em fases e nos mapas. [Cobertura e pendências](15-PT-BR.md#cobertura-consolidada-e-pendências)
 

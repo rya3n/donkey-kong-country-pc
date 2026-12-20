@@ -1,5 +1,7 @@
 # Preparação da tradução PT-BR
 
+**Tradução concluída e aceita.** A revisão cobriu os menus, as falas, as dicas, a sinalização, o elenco e os créditos previstos. Os nomes preservados fazem parte da localização. [Encerramento da entrega](05-VALIDACAO.md#aceite-final).
+
 O piloto da USA Rev 1 reúne 217 diálogos em português brasileiro, seis rótulos de menu, 11 textos da apresentação do elenco e os rótulos dos 32 registros de créditos. Em 2026-11-28, a auditoria conferiu o catálogo no executável e registrou as lacunas de texto gráfico. [Cobertura atual e pendências](#cobertura-consolidada-e-pendências).
 
 ## Regra editorial

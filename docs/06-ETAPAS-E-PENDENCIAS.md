@@ -1,8 +1,10 @@
 # Etapas e pendências
 
-Plano inicial de 2026-11-04, sem datas de entrega assumidas. Os marcos abaixo organizam o trabalho; não representam versões já lançadas.
+**Projeto concluído em 19/12/2026.** Ryan confirmou o funcionamento em outro computador e com os controles de PS4 e Xbox. O [aceite de V12 e V19](05-VALIDACAO.md#aceite-final) encerra a entrega para Windows em PT-BR.
 
-## Sequência proposta
+Não há tarefas obrigatórias abertas. Os resultados abaixo preservam o histórico iniciado em 04/11/2026. Novas investigações dependem de uma solicitação de manutenção ou de um problema reproduzível.
+
+## Marcos da entrega
 
 | Marco | Entrega | Condição para concluir |
 | --- | --- | --- |
@@ -15,9 +17,9 @@ Plano inicial de 2026-11-04, sem datas de entrega assumidas. Os marcos abaixo or
 | M6 — Tradução PT-BR | Jogo localizado após a aceitação da base estável | Inventário, revisão em contexto e regressão da tradução concluídos |
 | M7 — Aplicativo Windows | Abrir o executável e jogar | Pacote testado sem ferramentas de desenvolvimento, com saves persistentes e sem configuração repetida |
 
-O usuário priorizou M0 e a criação do GitHub público. Depois, pediu começar com a USA Rev 1 disponível. M1 foi estabelecido para esse perfil experimental e M2 tem um primeiro executável sem janela; M3 e os marcos de validação continuam abertos. Resultados em [Protótipo USA Rev 1](10-USA-REV1-BRINGUP.md).
+A entrega adotou a USA Rev 1 (v1.1). A [base técnica](10-USA-REV1-BRINGUP.md) combina recompilação e interpretação de apoio. A ampliação experimental para 55 variantes foi retirada.
 
-## Pendências acionáveis
+## Histórico das atividades
 
 | ID | Ação | Estado | Dependência e resultado esperado |
 | --- | --- | --- | --- |
@@ -30,11 +32,11 @@ O usuário priorizou M0 e a criação do GitHub público. Depois, pediu começar
 | P07 | Validar a primeira sessão | Sessão humana realizada e ações da V06 verificadas | Boot, entrada na fase e fluidez confirmados. A versão base e o piloto repetiram as ações de Jungle Hijinxs. A escuta em janela foi verificada em Reptile Rumble na V09. [Áudio em janela](32-CAMPANHA-PT-BR-AUDIO-E-PROGRESSO.md#áudio-em-janela-na-caverna) [Roteiro de ações](31-INICIO-CAMPANHA-PT-BR.md#rolamento-barril-dk-e-troca-de-personagem-v06) |
 | P08 | Validar persistência | Aprovada na Candy de Kongo Jungle, Monkey Mines e Gorilla Glacier | O progresso foi carregado em novos processos, com backup idêntico. Em Monkey Mines, o slot 1 reabriu na Candy e permitiu seguir até a arena de Master Necky. Em Gorilla Glacier, o slot 1 recuperou 00:28 e 21%. [Relatório da campanha](32-CAMPANHA-PT-BR-AUDIO-E-PROGRESSO.md#visitas-de-serviço-em-monkey-mines) |
 | P09 | Criar repositório público | Código e [beta 2 para Windows x64](https://github.com/rya3n/donkey-kong-country-pc/releases/tag/v0.1.0-beta.2) | A [beta 1](https://github.com/rya3n/donkey-kong-country-pc/releases/tag/v0.1.0-beta.1) preserva a primeira prévia em código-fonte. |
-| P10 | Validar campanha e estabilidade | Campanha e reabertura verificadas na beta em 16/12. Escuta da Candy, dos saltos e do primeiro bônus aprovada em 17/12 | [Correção de DKC-BUG-8](33-AUDITORIA-DE-AUDIO.md#investigação-independente-e-correção-do-buffer-síncrono) verificada digitalmente na Candy, nos saltos e no primeiro bônus (com e sem carga) e comparada com `bsnes-mercury v094 Accuracy` e `Snes9x 1.63`; `cmake/Rev1Audio.cmake` eliminou ~50,7 ms de fila ociosa no ring síncrono do S-DSP. Ryan aprovou a [escuta dos saltos e do primeiro bônus](33-AUDITORIA-DE-AUDIO.md#escuta-em-jungle-hijinxs) no piloto de `9a68573`. DKC-BUG-8 resolvido. Em 14/12, rota principal de 254.444 quadros e carga a frio (4.801 quadros em headless e Win32 GUI) revalidadas no candidato `2c81bb4` (`747738c7...`), com mesmos hashes de imagem, WRAM, áudio e `save.srm` (`f51056fe...`). Fim de partida (12.085 quadros) validado na bateria anterior (`efb522f`). V13 aprovada. Nove bônus em Kongo Jungle e visitas em Monkey Mines verificados. Ryan aprovou a escuta da caverna e da transição do Cranky (V09). DKC-BUG-5 segue como ocorrência isolada. Em DKC-BUG-7, Ryan aprovou a cópia de avaliação após a [correção de áudio](32-CAMPANHA-PT-BR-AUDIO-E-PROGRESSO.md#estalos-na-troca-de-notas). Ryan salvou na Candy e voltou ao mapa sem ouvir estalos (V17). DualShock 4 por Bluetooth aprovado na beta 2, inclusive reconexão. O teste com controle físico XInput (V12) aguarda equipamento. [Regressão final](05-VALIDACAO.md#regressão-completa-do-candidato-final-2026-12-10) · [Revalidação 2c81bb4](05-VALIDACAO.md#revalidação-da-campanha-e-reabertura-no-candidato-2c81bb4-2026-12-14) · [Áudio em janela](32-CAMPANHA-PT-BR-AUDIO-E-PROGRESSO.md#áudio-em-janela-na-caverna) |
+| P10 | Validar campanha e estabilidade | Campanha e reabertura verificadas na beta em 16/12. Escuta da Candy, dos saltos e do primeiro bônus aprovada em 17/12 | [Correção de DKC-BUG-8](33-AUDITORIA-DE-AUDIO.md#investigação-independente-e-correção-do-buffer-síncrono) verificada digitalmente na Candy, nos saltos e no primeiro bônus (com e sem carga) e comparada com `bsnes-mercury v094 Accuracy` e `Snes9x 1.63`; `cmake/Rev1Audio.cmake` eliminou ~50,7 ms de fila ociosa no ring síncrono do S-DSP. Ryan aprovou a [escuta dos saltos e do primeiro bônus](33-AUDITORIA-DE-AUDIO.md#escuta-em-jungle-hijinxs) no piloto de `9a68573`. DKC-BUG-8 resolvido. Em 14/12, rota principal de 254.444 quadros e carga a frio (4.801 quadros em headless e Win32 GUI) revalidadas no candidato `2c81bb4` (`747738c7...`), com mesmos hashes de imagem, WRAM, áudio e `save.srm` (`f51056fe...`). Fim de partida (12.085 quadros) validado na bateria anterior (`efb522f`). V13 aprovada. Nove bônus em Kongo Jungle e visitas em Monkey Mines verificados. Ryan aprovou a escuta da caverna e da transição do Cranky (V09). DKC-BUG-5 segue como ocorrência isolada. Em DKC-BUG-7, Ryan aprovou a cópia de avaliação após a [correção de áudio](32-CAMPANHA-PT-BR-AUDIO-E-PROGRESSO.md#estalos-na-troca-de-notas). Ryan salvou na Candy e voltou ao mapa sem ouvir estalos (V17). DualShock 4 por Bluetooth aprovado na beta 2, inclusive reconexão. Ryan confirmou o funcionamento do controle Xbox físico em 19/12 (V12). [Regressão final](05-VALIDACAO.md#regressão-completa-do-candidato-final-2026-12-10) · [Revalidação 2c81bb4](05-VALIDACAO.md#revalidação-da-campanha-e-reabertura-no-candidato-2c81bb4-2026-12-14) · [Áudio em janela](32-CAMPANHA-PT-BR-AUDIO-E-PROGRESSO.md#áudio-em-janela-na-caverna) |
 | P11 | Inventariar, traduzir e revisar PT-BR | Menus, abertura e 27 dicas do Cranky aprovados | 260 registros localizados e 86 preservados no inventário de 346. Abertura, fim de partida, saída nas fases, tonel Stop & Go, placas GRUTAS e placas da mina em Chimp Caverns (MINA, SAÍDA, ...RADA) validados em capturas e na auditoria V15 (298 regiões). Em 2026-12-17, as 27 dicas do Cranky (`P23–P28`) passaram por revisão editorial, tipográfica (`preserve_body` para `á`, `é`, `ó`) e de alinhamento simétrico (`patchset_sha256` `7d3a16b1...`), revalidadas em regressão completa. A nova rodada (`1fbb3b2f…`) atualizou três falas e revalidou as 27 dicas. Ryan aprovou as 27 dicas em 17/12/2026 (P23–P28). [Conferência das três dicas](05-VALIDACAO.md#três-dicas-revisadas-no-piloto-2026-12-17) · [Cobertura e pendências](15-PT-BR.md#cobertura-consolidada-e-pendências) |
-| P12 | Preparar aplicativo Windows | [Beta 2 validada localmente](05-VALIDACAO.md#beta-2-para-windows) em 18/12. V19 aguarda outro PC | Repetir o roteiro do ZIP com ROM própria em outro Windows sem ferramentas de desenvolvimento. Conferir som, controles, F6, save da Candy e reabertura. |
-| P13 | Investigar divergência ao ampliar AOT | Aberta; candidata retirada | Localizar primeira diferença de WRAM/áudio entre 39 e 55 variantes antes de promover cobertura |
-| P14 | Implementar host interativo Rev 1 | Implementado; primeiro teste realizado | Usuário testou as primeiras fases e relatou perda de fluidez na caverna; bateria completa de ações ainda pendente |
+| P12 | Preparar aplicativo Windows | Concluída em 19/12/2026 | [Beta 2 conferida localmente](05-VALIDACAO.md#beta-2-para-windows). [Funcionamento em outro computador confirmado pelo usuário](05-VALIDACAO.md#aceite-final). |
+| P13 | Investigar divergência ao ampliar AOT | Encerrada com a retirada da candidata | A entrega usa 39 variantes. Investigar a divergência de memória e áudio somente se a ampliação para 55 variantes for retomada. |
+| P14 | Implementar host interativo Rev 1 | Concluída | Primeiro teste em janela seguido pelas verificações de ações, fluidez, imagem, áudio e controles em P07, P10 e P15–P17. |
 | P15 | Corrigir fluidez sem acelerar a simulação | Correção medida e confirmada pelo usuário | Ajuste aceito no teste humano; 40 entradas amostradas, sem validação de campanha completa |
 | P16 | Corrigir piscadas pretas em todas as cenas | Correção confirmada pelo usuário | Usuário informou que a tela parou de piscar após 7043b6d |
 | P17 | Adaptar imagem e tela cheia ao monitor | Funcionamento confirmado pelo usuário | Aceite após e46f8f1; não estende a cobertura a todos os monitores ou computadores |
@@ -54,11 +56,9 @@ O usuário priorizou M0 e a criação do GitHub público. Depois, pediu começar
 | P31 | Completar saudações do Cranky | 31 variantes conferidas em contexto e 41 textos renderizados | Cinco redações ajustadas. Dez textos ficam fora da tabela normal de saudação da Rev 1 e passaram no comparador individual. [Resultados](29-SAUDACOES-COMPLETAS-CRANKY-PT-BR.md#revisão-em-contexto-na-cabana) |
 | P32 | Integrar as 117 falas restantes do Cranky | Concluída | Dicas gerais, despedidas, reclamações e falas finais revisadas. As 16 falas finais apareceram em sete cenários. [Resultados](30-DIALOGOS-CRANKY-PT-BR.md#falas-do-encerramento-em-contexto) |
 
-Não há responsáveis individuais ou prazos atribuídos além do contexto da conversa. Cada execução deve acrescentar resultados ao diagnóstico e ao log.
+## Limites conhecidos e manutenção opcional
 
-A meta posterior acordada é PT-BR e abertura direta. A publicação inicial de documentação não conclui os marcos de estabilidade do jogo. Antes de M6, executar a campanha e aceitar a cobertura ampliada; depois revisar a tradução e testar o pacote final. A técnica de tradução e o formato de distribuição ainda serão definidos.
-
-## Riscos técnicos atuais
+A ocorrência isolada de áudio na caverna não se repetiu nos testes posteriores. O relato de áudio normal encerrou a validação do trecho. A causa daquele episódio permanece indeterminada.
 
 - Rev 1 tem configuração própria ainda incompleta; muitos caminhos continuam no interpretador de apoio.
 - A ampliação de AOT mudou WRAM e áudio; imagem final igual não permite aceitar a candidata.
