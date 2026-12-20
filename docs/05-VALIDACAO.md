@@ -70,7 +70,7 @@ O piloto PT-BR `7c96ee86…` abriu em Reptile Rumble com `--caverna` e sem usar 
 
 Uma adaptação local de teste com SDL 2.32.10 via pygame leu o DualShock 4 e enviou comandos de teclado apenas à janela do piloto em foco. O registro mostrou direcional, analógico esquerdo, pulo, corrida e retomada após alternar a janela. Ryan confirmou o funcionamento dos comandos solicitados, incluindo pausa. O registro marcou a perda de foco às 16h46min12s, a desconexão às 16h46min17s e a reconexão às 16h46min47s. Ryan confirmou que o personagem parou e voltou a responder. Como a janela já estava sem foco na desconexão, o teste não isolou o efeito de desligar o controle durante o movimento.
 
-A adaptação termina ao fechar a janela. O executável e o ZIP daquele ensaio ainda dependiam do auxiliar para o DualShock 4. A validação de XInput com hardware compatível segue pendente. Evidências privadas em `evidence/2026-12-18/v12-ps4-1643/`.
+A adaptação termina ao fechar a janela. O executável e o ZIP daquele ensaio ainda dependiam do auxiliar para o DualShock 4. O controle Xbox foi [confirmado depois](#aceite-final). Evidências privadas em `evidence/2026-12-18/v12-ps4-1643/`.
 
 ## Suíte pública do upstream
 

@@ -5,7 +5,7 @@ As datas deste histórico usam o fuso America/Sao_Paulo. As entradas mais recent
 ## 2026-12-19 — Projeto concluído
 
 - Ryan confirmou o funcionamento em outro computador e com os controles físicos de PS4 e Xbox. [V12 e V19 encerradas por aceite do usuário](docs/05-VALIDACAO.md#aceite-final).
-- A entrega para Windows em PT-BR foi aceita. O encerramento atualiza a documentação e mantém os arquivos da versão pública v0.1.0-beta.2.
+- A entrega para Windows em PT-BR foi aceita. O link de download agora aponta para o ZIP verificado da v0.1.0-beta.2. Os hashes publicados identificam o ZIP e o executável dentro dele.
 
 ## 2026-12-18 — [v0.1.0-beta.2](https://github.com/rya3n/donkey-kong-country-pc/releases/tag/v0.1.0-beta.2) · Windows x64
 

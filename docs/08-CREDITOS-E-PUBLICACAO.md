@@ -41,9 +41,9 @@ A nova configuração começa pelos vetores da ROM Rev 1. Nenhum trecho do disas
 
 ## Beta 2 para Windows
 
-A [v0.1.0-beta.2](https://github.com/rya3n/donkey-kong-country-pc/releases/tag/v0.1.0-beta.2) disponibiliza o executável e um ZIP com o mesmo aplicativo, guia e avisos. A lista de arquivos do ZIP é explícita. A pasta privada com ROM e dados de usuário fica fora dos anexos. A tradução só grava em memória as diferenças sobre a ROM verificada.
+O [ZIP verificado da v0.1.0-beta.2](https://github.com/rya3n/donkey-kong-country-pc/releases/download/v0.1.0-beta.2/DKC-PT-BR-Windows-x64.zip) contém o executável, o guia e os avisos. A lista de arquivos do ZIP é explícita. O pacote requer a ROM própria do jogador. A tradução só grava em memória as diferenças sobre a ROM verificada.
 
-Os avisos de DKC1Recomp, snesrecomp e componentes de terceiros ficam incorporados ao executável por `cmake/ThirdPartyNotices.cmake`. Consulte `LICENCAS.txt` no ZIP ou use `DKC-PT-BR-Windows-x64.exe --licenses > LICENCAS.txt` pelo CMD. Uso não comercial. Os arquivos de código-fonte gerados localmente permanecem privados.
+Os avisos de DKC1Recomp, snesrecomp e componentes de terceiros ficam incorporados ao executável por `cmake/ThirdPartyNotices.cmake`. Consulte `LICENCAS.txt` no ZIP ou use `"Donkey Kong Country.exe" --licenses > LICENCAS.txt` pelo CMD. Uso não comercial. Os arquivos de código-fonte gerados localmente permanecem privados.
 
 ## Primeira prévia pública do código
 

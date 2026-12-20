@@ -29,7 +29,7 @@
 
 Este port para Windows foi desenvolvido a partir do trabalho público do DKC1Recomp.
 
-**[Baixar o executável para Windows x64](https://github.com/rya3n/donkey-kong-country-pc/releases/download/v0.1.0-beta.2/DKC-PT-BR-Windows-x64.exe)** · [ZIP com guia e licenças](https://github.com/rya3n/donkey-kong-country-pc/releases/download/v0.1.0-beta.2/DKC-PT-BR-Windows-x64.zip) · [Notas da v0.1.0-beta.2](https://github.com/rya3n/donkey-kong-country-pc/releases/tag/v0.1.0-beta.2)
+**[Baixar para Windows x64 · ZIP com executável, guia e licenças](https://github.com/rya3n/donkey-kong-country-pc/releases/download/v0.1.0-beta.2/DKC-PT-BR-Windows-x64.zip)** · [Notas da v0.1.0-beta.2](https://github.com/rya3n/donkey-kong-country-pc/releases/tag/v0.1.0-beta.2)
 
 A beta em PT-BR exige uma cópia própria da ROM USA Rev 1. O executável é portátil e inclui suporte a teclado, XInput e DualShock 4.
 
@@ -37,7 +37,7 @@ A beta em PT-BR exige uma cópia própria da ROM USA Rev 1. O executável é por
 
 ## 🎮 Como jogar
 
-1. Baixe o executável ou extraia o ZIP em uma pasta onde você possa gravar arquivos.
+1. Baixe e extraia o ZIP em uma pasta onde você possa gravar arquivos.
 2. Coloque sua ROM **USA v1.1 (Rev 1)** sem cabeçalho nessa pasta com o nome `Donkey Kong Country (USA) (Rev 1).sfc`. Se preferir outro nome, escolha o arquivo quando o jogo abrir.
 3. Dê dois cliques no executável. Ao atualizar, mantenha a pasta `data` junto dele para preservar seu progresso.
 

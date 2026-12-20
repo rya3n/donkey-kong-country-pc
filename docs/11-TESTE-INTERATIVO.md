@@ -51,7 +51,7 @@ O script valida o executável e a ROM local antes de criar `artifacts/Windows-PT
 - **Neste PC** — Abra `Jogar/Donkey Kong Country.exe`. A pasta contém a ROM privada e começa com um perfil novo. O progresso da pasta de desenvolvimento permanece separado.
 - **Teste em outro PC** — Extraia o ZIP de teste em uma pasta gravável. Siga o `LEIA-ME.txt` e coloque sua própria ROM com o nome indicado ao lado do executável. Mantenha a pasta `data` ao mover o jogo.
 
-A pasta privada `Jogar` fica no computador local. A [beta 2](https://github.com/rya3n/donkey-kong-country-pc/releases/tag/v0.1.0-beta.2) distribui o executável avulso e o ZIP com o mesmo executável, guia e licenças. [Verificações da beta 2](05-VALIDACAO.md#beta-2-para-windows)
+A pasta privada `Jogar` fica no computador local. A [beta 2](https://github.com/rya3n/donkey-kong-country-pc/releases/tag/v0.1.0-beta.2) tem um [ZIP verificado](https://github.com/rya3n/donkey-kong-country-pc/releases/download/v0.1.0-beta.2/DKC-PT-BR-Windows-x64.zip) com executável, guia e licenças. [Verificações da beta 2](05-VALIDACAO.md#beta-2-para-windows)
 
 ## DualShock 4
 
