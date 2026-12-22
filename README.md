@@ -14,6 +14,8 @@
 
 <p align="center">
   <a href="#como-jogar"><img src="docs/assets/readme/start.svg" width="290" alt="START — Como jogar"></a>
+  &nbsp;
+  <a href="https://buymeacoffee.com/ryan476328l"><img src="docs/assets/readme/buy-me-a-coffee.svg" width="290" alt="Buy Me a Coffee — Apoie o port"></a>
 </p>
 
 <p align="center">
@@ -202,6 +204,14 @@ Os links de navegação do Notion privado ficam no arquivo local `.project-local
 Para repetir a checagem local, execute `python scripts/check_project.py` ou use `--json` para obter um relatório estruturado. O verificador retorna código 1 quando há pré-requisitos pendentes e não altera a ROM, o código ou o sistema.
 
 </details>
+
+## ☕ Apoie o projeto
+
+Se este port te ajudou a reviver um clássico no PC e você quiser apoiar novos ports de jogos antigos e atualizações, pode pagar um café:
+
+<p align="left">
+  <a href="https://buymeacoffee.com/ryan476328l"><img src="docs/assets/readme/buy-me-a-coffee.svg" width="290" alt="Buy Me a Coffee — Apoie o port"></a>
+</p>
 
 ## Créditos e publicação
 
